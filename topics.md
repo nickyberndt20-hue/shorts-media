@@ -1,0 +1,19 @@
+# Topics log (never repeat these)
+
+| Date / slot | Title | Summary | Media |
+|---|---|---|---|
+| 2026-11-28 (made in chat, not posted) | How your toilet tank knows when it's full | float + fill valve, flapper, overflow tube | – |
+| 2026-11-28 (made in chat, not posted) | Why your sink has this weird bend | P-trap water seal, siphoning, vent pipe | – |
+| 2026-11-28 (made in chat, not posted) | Why plane windows are round | stress at square corners, breather hole in middle pane | – |
+| 2026-11-28 (made in chat, not posted) | Why train tracks stopped going clickety-clack | sun kinks, expansion gaps, welded pre-stressed rail | – |
+| 2026-11-29 08:00 | The 660-ton ball that stops skyscrapers from swaying | tuned mass damper, stiffness vs. damper, shock absorbers | media/2026-11-29_0800_skyscraper-ball.mp4 |
+
+## Idea backlog (optional, verify facts first)
+- Why escalator handrails move slightly faster/slower than the steps? (check facts)
+- Why airplane tires don't pop on landing (nitrogen, pre-spin attempts)
+- Why bridges have expansion joints / finger joints
+- How a car differential lets wheels spin at different speeds
+- Why dams are curved (arch dams push water load into the canyon walls)
+- Why ships don't sink / bulkheads (Titanic myth) 
+- How noise-cancelling headphones work
+- Why high-voltage power lines hum and use bundled conductors

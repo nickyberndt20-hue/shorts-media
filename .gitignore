@@ -1,0 +1,8 @@
+shots/
+*.wav
+still_*
+videos/*/shots/
+videos/*/*.wav
+videos/*/*.mp4
+videos/*/still_*
+__pycache__/

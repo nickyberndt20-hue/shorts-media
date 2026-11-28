@@ -1,0 +1,61 @@
+# Shorts pipeline — how every scheduled run works
+
+You are producing ONE YouTube Short for the channel and scheduling it via Metricool.
+Work fully autonomously. Never fake a result: if a step fails and you cannot fix it, stop and report what failed.
+
+## 0. Setup (fresh session)
+```
+cd /home/claude/shorts-media   # repo clone (git pull first)
+./setup.sh
+```
+Rendering uses headless OpenGL (moderngl + EGL/llvmpipe), voice is Piper `en_US-ryan-high` (NORMAL pitch, no pitch shifting, `--length-scale 0.86`).
+
+## 1. Pick a topic
+- Read `topics.md`. Never repeat a topic or a close variant that is listed there.
+- Good topics: everyday engineering/physics "why is X built like this" with a **problem → solution → new problem → solution** chain
+  that can be shown with simple 3D primitives (boxes, cylinders, spheres, tubes, particles).
+  Examples done: toilet tank float, sink P-trap, round plane windows + breather hole, rail expansion gaps / welded rail, skyscraper tuned mass damper.
+- **Fact-check every claim with web search before writing.** Only state things that sources support. No invented numbers. No real brands/logos/characters drawn.
+
+## 2. Script (style that works on this channel — keep it!)
+- English, 13–16 short sentences, 40–50 s total.
+- Sentence 1 = cold-open hook that shows the payoff/danger first ("Heat did this to a train track…", "This giant ball is the only reason…").
+- Then: "If you do X, Y happens." → problem → "The old fix? …" → **"Problem solved? Not even close." / "Not really."** → new problem
+  → "So engineers did something (wild/insane)." → reveal → **"Wait. … right?"** → **"Nope." / "Exactly."** → trick explained → payoff → loop/CTA line
+  ("Now you'll notice it every time.", "Next time you're up high…").
+- Punchy, spoken, no filler.
+
+## 3. Build the video
+```
+mkdir -p videos/<YYYY-MM-DD>_<HHMM>_<slug> && cp template/*.py videos/<...>/ && cd videos/<...>
+```
+1. `tts.py`: replace the `S = [...]` list with the script, run `python3 tts.py` → `voice.wav`, `timing.json` (prints sentence times).
+2. `scene.py`: rewrite for the new topic. Keep the framework from the template (`wt()`, `NAMES` one shot per sentence, `SHOT_T`, `shot_of`, `camera()` with punch-in + impact shake, `IMPACTS`, `GLITCH`, `SHADOW`, `scene_items`, `particles`, `arrows`, `anchors`).
+   Look at `template/scene.py` (skyscraper) and `examples/rail/scene.py` (rail) for patterns. Materials in `gl3d.py`:
+   `mat=1` tiles, `2` hull panel with heatmap, `3` frosted glass, `4` sky dome, `5` gravel, `6` glass facade windows; `alpha<1` = transparent (use `order`).
+3. `overlay.py`: rewrite the `LABELS` list (anchored pills `L(...)` and big centre pills `BIG(...)` timed to words via `wt(sentence, word)`).
+4. `audio.py`: keep the beat/music + helpers; replace the topic-specific sound events block (before `mix = voice`). Breakdown/riser should drop into the reveal.
+5. Check stills before the full render: `python3 render.py still 2.0 6.0 …` (one per shot) and LOOK at them (contact sheet). Fix framing, unreadable shots, labels covering the subject.
+6. Full render (run in background, poll the log; ~15–25 min): `nohup python3 render.py all > render.log 2>&1 &`
+7. `python3 audio.py` then `python3 finalize.py` → `final.mp4` + `contact_sheet.jpg`. finalize exits non-zero if checks fail. Look at the contact sheet.
+
+## 4. Upload + schedule
+```
+cp final.mp4 /home/claude/shorts-media/media/<YYYY-MM-DD>_<HHMM>_<slug>.mp4
+cd /home/claude/shorts-media && git add media videos/<...>/*.py topics.md && git commit -m "Short: <title>" && git -c push.negotiate=true push
+curl -sI https://raw.githubusercontent.com/nickyberndt20-hue/shorts-media/main/media/<file>.mp4 | head -1   # must be 200
+```
+(Do NOT commit shots/, wav files, stills.) Then Metricool `createScheduledPost`:
+- `blogId`: `8428205`, timezone `Europe/Berlin`, `date` = slot time today (08:00, 13:00 or 21:00, ISO with +01:00 / +02:00 in summer).
+- `info`: `autoPublish: true`, `providers: [{"network":"youtube"}]`, `media: [<raw URL>]`, `publicationDate: {dateTime: "YYYY-MM-DDTHH:MM:00", timezone: "Europe/Berlin"}`,
+  `text` = description (2–3 sentences, hook + what you learn) + blank line + 5–8 hashtags (#shorts first, then topic tags like #engineering #physics #howitworks),
+  `youtubeData: {title: "<max 70 chars, curiosity title>", type: "short", privacy: "public", tags: [8–12 keywords], category: "SCIENCE_TECHNOLOGY", madeForKids: false, isAiGeneratedContent: false}`,
+  `draft: false`, `firstCommentText: ""`, `descendants: []`, `shortener: false`, `smartLinkData: {ids: []}`, `hasNotReadNotes: false`, `mediaAltText: []`.
+- Confirm with `getScheduledPosts` that the post exists at the right time.
+
+## 5. Log
+Append to `topics.md`: date/slot, title, one-line summary, media file. Commit + push.
+Delete media files older than 14 days from `media/` (they are already on YouTube) to keep the repo small.
+
+## Final report (short)
+Title, scheduled time, Metricool planner URL, and any problem.
