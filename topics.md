@@ -8,12 +8,12 @@
 | 2026-11-28 (made in chat, not posted) | Why train tracks stopped going clickety-clack | sun kinks, expansion gaps, welded pre-stressed rail | – |
 | 2026-11-29 08:00 | The 660-ton ball that stops skyscrapers from swaying | tuned mass damper, stiffness vs. damper, shock absorbers | media/2026-11-29_0800_skyscraper-ball.mp4 |
 | 2026-11-29 13:00 | Why the thinnest dams are curved toward the water | water pressure grows with depth, heavy gravity wedge, arch compression into canyon walls, needs strong rock / narrow canyons | media/2026-11-29_1300_arch-dam.mp4 |
+| 2026-11-29 21:00 | Why one icy wheel can leave your car stuck | outer wheel travels farther in turns, solid axle scrubs, open differential (spider gears), equal torque -> icy wheel spins, brake-based traction control brakes the spinning wheel | media/2026-11-29_2100_differential.mp4 |
 
 ## Idea backlog (optional, verify facts first)
 - Why escalator handrails move slightly faster/slower than the steps? (check facts)
 - Why airplane tires don't pop on landing (nitrogen, pre-spin attempts)
 - Why bridges have expansion joints / finger joints
-- How a car differential lets wheels spin at different speeds
 - Why ships don't sink / bulkheads (Titanic myth) 
 - How noise-cancelling headphones work
 - Why high-voltage power lines hum and use bundled conductors
