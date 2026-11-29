@@ -6,3 +6,7 @@ videos/*/*.wav
 videos/*/*.mp4
 videos/*/still_*
 __pycache__/
+videos/*/contact_sheet.jpg
+videos/*/list.txt
+videos/*/render.log
+videos/*/timing.json
