@@ -9,6 +9,7 @@
 | 2026-11-29 08:00 | The 660-ton ball that stops skyscrapers from swaying | tuned mass damper, stiffness vs. damper, shock absorbers | media/2026-11-29_0800_skyscraper-ball.mp4 |
 | 2026-11-29 13:00 | Why the thinnest dams are curved toward the water | water pressure grows with depth, heavy gravity wedge, arch compression into canyon walls, needs strong rock / narrow canyons | media/2026-11-29_1300_arch-dam.mp4 |
 | 2026-11-29 21:00 | Why one icy wheel can leave your car stuck | outer wheel travels farther in turns, solid axle scrubs, open differential (spider gears), equal torque -> icy wheel spins, brake-based traction control brakes the spinning wheel | media/2026-11-29_2100_differential.mp4 |
+| 2026-11-30 08:00 | Why big power lines split into 4 wires | corona discharge (hiss/buzz, power loss, worse after rain), thicker wire = weaker surface field but heavy -> bigger towers, bundled sub-conductors lower surface field, spacer dampers stop clashing/swaying | media/2026-11-30_0800_bundled-wires.mp4 |
 
 ## Idea backlog (optional, verify facts first)
 - Why escalator handrails move slightly faster/slower than the steps? (check facts)
@@ -16,4 +17,3 @@
 - Why bridges have expansion joints / finger joints
 - Why ships don't sink / bulkheads (Titanic myth) 
 - How noise-cancelling headphones work
-- Why high-voltage power lines hum and use bundled conductors
