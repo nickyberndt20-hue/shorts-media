@@ -25,6 +25,25 @@ Rendering uses headless OpenGL (moderngl + EGL/llvmpipe), voice is Piper `en_US-
   ("Now you'll notice it every time.", "Next time you're up high…").
 - Punchy, spoken, no filler.
 
+### 2a. Plain language — everyone must understand it (owner request, 2026-11-30)
+- Write like you're explaining it to a 10-year-old friend. Everyday words only.
+- No jargon. If a technical term is the point of the video, say the plain version FIRST and the name once after it
+  ("steel walls across the ship — engineers call them bulkheads"), then keep using the plain words. Never stack two terms in one sentence.
+- Max ~12 words per sentence, one idea per sentence. No passive voice, no "which/whereby" clauses.
+- Numbers only if they are vivid ("as heavy as 100 cars"); otherwise leave them out. No units like kV, MPa, %.
+- Explain every "why" with an everyday comparison (ice cube tray, garden hose, shaking a soda can, pushing a swing).
+- Read the script out loud in your head: if any word would make a kid ask "what's that?", replace it.
+- On-screen pills use the same simple words (e.g. "WATER GETS IN", not "INGRESS"; max 3 words).
+
+### 2b. More entertaining (owner request, 2026-11-30)
+- Hook in the first 2 s with real stakes or a surprise the viewer can picture ("This tiny hole should sink the whole ship."). Talk to the viewer: "you".
+- Make it feel like a story with a villain (water, heat, wind…) that keeps fighting back after each fix.
+- Add ONE light joke / playful line per video (e.g. "The water had other plans.", "Engineers were not amused."). Keep it short and clean.
+- Exaggerate the visuals: when something fails, show it big (big splash, dramatic tilt, wobble, crash) with a matching funny/strong sound effect.
+- Every sentence needs visible motion or change on screen — no static shots. Use more punch-ins on the key word and a quick pop/whoosh for every pill.
+- Keep it fast: aim for 35–45 s; cut any sentence that doesn't move the story.
+- End with a loop line or a simple question that invites comments ("Would you have trusted those doors?").
+
 ## 3. Build the video
 ```
 mkdir -p videos/<YYYY-MM-DD>_<HHMM>_<slug> && cp template/*.py videos/<...>/ && cd videos/<...>
