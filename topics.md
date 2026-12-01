@@ -13,6 +13,7 @@
 | 2026-11-30 13:00 | Why one hole doesn't sink a ship | open hull floods end to end, watertight bulkheads (one compartment floods), too-low bulkheads spill over like an ice cube tray (Titanic), bulkheads up to a watertight deck, watertight doors closed from the bridge | media/2026-11-30_1300_bulkheads.mp4 |
 | 2026-11-30 21:00 | Why cars are built to get crushed | car stops in a blink, body keeps going (egg in a box), rigid tank-like car stops faster = harder hit, crumple zone folds slowly (soft hands), strong steel safety cage keeps cabin intact | media/2026-11-30_2100_crumple-zone.mp4 |
 | 2026-12-01 08:00 | Why your tires have grooves (and hidden bumps) | smooth tire = most rubber on dry road, rain: water can't escape -> hydroplaning, grooves let water escape, tread wears shallow -> hydroplanes again, wear bars in the grooves show when to replace | media/2026-12-01_0800_tire-grooves.mp4 |
+| 2026-12-01 13:00 | Why your town keeps its water on giant legs | water tower: pump alone must be sized for morning peak (sad dribble / giant expensive pump), raised tank uses gravity for pressure, taller = more push, small pump refills at night, tank covers the rush, ~1 day of water in a power outage | media/2026-12-01_1300_water-tower.mp4 |
 
 ## Idea backlog (optional, verify facts first)
 - Why escalator handrails move slightly faster/slower than the steps? (check facts)
