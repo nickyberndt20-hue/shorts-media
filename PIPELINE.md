@@ -18,7 +18,7 @@ Rendering uses headless OpenGL (moderngl + EGL/llvmpipe), voice is Piper `en_US-
 - **Fact-check every claim with web search before writing.** Only state things that sources support. No invented numbers. No real brands/logos/characters drawn.
 
 ## 2. Script (style that works on this channel — keep it!)
-- English, 13–16 short sentences, 40–50 s total.
+- English, 11–13 short sentences, 25–32 s total (see 2c).
 - Sentence 1 = cold-open hook that shows the payoff/danger first ("Heat did this to a train track…", "This giant ball is the only reason…").
 - Then: "If you do X, Y happens." → problem → "The old fix? …" → **"Problem solved? Not even close." / "Not really."** → new problem
   → "So engineers did something (wild/insane)." → reveal → **"Wait. … right?"** → **"Nope." / "Exactly."** → trick explained → payoff → loop/CTA line
@@ -43,6 +43,21 @@ Rendering uses headless OpenGL (moderngl + EGL/llvmpipe), voice is Piper `en_US-
 - Every sentence needs visible motion or change on screen — no static shots. Use more punch-ins on the key word and a quick pop/whoosh for every pill.
 - Keep it fast: aim for 35–45 s; cut any sentence that doesn't move the story.
 - End with a loop line or a simple question that invites comments ("Would you have trusted those doors?").
+
+### 2c. Built for short attention spans (owner request, 2026-12-02) — overrides 2/2b where stricter
+- **Length: 25–32 s, 11–13 sentences, max ~9 words each.** Cut setup sentences ruthlessly; if a sentence only explains, merge or drop it.
+- **First frame = the most dramatic moment** (the failure at full size: chimney mid-wobble, ship tilting, track kinked), already moving,
+  with the first caption word on screen at 0.0 s. Sentence 1 ≤ 8 words. No establishing shot, no calm start.
+- **Open loop in the first 4 s:** sentence 2 teases the payoff ("The fix looks totally useless.", "And the fix is even weirder.")
+  so viewers stay to see it. Re-hook at ~50% with "Wait." / "But here's the catch." and a pattern interrupt.
+- **Something changes on screen every ~1 s:** sentences longer than ~1.3 s get a second camera keyframe/hard cut mid-sentence
+  (split the shot or add a punch-in on the key word). Never hold the same framing > 1.5 s.
+- **Pattern interrupt every ~5 s:** alternate glitch, white flash, quick zoom, colour shift, or a 0.3 s freeze on the key word.
+- **Exaggerate failures 2×** vs. before (bigger tilt/wobble/splash, camera shake), always with a strong SFX.
+- **No dead air:** TTS `GAP = 0.06` (template default), breakdown before the reveal ≤ 1.2 s, SFX on every cut and pill.
+- **Big centre pills** for the 3–5 key beats (problem, "NOT EVEN CLOSE", reveal, "NOPE/EXACTLY", payoff), placed so they never cover the subject.
+- **Seamless loop:** the last sentence should flow back into the first (e.g. ends "…and that's why" → first line), and the last shot
+  should look close to the first shot so the replay feels continuous. The ending must not slow down; cut on the last word + 0.4 s.
 
 ## 3. Build the video
 ```

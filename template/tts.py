@@ -16,7 +16,7 @@ S = [
  "And in one tower in Taipei, you can actually go and see it.",
  "So next time you're up high, there might be a giant ball swinging right above you.",
 ]
-GAP = 0.12
+GAP = 0.06
 SR = 22050
 out = []; words = []; sents = []; t = 0.25
 out.append(np.zeros(int(SR*0.25), np.int16))
