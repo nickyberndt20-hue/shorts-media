@@ -1,6 +1,6 @@
 # Shorts pipeline — how every scheduled run works
 
-You are producing ONE YouTube Short for the channel and scheduling it via Metricool.
+You are producing ONE YouTube Short for the channel and scheduling it via Buffer (YouTube + TikTok; Metricool only as fallback, see 4a).
 Work fully autonomously. Never fake a result: if a step fails and you cannot fix it, stop and report what failed.
 
 ## 0. Setup (fresh session)
@@ -79,29 +79,34 @@ cp final.mp4 /home/claude/shorts-media/media/<YYYY-MM-DD>_<HHMM>_<slug>.mp4
 cd /home/claude/shorts-media && git add media videos/<...>/*.py topics.md && git commit -m "Short: <title>" && git -c push.negotiate=true push
 curl -sI https://raw.githubusercontent.com/nickyberndt20-hue/shorts-media/main/media/<file>.mp4 | head -1   # must be 200
 ```
-(Do NOT commit shots/, wav files, stills.) Then Metricool `createScheduledPost`:
-- `blogId`: `8428205`, timezone `Europe/Berlin`, `date` = slot time today (08:00, 13:00 or 21:00, ISO with +01:00 / +02:00 in summer).
-- `info`: `autoPublish: true`, `providers: [{"network":"youtube"}]`, `media: [<raw URL>]`, `publicationDate: {dateTime: "YYYY-MM-DDTHH:MM:00", timezone: "Europe/Berlin"}`,
-  `text` = description (2–3 sentences, hook + what you learn) + blank line + 5–8 hashtags (#shorts first, then topic tags like #engineering #physics #howitworks),
-  `youtubeData: {title: "<max 70 chars, curiosity title>", type: "short", privacy: "public", tags: [8–12 keywords], category: "SCIENCE_TECHNOLOGY", madeForKids: false, isAiGeneratedContent: false}`,
-  `draft: false`, `firstCommentText: ""`, `descendants: []`, `shortener: false`, `smartLinkData: {ids: []}`, `hasNotReadNotes: false`, `mediaAltText: []`.
-- Confirm with `getScheduledPosts` that the post exists at the right time.
+(Do NOT commit shots/, wav files, stills.)
 
-### 4a. TikTok too (owner request, 2026-12-02)
-- Every Short also goes to TikTok, in the SAME `createScheduledPost` call (same video, same slot time).
-- First call Metricool `getBrandSettings` and look at brand 8428205's `networksData`. If it contains a TikTok entry:
-  - `providers: [{"network":"youtube"}, {"network":"tiktok"}]`
-  - add `tiktokData: {title: "<same as YouTube title>", privacyOption: "PUBLIC_TO_EVERYONE", disableComment: false, disableDuet: false,
-    disableStitch: false, commercialContentThirdParty: false, commercialContentOwnBrand: false, autoAddMusic: false, isAigc: false}`
-  - `text` is used as the TikTok caption too (it already has hook + hashtags; keep it under ~2,000 characters).
-- If TikTok is NOT connected in Metricool: post to YouTube only as before, do not fail the run, and add one line to the final report:
-  "TikTok not connected in Metricool (brand 8428205) — posted YouTube only."
-- If Metricool rejects the post because of the TikTok part, retry once with YouTube only and report the exact TikTok error.
-- Duplicate check (step 3 of the task): count a slot as taken if a YouTube post is already scheduled within 30 min of it.
+### 4a. Schedule with Buffer (owner decision, 2026-12-02 — Buffer replaces Metricool as the main scheduler)
+Buffer Free has no monthly post cap (only max 10 scheduled posts per channel at a time), Metricool Free publishes only 20 posts/month.
+- `get_account` → organization **"My organization"** (`6b0f98806cf90edc0bf2e801`), timezone Europe/Berlin. Use its `currentTime` for "now".
+- `list_channels` (that organization) → take the channel IDs whose `service` is `youtube` and `tiktok`. Never guess IDs.
+- **Duplicate check:** `list_posts` with those channelIds, `status: ["scheduled","sending","sent"]`, `dueAt` = slot ± 30 min.
+  If a post already exists for a channel in that window, do not create another one for that channel.
+- One `create_post` per channel (same video, same slot), `mode: "customScheduled"`, `dueAt: "YYYY-MM-DDTHH:MM:00+01:00"` (+02:00 in summer),
+  `schedulingType: "automatic"`, `assets: [{video: {url: <raw URL>}}]`,
+  `text` = description (2–3 sentences, hook + what you learn) + blank line + 5–8 hashtags (#shorts first, then topic tags like #engineering #physics #howitworks).
+  - YouTube: `metadata.youtube = {type: "short", title: "<max 70 chars, curiosity title>", categoryId: "28", privacy: "public", madeForKids: false, isAiGenerated: false}`
+    (28 = Science & Technology).
+  - TikTok: `metadata.tiktok = {title: "<same title>", isAiGenerated: false}`.
+- Confirm with `list_posts` (or `get_post`) that each post exists with status `scheduled` at the right time and no `error`.
+  If Buffer later reports a post as `error`, put the exact error text in the report.
+- **Fallback:** if a channel (YouTube or TikTok) is not connected in Buffer, or Buffer refuses the post for it, schedule that network
+  via Metricool instead (blogId `8428205`, `createScheduledPost`, `autoPublish: true`, `providers: [{"network":"youtube"}]` and/or `{"network":"tiktok"}`,
+  `media: [<raw URL>]`, `publicationDate: {dateTime, timezone: "Europe/Berlin"}`, same text,
+  `youtubeData: {title, type: "short", privacy: "public", tags: [8–12 keywords], category: "SCIENCE_TECHNOLOGY", madeForKids: false, isAiGeneratedContent: false}`,
+  `tiktokData: {title, privacyOption: "PUBLIC_TO_EVERYONE", disableComment: false, disableDuet: false, disableStitch: false, commercialContentThirdParty: false,
+  commercialContentOwnBrand: false, autoAddMusic: false, isAigc: false}`, `draft: false`, `firstCommentText: ""`, `descendants: []`, `shortener: false`,
+  `smartLinkData: {ids: []}`, `hasNotReadNotes: false`, `mediaAltText: []`) and say so in the report. Before using the fallback, also check Metricool
+  `getScheduledPosts` around the slot so nothing is doubled. Metricool Free only publishes 20 posts per month — mention it if the fallback was used.
 
 ## 5. Log
 Append to `topics.md`: date/slot, title, one-line summary, media file. Commit + push.
 Delete media files older than 14 days from `media/` (they are already on YouTube) to keep the repo small.
 
 ## Final report (short)
-Title, scheduled time, Metricool planner URL, and any problem.
+Title, scheduled time, which scheduler/channels got it (Buffer post IDs, or Metricool planner URL if the fallback was used), and any problem.
