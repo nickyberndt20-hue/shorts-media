@@ -87,6 +87,18 @@ curl -sI https://raw.githubusercontent.com/nickyberndt20-hue/shorts-media/main/m
   `draft: false`, `firstCommentText: ""`, `descendants: []`, `shortener: false`, `smartLinkData: {ids: []}`, `hasNotReadNotes: false`, `mediaAltText: []`.
 - Confirm with `getScheduledPosts` that the post exists at the right time.
 
+### 4a. TikTok too (owner request, 2026-12-02)
+- Every Short also goes to TikTok, in the SAME `createScheduledPost` call (same video, same slot time).
+- First call Metricool `getBrandSettings` and look at brand 8428205's `networksData`. If it contains a TikTok entry:
+  - `providers: [{"network":"youtube"}, {"network":"tiktok"}]`
+  - add `tiktokData: {title: "<same as YouTube title>", privacyOption: "PUBLIC_TO_EVERYONE", disableComment: false, disableDuet: false,
+    disableStitch: false, commercialContentThirdParty: false, commercialContentOwnBrand: false, autoAddMusic: false, isAigc: false}`
+  - `text` is used as the TikTok caption too (it already has hook + hashtags; keep it under ~2,000 characters).
+- If TikTok is NOT connected in Metricool: post to YouTube only as before, do not fail the run, and add one line to the final report:
+  "TikTok not connected in Metricool (brand 8428205) — posted YouTube only."
+- If Metricool rejects the post because of the TikTok part, retry once with YouTube only and report the exact TikTok error.
+- Duplicate check (step 3 of the task): count a slot as taken if a YouTube post is already scheduled within 30 min of it.
+
 ## 5. Log
 Append to `topics.md`: date/slot, title, one-line summary, media file. Commit + push.
 Delete media files older than 14 days from `media/` (they are already on YouTube) to keep the repo small.
