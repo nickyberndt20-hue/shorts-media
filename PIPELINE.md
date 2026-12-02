@@ -15,6 +15,14 @@ If the push is rejected, `git pull --rebase origin main`; if the lock file now c
 (another run was first), stop as above. Only the run whose push of the lock succeeded continues.
 Delete lock files older than 14 days together with the old media (step 5).
 
+## 0b. One-off requests from the owner (do them, then delete the entry in the same commit as the topic log)
+- **Shoutout to Basti and Semih (owner request, 2026-12-02) — in the NEXT video only.**
+  Add one short spoken line near the end, before the loop line: "Shoutout to Basti and Semih!" (counts as an extra sentence; 14 sentences is OK for this one).
+  Show a BIG centre pill "SHOUTOUT BASTI & SEMIH" during that line, with a pop + ding SFX. Captions must spell the names "BASTI" and "SEMIH".
+  Listen to the Piper output: "Semih" should sound like "SEH-mee". If it doesn't, feed TTS a phonetic spelling (e.g. "Semee") but keep the caption/pill text "SEMIH"
+  (replace the word text in timing.json after TTS). Mention "Shoutout to Basti and Semih!" in the post description too.
+  After this video is scheduled, remove this entry from PIPELINE.md.
+
 ## 0. Setup (fresh session)
 ```
 cd /home/claude/shorts-media   # repo clone (git pull first)
