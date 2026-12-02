@@ -3,6 +3,18 @@
 You are producing ONE YouTube Short for the channel and scheduling it via Buffer (YouTube + TikTok; Metricool only as fallback, see 4a).
 Work fully autonomously. Never fake a result: if a step fails and you cannot fix it, stop and report what failed.
 
+## 0a. Slot lock (prevents two runs making the same slot)
+Right after the git pull, before anything else:
+```
+cd /home/claude/shorts-media && git pull --ff-only origin main
+L=locks/<YYYY-MM-DD>_<HHMM>.lock      # the publishing slot, e.g. locks/2026-12-02_0800.lock
+test -e $L && echo "slot already taken" # -> stop: report "slot already handled by another run" and do nothing else
+mkdir -p locks && date -u > $L && git add $L && git commit -m "Lock slot <YYYY-MM-DD> <HHMM>" && git push origin main
+```
+If the push is rejected, `git pull --rebase origin main`; if the lock file now came from the remote with different content
+(another run was first), stop as above. Only the run whose push of the lock succeeded continues.
+Delete lock files older than 14 days together with the old media (step 5).
+
 ## 0. Setup (fresh session)
 ```
 cd /home/claude/shorts-media   # repo clone (git pull first)
