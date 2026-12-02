@@ -15,6 +15,7 @@
 | 2026-12-01 08:00 | Why your tires have grooves (and hidden bumps) | smooth tire = most rubber on dry road, rain: water can't escape -> hydroplaning, grooves let water escape, tread wears shallow -> hydroplanes again, wear bars in the grooves show when to replace | media/2026-12-01_0800_tire-grooves.mp4 |
 | 2026-12-01 13:00 | Why your town keeps its water on giant legs | water tower: pump alone must be sized for morning peak (sad dribble / giant expensive pump), raised tank uses gravity for pressure, taller = more push, small pump refills at night, tank covers the rush, ~1 day of water in a power outage | media/2026-12-01_1300_water-tower.mp4 |
 | 2026-12-01 21:00 | Why tall chimneys wear a weird spiral | wind sheds alternating swirls (left/right) that tug a round chimney sideways, timing like pushing a swing grows the wobble, spiral fins (helical strakes) make swirls peel off at different heights so they never line up, fins add a lot of drag -> only on the top third where it swings most | media/2026-12-01_2100_chimney-spiral.mp4 |
+| 2026-12-02 08:00 | What actually stops a falling elevator | single-rope hoists could fall, now several ropes that each can hold the car alone, overspeed governor wheel on its own rope: too fast -> flyweights fling out and lock it, the stopped rope yanks steel wedges (safety gear) into the guide rails, car stops gradually | media/2026-12-02_0800_elevator-brake.mp4 |
 
 ## Idea backlog (optional, verify facts first)
 - Why escalator handrails move slightly faster/slower than the steps? (check facts)
