@@ -80,6 +80,25 @@ real living private people, recent tragedies or attacks, anything that could mak
 Fact-check with at least 2 good sources. Title + description must not claim the theory is true: use "Was X faked? The physics says no." or
 "This conspiracy was actually real", and say the real answer in the description. Hook style stays the same (fast, plain words, 2c).
 
+## 1d. Video formats — variety + learn what works (owner request, 2026-12-03)
+Every video has a FORMAT (how the story is told) in addition to its category (what it is about). Formats:
+| Format | Structure (keep 2c length/pace rules) |
+|---|---|
+| **fix-chain** (current default) | problem → fix → "Wait… right?" → "Nope." → real trick → payoff → loop/question |
+| **what-if** | "What if you …?" (drill through Earth, stop Earth spinning, bridge made of glass) → escalate step by step with big visuals → real-physics answer → "Would you try it?" |
+| **guess-first** | show 2–3 options (A/B/C pills) → "Guess before I tell you." → 1.0 s pause with ticking SFX → reveal + why → "Did you get it? Comment A, B or C." |
+| **fact-or-fake** | one surprising claim on screen → "Fact or fake?" → evidence beats → verdict pill (FACT / FAKE) → "Fooled you?" (1c rules for myths still apply) |
+| **top-3** | "3 things that …" → #3, #2, #1 each 7–9 s with its own mini-visual, #1 the most dramatic → "Which one shocked you?" |
+| **scale** | "How big is …?" → compare to things everyone knows (bus, football field, Eiffel-like tower without brands) → zoom-outs → final mind-blow number |
+Rules (explore vs. exploit, same idea as 1a):
+- Log the format in the `topics.md` row ("[format: …]") and in a "Format" column in `performance.md`; keep a format table there (judged videos, median YouTube views, median TikTok views, average watch time).
+- Choose per video: about 2 of 3 videos use one of the **top 2 formats** by median views; about 1 of 3 **explores** a format with fewer than 3 judged videos.
+  Until each format has 3 judged videos, rotate through the untested ones first.
+- In batch mode the 3 videos of one day must use at least 2 different formats, and never the same format more than 3 videos in a row overall.
+- When a format has 4+ judged videos and its median is below half the channel median, stop using it (note it in Learnings); it may be retried once after 4 weeks.
+- Formats and categories combine freely (e.g. what-if + space, guess-first + vehicles); pick the pair that fits the topic best.
+- Add a new format idea to this table only after noting it in Learnings, and test it like the others.
+
 ## 1. Pick a topic
 - Read `topics.md`. Never repeat a topic or a close variant that is listed there. Choose the category per 1a.
 - Good topics: everyday engineering/physics "why is X built like this" with a **problem → solution → new problem → solution** chain
@@ -88,6 +107,7 @@ Fact-check with at least 2 good sources. Title + description must not claim the 
 - **Fact-check every claim with web search before writing.** Only state things that sources support. No invented numbers. No real brands/logos/characters drawn.
 
 ## 2. Script (style that works on this channel — keep it!)
+- The beat chain below is the **fix-chain** format. Other formats (1d) use their own structure from the 1d table; all other style rules here and in 2a–2c stay.
 - English, 11–13 short sentences, 25–32 s total (see 2c).
 - Sentence 1 = cold-open hook that shows the payoff/danger first ("Heat did this to a train track…", "This giant ball is the only reason…").
 - Then: "If you do X, Y happens." → problem → "The old fix? …" → **"Problem solved? Not even close." / "Not really."** → new problem
