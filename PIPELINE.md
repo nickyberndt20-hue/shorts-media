@@ -7,7 +7,7 @@ Work fully autonomously. Never fake a result: if a step fails and you cannot fix
 Right after the git pull, before anything else:
 ```
 cd /home/claude/shorts-media && git pull --ff-only origin main
-L=locks/<YYYY-MM-DD>_<A|B|C>.lock     # the run's slot (A = 06:25 run, B = 11:25 run, C = 16:25 run), e.g. locks/2026-12-04_A.lock
+L=locks/<YYYY-MM-DD>_<A|B|C>.lock     # the run's slot (batch mode: the 05:25 run takes A, then B, then C, each lock right before starting that video; the 11:25 / 16:25 runs are backups), e.g. locks/2026-12-04_A.lock
 test -e $L && echo "slot already taken" # -> stop: report "slot already handled by another run" and do nothing else
 mkdir -p locks && date -u > $L && git add $L && git commit -m "Lock slot <YYYY-MM-DD> <A|B|C>" && git push origin main
 ```
@@ -52,9 +52,9 @@ The task runs three times a day. Each run owns a **window**; the run picks the e
 
 | Slot | Run starts | Window (Europe/Berlin) | Start default YT / TT |
 |---|---|---|---|
-| A | 06:25 | 08:00 – 11:30 | 10:00 / 10:00 |
-| B | 11:25 | 13:00 – 16:45 | 16:00 / 16:00 |
-| C | 16:25 | 17:30 – 21:30 | 18:00 / 18:00 |
+| A | 05:25 (batch: makes A, B, C) | 08:00 – 11:30 | 10:00 / 10:00 |
+| B | 11:25 (backup only) | 13:00 – 16:45 | 16:00 / 16:00 |
+| C | 16:25 (backup only) | 17:30 – 21:30 | 18:00 / 18:00 |
 
 Defaults come from Metricool `getBestTimeToPostByNetwork` (blogId 8428205, checked 2026-12-03): YouTube peaks around 10:00 and 15:00–16:00,
 weak after 20:00; TikTok peaks around 10:00, 12:00 and 18:00. Rules:
@@ -181,8 +181,9 @@ Buffer Free has no monthly post cap (only max 10 scheduled posts per channel at 
 - Confirm with `list_posts` (or `get_post`) that each post exists with status `scheduled` at the right time and no `error`.
   If Buffer later reports a post as `error`, put the exact error text in the report.
 - **YouTube = 2 videos per day, TikTok = 3 (owner decision 2026-12-03: no paid plans).** Buffer Free allows only 2 YouTube posts per rolling 24 h
-  (paid plans 5/100), shareNow posts count too. So: the slot whose YouTube videos had the LOWEST median views in performance.md skips YouTube
-  (until there is enough data: slot A, the morning slot, skips YouTube). In the skipping slot, make the video as usual and post it to TikTok only.
+  (paid plans 5/100), shareNow posts count too. **Batch mode (owner request, 2026-12-03):** the morning run makes all 3 videos of the day (A, B, C),
+  rates each for virality (section 4b) and the LOWEST-rated video goes to TikTok only; the other two go to YouTube + TikTok.
+  Only if a backup run (11:25 / 16:25) had to make a video itself (batch did not reach that slot), it posts YouTube only if the 24 h safety check allows.
   Safety check before every YouTube post: `list_posts` for the YouTube channel, status sent/sending/scheduled/draft, from (planned time − 24 h 10 min)
   to (planned time + 24 h 10 min). If that already holds 2, skip YouTube for this video and say so. Do NOT use Metricool for regular YouTube posts;
   its 20 free posts/month are kept only as an emergency fallback when Buffer refuses a post (error), not for the daily limit.
@@ -195,6 +196,17 @@ Buffer Free has no monthly post cap (only max 10 scheduled posts per channel at 
   commercialContentOwnBrand: false, autoAddMusic: false, isAigc: false}`, `draft: false`, `firstCommentText: ""`, `descendants: []`, `shortener: false`,
   `smartLinkData: {ids: []}`, `hasNotReadNotes: false`, `mediaAltText: []`) and say so in the report. Before using the fallback, also check Metricool
   `getScheduledPosts` for the slot's window so nothing is doubled. Metricool Free only publishes 20 posts per month — mention it if the fallback was used.
+
+### 4b. Virality score (batch mode, owner request 2026-12-03)
+After all videos of the batch are finalized, rate each one honestly from its final.mp4 contact sheet, script and title, 1–10 per criterion:
+1. **Hook** — is the first frame dramatic and already moving, and does sentence 1 (≤ 8 words) create instant stakes/surprise?
+2. **Curiosity** — would a stranger need to know the answer (title + open loop in the first 4 s)?
+3. **Category track record** — median YouTube views of this category/angle in performance.md (top category = 10, testing/unknown = 5, weak = 2).
+4. **Visual drama** — big failures, clear motion every ~1 s, readable labels, nothing static (judge the contact sheet).
+5. **Pacing & loop** — 25–32 s, no slow sentence, last line loops into the first, ends with a comment question.
+Score = weighted sum: Hook ×3, Curiosity ×2, Category ×2, Visual ×2, Pacing ×1 (max 100). Ties: the lower Category score loses.
+Write every video's score and the five sub-scores in performance.md (column "Score"), so the weekly report can check whether the score predicts views;
+if it doesn't after 3+ weeks, adjust the weights here and note why.
 
 ## 5. Log
 Append to `topics.md`: date + posting times (YT/TT), title, one-line summary, media file. Commit + push.
