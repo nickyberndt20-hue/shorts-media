@@ -25,8 +25,26 @@ cd /home/claude/shorts-media   # repo clone (git pull first)
 ```
 Rendering uses headless OpenGL (moderngl + EGL/llvmpipe), voice is Piper `en_US-ryan-high` (NORMAL pitch, no pitch shifting, `--length-scale 0.86`).
 
+## 1a. Learn from what works (owner request, 2026-12-03) — do this BEFORE picking the topic
+1. Buffer `list_posts` (organization "My organization", both channels, `status: ["sent"]`, `includeMetrics: true`, last 21 days, `first: 50`).
+   Update the rows in `performance.md` (views, TikTok average watch time, likes). Add a row for the video you make in this run (Judged = no).
+2. Mark videos at least 48 h old as judged. Recompute the category and angle tables (median YouTube views). Rewrite "Learnings" in 1–3 short lines.
+3. **Choose the category with this rule (explore vs. exploit):**
+   - Normally (about 2 of every 3 runs) pick from the **top 2 categories** by median views, using the **best angle** (currently: danger hooks).
+   - About 1 of every 3 runs, **explore**: pick a category that is still "testing" (fewer than 3 judged videos) or a brand-new one from the list below.
+     Simple rule: explore when the slot is 13:00. If the 13:00 run is skipped or fails, the next run explores instead.
+   - Never the same category more than 2 videos in a row. Never repeat a topic from `topics.md`.
+   - When a category has 3+ judged videos and its median is below half the channel median, stop using it (note it in Learnings).
+4. Wider topic spectrum (all must still fit the problem → fix → new problem → fix chain, be fact-checked and drawable with simple 3D shapes):
+   buildings & megastructures · vehicles & roads · trains · ships & the sea · aviation · space & rockets · energy & power · your home & kitchen ·
+   tech you carry (phones, headphones, batteries) · nature's physics (lightning, waves, avalanches) · animals that solved engineering problems ·
+   survival / extreme environments (deep sea, desert, polar) · famous engineering fails and how they were fixed (historical, no gore).
+   Not allowed: weapons how-tos, real brands/logos, real people's likenesses, medical advice.
+5. Put the category + angle in the `topics.md` row ("[category / angle]") and in `performance.md`.
+6. In the final report add one line: "Chose <category>/<angle> because <exploit: top category | explore: testing>."
+
 ## 1. Pick a topic
-- Read `topics.md`. Never repeat a topic or a close variant that is listed there.
+- Read `topics.md`. Never repeat a topic or a close variant that is listed there. Choose the category per 1a.
 - Good topics: everyday engineering/physics "why is X built like this" with a **problem → solution → new problem → solution** chain
   that can be shown with simple 3D primitives (boxes, cylinders, spheres, tubes, particles).
   Examples done: toilet tank float, sink P-trap, round plane windows + breather hole, rail expansion gaps / welded rail, skyscraper tuned mass damper.
