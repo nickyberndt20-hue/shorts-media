@@ -175,6 +175,12 @@ Buffer Free has no monthly post cap (only max 10 scheduled posts per channel at 
   - TikTok: `metadata.tiktok = {title: "<same title>", isAiGenerated: false}`.
 - Confirm with `list_posts` (or `get_post`) that each post exists with status `scheduled` at the right time and no `error`.
   If Buffer later reports a post as `error`, put the exact error text in the report.
+- **YouTube limit in Buffer Free = 2 posts per rolling 24 h (found 2026-12-03; the 3rd post fails with "The daily posting limit for this channel has been reached").**
+  Manual "Share now" posts count too. Before creating the YouTube post: `list_posts` for the YouTube channel, status sent/sending/scheduled, `dueAt`
+  from (your planned YouTube time − 24 h 10 min) to (planned time + 24 h 10 min). If that already holds 2 posts, do NOT schedule YouTube in Buffer;
+  use the Metricool fallback below for YouTube instead (Metricool Free: 20 posts/month — count Metricool posts this month with getScheduledPosts/
+  the report history; if 20 are used, skip YouTube for this video, keep TikTok, and say so in the report). TikTok via Buffer has no such limit so far.
+  (Planned fix: own YouTube Data API upload, see owner discussion 2026-12-03 — replace this rule once it exists.)
 - **Fallback:** if a channel (YouTube or TikTok) is not connected in Buffer, or Buffer refuses the post for it, schedule that network
   via Metricool instead (blogId `8428205`, `createScheduledPost`, `autoPublish: true`, `providers: [{"network":"youtube"}]` and/or `{"network":"tiktok"}`,
   `media: [<raw URL>]`, `publicationDate: {dateTime, timezone: "Europe/Berlin"}`, same text,
