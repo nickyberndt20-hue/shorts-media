@@ -112,8 +112,8 @@ for k in range(4):
     add(sc.T_DANGER - 0.1 + k*0.32, 0.18*np.sign(np.sin(2*np.pi*(880 if k % 2 == 0 else 660)*u))*np.minimum(1, (0.22-u)/0.05))
 cr = np.array([1.0 if sc.shot_of(x)[1] == 'taipei' else 0.0 for x in ctrl]); cr = np.convolve(cr, np.ones(30)/30, 'same')
 sfx += bp(rng.standard_normal(N), 300, 1200)*(0.6+0.4*np.sin(2*np.pi*3.1*t)*np.sin(2*np.pi*1.7*t))*np.interp(t, ctrl, cr)*0.25
-mix = voice*1.0 + music*0.40 + sfx*0.30   # music raised 0.30 -> 0.40 (owner request 2026-12-03)
-print('rms voice', np.sqrt(np.mean(voice**2)), 'music', np.sqrt(np.mean((music*0.40)**2)), 'sfx', np.sqrt(np.mean((sfx*0.30)**2)))
+mix = voice*1.0 + music*0.50 + sfx*0.30   # music raised 0.30 -> 0.50 (owner request 2026-12-03)
+print('rms voice', np.sqrt(np.mean(voice**2)), 'music', np.sqrt(np.mean((music*0.50)**2)), 'sfx', np.sqrt(np.mean((sfx*0.30)**2)))
 stt = np.stack([mix, mix], 1)
 stt[:, 0] += 0.03*np.roll(mus, 260)*0.3; stt[:, 1] -= 0.03*np.roll(mus, 260)*0.3
 stt = np.clip(stt/np.max(np.abs(stt))*0.9, -1, 1)

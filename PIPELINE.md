@@ -145,7 +145,7 @@ mkdir -p videos/<YYYY-MM-DD>_<HHMM>_<slug> && cp template/*.py videos/<...>/ && 
    - Never the same track as in any of the last 3 videos (check `topics.md`), so all 7 rotate.
    - The default start offset is the strongest part of the track; you may pass `start=` to line a beat hit up with the hook.
    - The breakdown before the reveal is built in (`drop_t`); keep SFX as before. Voice must stay clearly on top: after `python3 audio.py`,
-     "music" rms (printed by audio.py) should be about 0.35–0.5 of "voice" rms (raised 2026-12-03, owner wants the music a bit louder); if not, change `target_rms` in the `bgm.load` call.
+     "music" rms (printed by audio.py) should be about 0.45–0.6 of "voice" rms (raised 2026-12-03, owner wants the music a bit louder); if not, change `target_rms` in the `bgm.load` call.
    - Note the track in the `topics.md` row ("[music: <track>]") and in the Music column of `performance.md`, so we learn which tracks work.
    - If YouTube or TikTok mutes or blocks a video because of the music, write it in the report and stop using that track (mark it in index.json `"blocked": true`).
 5. Check stills before the full render: `python3 render.py still 2.0 6.0 …` (one per shot) and LOOK at them (contact sheet). Fix framing, unreadable shots, labels covering the subject.

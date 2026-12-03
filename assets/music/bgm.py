@@ -15,12 +15,23 @@ def _decode(path, sr):
                          capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.int16).astype('f4')/32768
 
+LOGO_CUT = 5.0   # every track ends with the TikTok audio logo ~4.3 s before the end (+ silence) -> always cut the last 5 s
+
+def _strip_end(x, sr):
+    """Remove the TikTok audio logo at the end and any quiet fade-out before it (owner request 2026-12-03)."""
+    x = x[:max(sr, len(x) - int(LOGO_CUT*sr))]
+    fr = sr//4
+    end = len(x)
+    while end > sr*10 and np.sqrt(np.mean(x[end - fr:end]**2)) < 0.015:   # drop silent / faded tail
+        end -= fr
+    return x[:end]
+
 def load(name, dur, sr=44100, drop_t=None, start=None, target_rms=0.18, breakdown=0.95):
     """Return a mono music bed of `dur` seconds.
     drop_t: time of the big reveal; the music gets filtered + quieter for `breakdown` s before it and hits full on drop_t.
     start: offset into the track (default: the strong section from index.json)."""
     info = INDEX[name]
-    x = _decode(os.path.join(HERE, info['file']), sr)
+    x = _strip_end(_decode(os.path.join(HERE, info['file']), sr), sr)
     s0 = info['start'] if start is None else start
     N = int(dur*sr); i0 = int(s0*sr)
     seg = x[i0:i0 + N]
