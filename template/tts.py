@@ -1,5 +1,28 @@
 import json, subprocess, wave, numpy as np, re, sys, os
+# Voice: Kokoro "am_adam" (chosen by the channel owner, 2026-12-03). Piper ryan is only a fallback.
+KOKORO_MODEL = os.path.expanduser("~/tts/kokoro-v1.0.onnx")
+KOKORO_VOICES = os.path.expanduser("~/tts/voices-v1.0.bin")
+KOKORO_VOICE = os.environ.get("KOKORO_VOICE", "am_adam")
+KOKORO_SPEED = float(os.environ.get("KOKORO_SPEED", "1.1"))
 VOICE = os.environ.get("PIPER_VOICE", os.path.expanduser("~/tts/en_US-ryan-high.onnx"))
+_kokoro = None
+if os.path.exists(KOKORO_MODEL) and os.path.exists(KOKORO_VOICES):
+    from kokoro_onnx import Kokoro
+    from scipy.signal import resample_poly
+    _kokoro = Kokoro(KOKORO_MODEL, KOKORO_VOICES)
+    print("voice: kokoro", KOKORO_VOICE)
+else:
+    print("WARNING: Kokoro model missing, falling back to Piper ryan")
+
+def synth(text, fn):
+    if _kokoro is not None:
+        a, sr = _kokoro.create(text, voice=KOKORO_VOICE, speed=KOKORO_SPEED, lang="en-us")
+        a = resample_poly(a, 22050, sr)  # pipeline works at 22050 Hz
+        a = np.clip(a * 32767, -32768, 32767).astype(np.int16)
+        w = wave.open(fn, "wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(22050); w.writeframes(a.tobytes()); w.close()
+    else:
+        subprocess.run(["python3","-m","piper","-m",VOICE,"-f",fn,
+                        "--length-scale","0.86","--sentence-silence","0"], input=text.encode(), check=True, capture_output=True)
 S = [
  "This giant ball is the only reason people at the top of this tower don't throw up.",
  "If you build a skyscraper this tall, the wind makes it sway like a tree.",
@@ -22,8 +45,7 @@ out = []; words = []; sents = []; t = 0.25
 out.append(np.zeros(int(SR*0.25), np.int16))
 for i, s in enumerate(S):
     fn = f"./s{i}.wav"
-    subprocess.run(["python3","-m","piper","-m",VOICE,"-f",fn,
-                    "--length-scale","0.86","--sentence-silence","0"], input=s.encode(), check=True, capture_output=True)
+    synth(s, fn)
     w = wave.open(fn); a = np.frombuffer(w.readframes(w.getnframes()), np.int16); w.close()
     # trim lead/trail silence
     env = np.abs(a.astype(float))

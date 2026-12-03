@@ -27,7 +27,7 @@ Delete lock files older than 14 days together with the old media (step 5).
 cd /home/claude/shorts-media   # repo clone (git pull first)
 ./setup.sh
 ```
-Rendering uses headless OpenGL (moderngl + EGL/llvmpipe), voice is Piper `en_US-ryan-high` (NORMAL pitch, no pitch shifting, `--length-scale 0.86`).
+Rendering uses headless OpenGL (moderngl + EGL/llvmpipe), voice is Kokoro `am_adam` (speed 1.1, NORMAL pitch, no pitch shifting; chosen by the channel owner on 2026-12-03). Always use the current `template/tts.py`, never copy an older video's tts.py. Piper `en_US-ryan-high` is only an automatic fallback if the Kokoro model files are missing (then mention it in the report).
 
 ## 1a. Learn from what works (owner request, 2026-12-03) — do this BEFORE picking the topic
 1. Buffer `list_posts` (organization "My organization", both channels, `status: ["sent"]`, `includeMetrics: true`, last 21 days, `first: 50`).
