@@ -22,21 +22,25 @@ Delete lock files older than 14 days together with the old media (step 5).
   (owner override of the 25–32 s rule). After this video, delete `assets/aura/` and this entry.
   - Style: **no voice-over (skip TTS)**, the sound is the ONLY audio (optional deep boom/impact SFX exactly on 27.48, quiet elsewhere).
     Dark, cinematic, near black-and-white (desaturated, crushed blacks, film grain, vignette), slow-motion, heavy contrast, dust/glow.
-  - Concept: **"Engineering's quiet legends" — the build-up explodes like an atomic bomb on the drop.**
-    - 0–12.8 s (quiet): slow, dark tease. Hero parts from earlier videos introduced like characters, one per ~3 s, big wide-letter-spaced
-      title + small subtitle: `THE BALL` / `- aka tuned mass damper`, `THE SPIRAL` / `- aka helical strakes`, `THE WALL` / `- aka watertight bulkhead`,
-      `THE WEDGE` / `- aka elevator safety gear` (reuse/adapt models from those `videos/*/scene.py`). Slow push-ins, titles fade in on beats.
-    - 12.8–16.5 s (loud swell): one hard, intense moment (e.g. chimney wobbling, ship tilting), flash on 12.8.
-    - 16.5–25 s (calm/tension): `THE CONE` / `- aka coned train wheel`, then slow darkening, everything goes quiet and still.
-    - 25–27.48 s (build-up): faster and faster cuts on the beats, camera shake growing, a bright point glowing in the dark at the centre,
-      screen dims to almost black right before the drop.
-    - **27.48 s DROP = ATOMIC BOMB:** blinding white flash (2–3 frames full white), then a huge explosion — rising mushroom cloud
-      (particles + glowing core), expanding shockwave ring across the ground, dust wall, heavy camera shake, slight chromatic aberration/glitch.
-      Big centre title on the drop: `ENGINEERING` / `- aka the reason you're alive`.
-    - 27.48–38 s: full energy — hard cuts on every beat/strong hit (0.4–0.8 s shots) through all heroes, flashes/zooms on hits,
-      shockwave/flash accents, end on the mushroom cloud / shot close to the first frame, cut with the fade at 38.0 s.
+  - **Topic: THE ATOMIC BOMB** (an aura edit ABOUT the atomic bomb — owner clarified 2026-12-03). Historical/awe level only:
+    no build details, no design specifics, nothing that explains how to make one. Only 3D primitives/particles, no real people, no real photos.
+    Fact-check every on-screen claim with web search (e.g. Trinity test date, "brighter than the sun"-type claims) — only keep what sources support.
+    - 0–12.8 s (quiet): dark, slow tease, characters introduced with big wide-letter-spaced title + small subtitle, e.g.
+      `THE ATOM` / `- aka smaller than you can imagine` (glowing sphere-nucleus with orbiting particles),
+      `THE SPLIT` / `- aka fission` (one nucleus splits into two glowing halves, abstract), `THE CHAIN` / `- aka chain reaction`
+      (abstract: one particle hits a ball, it splits, more particles fly out, multiplying). Slow push-ins, titles fade in on beats.
+    - 12.8–16.5 s (loud swell): the chain reaction multiplies across the screen, flash on 12.8.
+    - 16.5–25 s (calm/tension): desert at night, a lonely steel tower with a small shape on top (abstract, no details),
+      title `TRINITY` / `- aka July 16, 1945` (verify), slow darkening, everything goes still.
+    - 25–27.48 s (build-up): faster cuts on the beats (tower, desert, atom, tower), growing camera shake,
+      a tiny bright point at the top of the tower, screen dims to almost black right before the drop.
+    - **27.48 s DROP = DETONATION:** blinding white flash (2–3 frames full white), fireball, rising mushroom cloud
+      (particles + glowing core), expanding shockwave ring over the desert, dust wall, heavy camera shake, slight glitch.
+      Big centre title on the drop: `THE BOMB` / `- aka the day the world changed`.
+    - 27.48–38 s: full energy — hard cuts on every beat/strong hit (0.4–0.8 s shots): cloud from different angles, shockwave,
+      atom splitting, chain reaction, flashes/zooms on hits; end on the mushroom cloud, cut with the fade at 38.0 s.
   - 1080×1920, same render pipeline; `finalize.py` checks that need voice/timing can be skipped for this one.
-  - Title e.g. "Engineering parts with insane aura", description 1–2 sentences + hashtags `#shorts #aura #engineering #edit #physics`.
+  - Title e.g. "The atomic bomb has insane aura", description 1–2 neutral, factual sentences + hashtags `#shorts #aura #physics #history #edit`.
     Log it in `topics.md` as an aura edit (not a new topic).
   - Note for the report: the sound comes from someone else's TikTok edit; mention any copyright/Content-ID claim if Buffer or YouTube reports one.
 
