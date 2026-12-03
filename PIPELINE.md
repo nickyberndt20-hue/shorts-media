@@ -18,7 +18,8 @@ Delete lock files older than 14 days together with the old media (step 5).
 ## 0b. One-off requests from the owner (do them, then delete the entry in the same commit as the topic log)
 - **Test the new category "myths & conspiracies" (owner request, 2026-12-03): the next 3 runs in slot B or C** (i.e. 2026-12-03 C, 2026-12-04 B, 2026-12-04 C).
   Rules for this category are in 1c. This overrides the 1a choice and the "max 2 in a row" rule for these 3 runs; use 3 different sub-types/topics
-  (e.g. one "busted with physics", one "it was actually real", and the stronger of the two again). Angle = "mystery". Slot A runs stay normal.
+  Owner wants BOTH formats: run 1 = "busted with physics", run 2 = "it was actually real", run 3 = "busted with physics" (new topic).
+  Angle = "mystery". Slot A runs stay normal. Keep both formats in the category afterwards and track them separately in performance.md.
   Each of these 3 runs: decrease the counter here (3 -> 2 -> 1); the third run deletes this entry. After that, 1a judges the category like any other.
 
 ## 0. Setup (fresh session)

@@ -43,7 +43,8 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 |---|---|---|
 | danger ("this could kill you / should sink the ship") | 7 | 2935 |
 | everyday / annoyance / comfort | 4 | 1440 |
-| mystery (myth busted / it was real) | 0 | – |
+| mystery: busted with physics | 0 | – |
+| mystery: it was actually real | 0 | – |
 
 ## Posting times (per slot and channel; recompute with judged videos)
 
