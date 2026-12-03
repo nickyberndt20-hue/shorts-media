@@ -16,21 +16,26 @@ If the push is rejected, `git pull --rebase origin main`; if the lock file now c
 Delete lock files older than 14 days together with the old media (step 5).
 
 ## 0b. One-off requests from the owner (do them, then delete the entry in the same commit as the topic log)
-- **AURA VIDEO (owner request, 2026-12-03) — do this as the NEXT Short instead of a normal explainer.**
-  Use the owner's sound `assets/aura/sound.m4a` (30.0 s, already cut; beat map in `assets/aura/beats.json`:
-  short build 0–2.48 s, **big drop at 2.48 s**, ~148 BPM feel, strong hits listed in `strong_hits`). After this video, delete `assets/aura/` and this entry.
-  - Style = "aura edit": **no voice-over (skip TTS)**, the sound is the ONLY audio (optionally a whoosh/impact SFX on the drop, quiet).
-    Dark, cinematic, near black-and-white (desaturated, crushed blacks, film grain, slight vignette), slow-motion camera moves,
-    heavy contrast, light rays / dust particles / glow. Feels epic and mysterious, not explanatory.
-  - Concept: **"Engineering's quiet legends"** — 4–6 hero shots of engineering parts from earlier videos, each introduced like a character
-    with a big, wide-letter-spaced title + small subtitle, e.g. `THE BALL` / `- aka tuned mass damper`, `THE SPIRAL` / `- aka helical strakes`,
-    `THE WALL` / `- aka watertight bulkhead`, `THE CONE` / `- aka coned train wheel`, `THE WEDGE` / `- aka elevator safety gear`.
-    Reuse/adapt the 3D models from those `videos/*/scene.py` folders. Each hero gets one dramatic moment (the ball swings against the sway,
-    the wedge bites the rail with sparks, etc.).
-  - Timing: 0–2.48 s = slow, dark tease (silhouette of the first hero, title not yet shown); **hard cut + white flash exactly on the drop**;
-    after that cut on the beats/strong hits (a shot change ~every 0.8–1.6 s, flashes/zooms on strong hits), each title pops in on a strong hit.
-    Last ~3 s: all heroes in quick 0.4 s flashes, end card `ENGINEERING` / `- aka the reason you're alive`, cut on the fade at 30 s.
-  - Video exactly 30.0 s, 1080×1920, same render pipeline; `finalize.py` checks that need voice/timing can be skipped for this one.
+- **AURA / "ATOMBOMBE" EDIT (owner request, 2026-12-03) — do this as the NEXT Short instead of a normal explainer.**
+  Use the owner's sound `assets/aura/sound.m4a` UNCHANGED (38.0 s = original from 0 s; beat map + sections in `assets/aura/beats.json`).
+  **The drop is at 27.48 s — the owner wants it exactly there, do NOT shorten or move the sound.** Video = exactly 38.0 s
+  (owner override of the 25–32 s rule). After this video, delete `assets/aura/` and this entry.
+  - Style: **no voice-over (skip TTS)**, the sound is the ONLY audio (optional deep boom/impact SFX exactly on 27.48, quiet elsewhere).
+    Dark, cinematic, near black-and-white (desaturated, crushed blacks, film grain, vignette), slow-motion, heavy contrast, dust/glow.
+  - Concept: **"Engineering's quiet legends" — the build-up explodes like an atomic bomb on the drop.**
+    - 0–12.8 s (quiet): slow, dark tease. Hero parts from earlier videos introduced like characters, one per ~3 s, big wide-letter-spaced
+      title + small subtitle: `THE BALL` / `- aka tuned mass damper`, `THE SPIRAL` / `- aka helical strakes`, `THE WALL` / `- aka watertight bulkhead`,
+      `THE WEDGE` / `- aka elevator safety gear` (reuse/adapt models from those `videos/*/scene.py`). Slow push-ins, titles fade in on beats.
+    - 12.8–16.5 s (loud swell): one hard, intense moment (e.g. chimney wobbling, ship tilting), flash on 12.8.
+    - 16.5–25 s (calm/tension): `THE CONE` / `- aka coned train wheel`, then slow darkening, everything goes quiet and still.
+    - 25–27.48 s (build-up): faster and faster cuts on the beats, camera shake growing, a bright point glowing in the dark at the centre,
+      screen dims to almost black right before the drop.
+    - **27.48 s DROP = ATOMIC BOMB:** blinding white flash (2–3 frames full white), then a huge explosion — rising mushroom cloud
+      (particles + glowing core), expanding shockwave ring across the ground, dust wall, heavy camera shake, slight chromatic aberration/glitch.
+      Big centre title on the drop: `ENGINEERING` / `- aka the reason you're alive`.
+    - 27.48–38 s: full energy — hard cuts on every beat/strong hit (0.4–0.8 s shots) through all heroes, flashes/zooms on hits,
+      shockwave/flash accents, end on the mushroom cloud / shot close to the first frame, cut with the fade at 38.0 s.
+  - 1080×1920, same render pipeline; `finalize.py` checks that need voice/timing can be skipped for this one.
   - Title e.g. "Engineering parts with insane aura", description 1–2 sentences + hashtags `#shorts #aura #engineering #edit #physics`.
     Log it in `topics.md` as an aura edit (not a new topic).
   - Note for the report: the sound comes from someone else's TikTok edit; mention any copyright/Content-ID claim if Buffer or YouTube reports one.
