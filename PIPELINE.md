@@ -169,7 +169,12 @@ Buffer Free has no monthly post cap (only max 10 scheduled posts per channel at 
   If a post already exists for a channel in that window, do not create another one for that channel.
 - One `create_post` per channel (same video; each channel at ITS time chosen in 1b), `mode: "customScheduled"`, `dueAt: "YYYY-MM-DDTHH:MM:00+01:00"` (+02:00 in summer),
   `schedulingType: "automatic"`, `assets: [{video: {url: <raw URL>}}]`,
-  `text` = description (2–3 sentences, hook + what you learn) + blank line + 5–8 hashtags (#shorts first, then topic tags like #engineering #physics #howitworks).
+  `text` = description (2–3 sentences, hook + what you learn, ending with the same comment question as the video's last line) + blank line + hashtags.
+  **Hashtags (owner request, 2026-12-03 — research: 3–5 relevant tags work best, >15 makes YouTube ignore all of them, generic #viral/#fyp add nothing):**
+  exactly 5 per post, all relevant, no #viral #fyp #foryou #trending. Build them as: 1 platform tag + 2 niche tags + 1 topic tag + #factmotion (our series tag).
+  - YouTube text: `#shorts` + 2 of `#engineering #physics #science #howitworks` (pick what fits) + 1 specific topic tag (e.g. `#skyscraper`, `#bridges`, `#moonlanding`) + `#factmotion`.
+  - TikTok text (own text, same description): `#learnontiktok` + `#sciencetok` + 1 of `#engineering #physics` + 1 specific topic tag + `#factmotion`.
+  - No spaces/special characters inside a tag. Log the hashtags used in performance.md so the weekly report can compare which topic tags pull views.
   - YouTube: `metadata.youtube = {type: "short", title: "<max 70 chars, curiosity title>", categoryId: "28", privacy: "public", madeForKids: false, isAiGenerated: false}`
     (28 = Science & Technology).
   - TikTok: `metadata.tiktok = {title: "<same title>", isAiGenerated: false}`.
