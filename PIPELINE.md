@@ -16,7 +16,10 @@ If the push is rejected, `git pull --rebase origin main`; if the lock file now c
 Delete lock files older than 14 days together with the old media (step 5).
 
 ## 0b. One-off requests from the owner (do them, then delete the entry in the same commit as the topic log)
-(none pending)
+- **Test the new category "myths & conspiracies" (owner request, 2026-12-03): the next 3 runs in slot B or C** (i.e. 2026-12-03 C, 2026-12-04 B, 2026-12-04 C).
+  Rules for this category are in 1c. This overrides the 1a choice and the "max 2 in a row" rule for these 3 runs; use 3 different sub-types/topics
+  (e.g. one "busted with physics", one "it was actually real", and the stronger of the two again). Angle = "mystery". Slot A runs stay normal.
+  Each of these 3 runs: decrease the counter here (3 -> 2 -> 1); the third run deletes this entry. After that, 1a judges the category like any other.
 
 ## 0. Setup (fresh session)
 ```
@@ -38,7 +41,7 @@ Rendering uses headless OpenGL (moderngl + EGL/llvmpipe), voice is Piper `en_US-
 4. Wider topic spectrum (all must still fit the problem → fix → new problem → fix chain, be fact-checked and drawable with simple 3D shapes):
    buildings & megastructures · vehicles & roads · trains · ships & the sea · aviation · space & rockets · energy & power · your home & kitchen ·
    tech you carry (phones, headphones, batteries) · nature's physics (lightning, waves, avalanches) · animals that solved engineering problems ·
-   survival / extreme environments (deep sea, desert, polar) · famous engineering fails and how they were fixed (historical, no gore).
+   survival / extreme environments (deep sea, desert, polar) · famous engineering fails and how they were fixed (historical, no gore) · myths & conspiracies, fact-checked (rules in 1c).
    Not allowed: weapons how-tos, real brands/logos, real people's likenesses, medical advice.
 5. Put the category + angle in the `topics.md` row ("[category / angle]") and in `performance.md`.
 6. In the final report add one line: "Chose <category>/<angle> because <exploit: top category | explore: testing>."
@@ -60,6 +63,21 @@ weak after 20:00; TikTok peaks around 10:00, 12:00 and 18:00. Rules:
 - Once a week (Mondays, slot A), also re-read Metricool best times for YouTube and TikTok and note big changes in `performance.md`.
 - Log the actual posting hour per channel in `performance.md`. Move a slot's best time only when an hour has at least 4 judged videos per channel and its
   median views beat the current best by 25 %+. Topic quality swings views a lot, so don't react to a single video.
+
+## 1c. Category "myths & conspiracies" — always fact-checked (owner request, 2026-12-03)
+The channel is a FACT channel: the theory is the hook, the real answer is the payoff. Never present a false theory as true, not even "maybe".
+Two formats:
+- **Busted with physics:** a famous claim that physics can test. Examples: "the Moon flag waves, so the landing was faked" (no air -> nothing stops it swinging,
+  a rod held it out), "no stars in Moon photos" (camera exposure), "contrails are chemicals" (hot wet exhaust freezing in cold air), "the Earth is flat"
+  (ships vanish bottom-first over the horizon), "the pyramids were too hard to build" (ramps, levers, sledges on wet sand).
+  Chain: "People say X." -> the "evidence" shown big -> "Wait. That does look weird." -> "But here's the catch." -> physics shows what really happens -> payoff.
+- **It was actually real:** documented, proven conspiracies or secret projects with a technical side. Examples: the 1920s light-bulb makers' deal to make bulbs
+  burn out sooner (Phoebus cartel), cars built to cheat on emissions tests, the decoy army of inflatable tanks in WW2, secret Cold War spy gadgets.
+  Only events confirmed by courts, official records or major historians; say what was proven, not more.
+Not allowed in this category: health/medicine/vaccines, elections or current politics, theories that blame a religion, ethnicity or other group,
+real living private people, recent tragedies or attacks, anything that could make people distrust real safety advice. If unsure, pick another topic.
+Fact-check with at least 2 good sources. Title + description must not claim the theory is true: use "Was X faked? The physics says no." or
+"This conspiracy was actually real", and say the real answer in the description. Hook style stays the same (fast, plain words, 2c).
 
 ## 1. Pick a topic
 - Read `topics.md`. Never repeat a topic or a close variant that is listed there. Choose the category per 1a.

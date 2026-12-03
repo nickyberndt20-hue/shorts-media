@@ -37,11 +37,13 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 | ships | 1 | – | testing |
 | aviation | 1 | – | testing |
 | trains | 0 | – | testing |
+| myths & conspiracies | 0 | – | testing (3 test videos from 2026-12-03 C) |
 
 | Angle (the hook's stakes) | Judged | Median YT views |
 |---|---|---|
 | danger ("this could kill you / should sink the ship") | 7 | 2935 |
 | everyday / annoyance / comfort | 4 | 1440 |
+| mystery (myth busted / it was real) | 0 | – |
 
 ## Posting times (per slot and channel; recompute with judged videos)
 
