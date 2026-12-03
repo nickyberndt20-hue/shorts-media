@@ -43,6 +43,14 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 | danger ("this could kill you / should sink the ship") | 7 | 2935 |
 | everyday / annoyance / comfort | 4 | 1440 |
 
+## Posting times (per slot and channel; recompute with judged videos)
+
+| Slot | Best time YT | Best time TT | Judged by hour (YT median views) | Note |
+|---|---|---|---|---|
+| A | 10:00 | 10:00 | old 08:00: 4 judged, median ~1900 | start value from Metricool |
+| B | 16:00 | 16:00 | old 13:00: 4 judged, median ~2100 | start value from Metricool |
+| C | 18:00 | 18:00 | old 21:00: 3 judged, median ~1550 | 21:00 was weakest; Metricool also shows YT drops after 20:00 |
+
 ## Learnings so far (rewrite as data grows; keep it short)
 - 2026-12-03: Data still thin (about 3 days). The strongest signal is the **angle**, not the category: danger hooks
   (dam, elevator, crumple zone, jet tire) clearly beat calm "everyday" hooks. On TikTok, people watched about half of each video.

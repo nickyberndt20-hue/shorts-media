@@ -7,9 +7,9 @@ Work fully autonomously. Never fake a result: if a step fails and you cannot fix
 Right after the git pull, before anything else:
 ```
 cd /home/claude/shorts-media && git pull --ff-only origin main
-L=locks/<YYYY-MM-DD>_<HHMM>.lock      # the publishing slot, e.g. locks/2026-12-02_0800.lock
+L=locks/<YYYY-MM-DD>_<A|B|C>.lock     # the run's slot (A = 06:25 run, B = 11:25 run, C = 16:25 run), e.g. locks/2026-12-04_A.lock
 test -e $L && echo "slot already taken" # -> stop: report "slot already handled by another run" and do nothing else
-mkdir -p locks && date -u > $L && git add $L && git commit -m "Lock slot <YYYY-MM-DD> <HHMM>" && git push origin main
+mkdir -p locks && date -u > $L && git add $L && git commit -m "Lock slot <YYYY-MM-DD> <A|B|C>" && git push origin main
 ```
 If the push is rejected, `git pull --rebase origin main`; if the lock file now came from the remote with different content
 (another run was first), stop as above. Only the run whose push of the lock succeeded continues.
@@ -32,7 +32,7 @@ Rendering uses headless OpenGL (moderngl + EGL/llvmpipe), voice is Piper `en_US-
 3. **Choose the category with this rule (explore vs. exploit):**
    - Normally (about 2 of every 3 runs) pick from the **top 2 categories** by median views, using the **best angle** (currently: danger hooks).
    - About 1 of every 3 runs, **explore**: pick a category that is still "testing" (fewer than 3 judged videos) or a brand-new one from the list below.
-     Simple rule: explore when the slot is 13:00. If the 13:00 run is skipped or fails, the next run explores instead.
+     Simple rule: explore in slot B. If the B run is skipped or fails, the next run explores instead.
    - Never the same category more than 2 videos in a row. Never repeat a topic from `topics.md`.
    - When a category has 3+ judged videos and its median is below half the channel median, stop using it (note it in Learnings).
 4. Wider topic spectrum (all must still fit the problem → fix → new problem → fix chain, be fact-checked and drawable with simple 3D shapes):
@@ -42,6 +42,24 @@ Rendering uses headless OpenGL (moderngl + EGL/llvmpipe), voice is Piper `en_US-
    Not allowed: weapons how-tos, real brands/logos, real people's likenesses, medical advice.
 5. Put the category + angle in the `topics.md` row ("[category / angle]") and in `performance.md`.
 6. In the final report add one line: "Chose <category>/<angle> because <exploit: top category | explore: testing>."
+
+## 1b. Posting times — learn the best hours (owner request, 2026-12-03)
+The task runs three times a day. Each run owns a **window**; the run picks the exact posting time inside it, separately for YouTube and TikTok.
+
+| Slot | Run starts | Window (Europe/Berlin) | Start default YT / TT |
+|---|---|---|---|
+| A | 06:25 | 08:00 – 11:30 | 10:00 / 10:00 |
+| B | 11:25 | 13:00 – 16:45 | 16:00 / 16:00 |
+| C | 16:25 | 17:30 – 21:30 | 18:00 / 18:00 |
+
+Defaults come from Metricool `getBestTimeToPostByNetwork` (blogId 8428205, checked 2026-12-03): YouTube peaks around 10:00 and 15:00–16:00,
+weak after 20:00; TikTok peaks around 10:00, 12:00 and 18:00. Rules:
+- Posting time must be at least 20 min after the moment you schedule, and posts on the same channel at least 2 h apart (check the other slots' posts).
+- Use the slot's **current best time** from the "Posting times" table in `performance.md`. About 1 run in 4 (when the day of month is divisible by 4),
+  **test** a different hour in the window (one channel at a time, ±1–2 h from the best) so we learn.
+- Once a week (Mondays, slot A), also re-read Metricool best times for YouTube and TikTok and note big changes in `performance.md`.
+- Log the actual posting hour per channel in `performance.md`. Move a slot's best time only when an hour has at least 4 judged videos per channel and its
+  median views beat the current best by 25 %+. Topic quality swings views a lot, so don't react to a single video.
 
 ## 1. Pick a topic
 - Read `topics.md`. Never repeat a topic or a close variant that is listed there. Choose the category per 1a.
@@ -119,9 +137,9 @@ Buffer Free has no monthly post cap (only max 10 scheduled posts per channel at 
 - `get_account` → organization **"My organization"** (`6b0f98806cf90edc0bf2e801`), timezone Europe/Berlin. Use its `currentTime` for "now".
 - `list_channels` (that organization) → take the channel IDs whose `service` is `youtube` and `tiktok`. Never guess IDs.
   Known (2026-12-02): YouTube "FactMotion" `6b0f99748541f09ecb15ea7b`, TikTok "factmotion01" `6b0f995b8541f09ecb15e921` — still confirm with list_channels.
-- **Duplicate check:** `list_posts` with those channelIds, `status: ["scheduled","sending","sent"]`, `dueAt` = slot ± 30 min.
+- **Duplicate check:** `list_posts` with those channelIds, `status: ["scheduled","sending","sent"]`, `dueAt` = the whole window of this run's slot (see 1b).
   If a post already exists for a channel in that window, do not create another one for that channel.
-- One `create_post` per channel (same video, same slot), `mode: "customScheduled"`, `dueAt: "YYYY-MM-DDTHH:MM:00+01:00"` (+02:00 in summer),
+- One `create_post` per channel (same video; each channel at ITS time chosen in 1b), `mode: "customScheduled"`, `dueAt: "YYYY-MM-DDTHH:MM:00+01:00"` (+02:00 in summer),
   `schedulingType: "automatic"`, `assets: [{video: {url: <raw URL>}}]`,
   `text` = description (2–3 sentences, hook + what you learn) + blank line + 5–8 hashtags (#shorts first, then topic tags like #engineering #physics #howitworks).
   - YouTube: `metadata.youtube = {type: "short", title: "<max 70 chars, curiosity title>", categoryId: "28", privacy: "public", madeForKids: false, isAiGenerated: false}`
@@ -136,10 +154,10 @@ Buffer Free has no monthly post cap (only max 10 scheduled posts per channel at 
   `tiktokData: {title, privacyOption: "PUBLIC_TO_EVERYONE", disableComment: false, disableDuet: false, disableStitch: false, commercialContentThirdParty: false,
   commercialContentOwnBrand: false, autoAddMusic: false, isAigc: false}`, `draft: false`, `firstCommentText: ""`, `descendants: []`, `shortener: false`,
   `smartLinkData: {ids: []}`, `hasNotReadNotes: false`, `mediaAltText: []`) and say so in the report. Before using the fallback, also check Metricool
-  `getScheduledPosts` around the slot so nothing is doubled. Metricool Free only publishes 20 posts per month — mention it if the fallback was used.
+  `getScheduledPosts` for the slot's window so nothing is doubled. Metricool Free only publishes 20 posts per month — mention it if the fallback was used.
 
 ## 5. Log
-Append to `topics.md`: date/slot, title, one-line summary, media file. Commit + push.
+Append to `topics.md`: date + posting times (YT/TT), title, one-line summary, media file. Commit + push.
 Delete media files older than 14 days from `media/` (they are already on YouTube) to keep the repo small.
 
 ## Final report (short)
