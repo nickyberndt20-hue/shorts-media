@@ -22,6 +22,7 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-02 21:00 | Cone-shaped train wheels | trains | curiosity | 28.7 | 1305 | 692 | 12.8 | 11 | no (young) |
 | 2026-12-03 08:00 | Rebar in concrete | buildings | curiosity | 30.8 | – | – | – | – | no (young) |
 | 2026-12-03 13:00 | Atomic bomb aura edit (owner one-off) | aura edit | – | 38.0 | – | – | – | – | no (young) |
+| 2026-12-03 18:00 (C: YT 18:00, TT 18:00) | Moon flag hoax busted | myths & conspiracies | mystery: busted with physics | 25.8 | – | – | – | – | no (young) |
 
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
@@ -37,7 +38,7 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 | ships | 1 | – | testing |
 | aviation | 1 | – | testing |
 | trains | 0 | – | testing |
-| myths & conspiracies | 0 | – | testing (3 test videos from 2026-12-03 C) |
+| myths & conspiracies | 0 | – | testing (test 1/3 posted 2026-12-03 C) |
 
 | Angle (the hook's stakes) | Judged | Median YT views |
 |---|---|---|
@@ -58,8 +59,9 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 
 | Track | Videos | Median YT views | Note |
 |---|---|---|---|
-| (none yet) | | | |
+| purple-visualizer | 1 (moon flag) | – | first owner track used, 2026-12-03 C |
 
 ## Learnings so far (rewrite as data grows; keep it short)
 - 2026-12-03: Data still thin (about 3 days). The strongest signal is the **angle**, not the category: danger hooks
   (dam, elevator, crumple zone, jet tire) clearly beat calm "everyday" hooks. On TikTok, people watched about half of each video.
+- 2026-12-03 C: metrics unchanged since the last run (Buffer refreshes ~daily); no new judged videos. First myths test (Moon flag) posted.
