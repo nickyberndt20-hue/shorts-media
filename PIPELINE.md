@@ -120,6 +120,15 @@ mkdir -p videos/<YYYY-MM-DD>_<HHMM>_<slug> && cp template/*.py videos/<...>/ && 
    `mat=1` tiles, `2` hull panel with heatmap, `3` frosted glass, `4` sky dome, `5` gravel, `6` glass facade windows; `alpha<1` = transparent (use `order`).
 3. `overlay.py`: rewrite the `LABELS` list (anchored pills `L(...)` and big centre pills `BIG(...)` timed to words via `wt(sentence, word)`).
 4. `audio.py`: keep the beat/music + helpers; replace the topic-specific sound events block (before `mix = voice`). Breakdown/riser should drop into the reveal.
+4a. **Background music = the owner's tracks (owner request, 2026-12-03).** In `audio.py` set `BGM = '<track>'` (block right after `music = mus + drums*0.8`,
+   already in `template/audio.py`; copy that block if you start from an older video's audio.py). Choose the track:
+   - danger / fast / "slam" topics -> an **energetic** track; curiosity or calm topics -> a **calm** track (moods in `assets/music/index.json`).
+   - Never the same track as in any of the last 3 videos (check `topics.md`), so all 7 rotate.
+   - The default start offset is the strongest part of the track; you may pass `start=` to line a beat hit up with the hook.
+   - The breakdown before the reveal is built in (`drop_t`); keep SFX as before. Voice must stay clearly on top: after `python3 audio.py`,
+     "music" rms should be about 1/6–1/4 of "voice" rms; if not, change `target_rms` in the `bgm.load` call.
+   - Note the track in the `topics.md` row ("[music: <track>]") and in the Music column of `performance.md`, so we learn which tracks work.
+   - If YouTube or TikTok mutes or blocks a video because of the music, write it in the report and stop using that track (mark it in index.json `"blocked": true`).
 5. Check stills before the full render: `python3 render.py still 2.0 6.0 …` (one per shot) and LOOK at them (contact sheet). Fix framing, unreadable shots, labels covering the subject.
 6. Full render (run in background, poll the log; ~15–25 min): `nohup python3 render.py all > render.log 2>&1 &`
 7. `python3 audio.py` then `python3 finalize.py` → `final.mp4` + `contact_sheet.jpg`. finalize exits non-zero if checks fail. Look at the contact sheet.

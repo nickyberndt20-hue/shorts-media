@@ -51,6 +51,12 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 | B | 16:00 | 16:00 | old 13:00: 4 judged, median ~2100 | start value from Metricool |
 | C | 18:00 | 18:00 | old 21:00: 3 judged, median ~1550 | 21:00 was weakest; Metricool also shows YT drops after 20:00 |
 
+## Music (owner tracks since 2026-12-03; recompute with judged videos)
+
+| Track | Videos | Median YT views | Note |
+|---|---|---|---|
+| (none yet) | | | |
+
 ## Learnings so far (rewrite as data grows; keep it short)
 - 2026-12-03: Data still thin (about 3 days). The strongest signal is the **angle**, not the category: danger hooks
   (dam, elevator, crumple zone, jet tire) clearly beat calm "everyday" hooks. On TikTok, people watched about half of each video.

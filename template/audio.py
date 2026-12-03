@@ -55,6 +55,15 @@ n = int((drop1 - drop0)*SR); u = np.arange(n)/SR; d = n/SR
 riser = bp(rng.standard_normal(n), 400, 6000)*(u/d)**2*0.5 + np.sin(2*np.pi*(200*u + 500*u*u/d))*(u/d)**2*0.15
 put(mus, drop0, riser)
 music = mus + drums*0.8
+# ---------- owner's background music (PIPELINE 3.4a); set BGM = None to keep the synthetic beat ----------
+import sys, os
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets', 'music')))
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'assets', 'music')))
+BGM = 'red-visualizer'          # pick per PIPELINE 3.4a (mood + rotation), name from assets/music/index.json
+if BGM:
+    import bgm
+    music = bgm.load(BGM, DUR, SR, drop_t=sc.T_BALL + 0.2).astype('f8')
+    mus = music
 venv = lpf(np.abs(voice), 8); duck = 1 - 0.45*np.clip(venv/0.04, 0, 1)
 music *= duck*np.clip(t/0.15, 0, 1)*np.clip((DUR-t)/0.8, 0, 1)
 

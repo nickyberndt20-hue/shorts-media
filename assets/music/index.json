@@ -1,0 +1,72 @@
+{
+ "dragonfly-jazz": {
+  "file": "dragonfly-jazz.m4a",
+  "dur": 109.9,
+  "bpm": 172,
+  "start": 68.41,
+  "brightness": 971,
+  "loud": 0.07,
+  "mood": "calm",
+  "source": "Spotify screen recording: \"Dragonfly\" by Dana and Alden"
+ },
+ "psycho-edit": {
+  "file": "psycho-edit.m4a",
+  "dur": 381.5,
+  "bpm": 92,
+  "start": 168.69,
+  "brightness": 2471,
+  "loud": 0.204,
+  "mood": "energetic",
+  "source": "American Psycho edit sound"
+ },
+ "beanie-beat": {
+  "file": "beanie-beat.m4a",
+  "dur": 55.8,
+  "bpm": 117,
+  "start": 17.69,
+  "brightness": 739,
+  "loud": 0.236,
+  "mood": "energetic",
+  "source": "TikTok creator clip (beanie)"
+ },
+ "piano-closeyoureyes": {
+  "file": "piano-closeyoureyes.m4a",
+  "dur": 149.6,
+  "bpm": 83,
+  "start": 111.78,
+  "brightness": 1198,
+  "loud": 0.052,
+  "mood": "calm",
+  "source": "\"Close your eyes and listen\" piano (@_hymit_)"
+ },
+ "purple-visualizer": {
+  "file": "purple-visualizer.m4a",
+  "dur": 348.2,
+  "bpm": 129,
+  "start": 252.68,
+  "brightness": 924,
+  "loud": 0.129,
+  "mood": "energetic",
+  "source": "purple visualizer track"
+ },
+ "sax": {
+  "file": "sax.m4a",
+  "dur": 83.9,
+  "bpm": 112,
+  "start": 47.0,
+  "brightness": 1268,
+  "loud": 0.028,
+  "mood": "calm",
+  "source": "sax cover (solo.productions)"
+ },
+ "red-visualizer": {
+  "file": "red-visualizer.m4a",
+  "dur": 105.6,
+  "bpm": 123,
+  "start": 59.98,
+  "brightness": 998,
+  "loud": 0.07,
+  "mood": "energetic",
+  "source": "red ring visualizer track"
+ }
+}
