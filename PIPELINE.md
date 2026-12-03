@@ -16,7 +16,24 @@ If the push is rejected, `git pull --rebase origin main`; if the lock file now c
 Delete lock files older than 14 days together with the old media (step 5).
 
 ## 0b. One-off requests from the owner (do them, then delete the entry in the same commit as the topic log)
-- (none open)
+- **AURA VIDEO (owner request, 2026-12-03) — do this as the NEXT Short instead of a normal explainer.**
+  Use the owner's sound `assets/aura/sound.m4a` (30.0 s, already cut; beat map in `assets/aura/beats.json`:
+  short build 0–2.48 s, **big drop at 2.48 s**, ~148 BPM feel, strong hits listed in `strong_hits`). After this video, delete `assets/aura/` and this entry.
+  - Style = "aura edit": **no voice-over (skip TTS)**, the sound is the ONLY audio (optionally a whoosh/impact SFX on the drop, quiet).
+    Dark, cinematic, near black-and-white (desaturated, crushed blacks, film grain, slight vignette), slow-motion camera moves,
+    heavy contrast, light rays / dust particles / glow. Feels epic and mysterious, not explanatory.
+  - Concept: **"Engineering's quiet legends"** — 4–6 hero shots of engineering parts from earlier videos, each introduced like a character
+    with a big, wide-letter-spaced title + small subtitle, e.g. `THE BALL` / `- aka tuned mass damper`, `THE SPIRAL` / `- aka helical strakes`,
+    `THE WALL` / `- aka watertight bulkhead`, `THE CONE` / `- aka coned train wheel`, `THE WEDGE` / `- aka elevator safety gear`.
+    Reuse/adapt the 3D models from those `videos/*/scene.py` folders. Each hero gets one dramatic moment (the ball swings against the sway,
+    the wedge bites the rail with sparks, etc.).
+  - Timing: 0–2.48 s = slow, dark tease (silhouette of the first hero, title not yet shown); **hard cut + white flash exactly on the drop**;
+    after that cut on the beats/strong hits (a shot change ~every 0.8–1.6 s, flashes/zooms on strong hits), each title pops in on a strong hit.
+    Last ~3 s: all heroes in quick 0.4 s flashes, end card `ENGINEERING` / `- aka the reason you're alive`, cut on the fade at 30 s.
+  - Video exactly 30.0 s, 1080×1920, same render pipeline; `finalize.py` checks that need voice/timing can be skipped for this one.
+  - Title e.g. "Engineering parts with insane aura", description 1–2 sentences + hashtags `#shorts #aura #engineering #edit #physics`.
+    Log it in `topics.md` as an aura edit (not a new topic).
+  - Note for the report: the sound comes from someone else's TikTok edit; mention any copyright/Content-ID claim if Buffer or YouTube reports one.
 
 ## 0. Setup (fresh session)
 ```
