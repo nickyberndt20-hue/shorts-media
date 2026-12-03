@@ -180,12 +180,13 @@ Buffer Free has no monthly post cap (only max 10 scheduled posts per channel at 
   - TikTok: `metadata.tiktok = {title: "<same title>", isAiGenerated: false}`.
 - Confirm with `list_posts` (or `get_post`) that each post exists with status `scheduled` at the right time and no `error`.
   If Buffer later reports a post as `error`, put the exact error text in the report.
-- **YouTube limit in Buffer Free = 2 posts per rolling 24 h (found 2026-12-03; the 3rd post fails with "The daily posting limit for this channel has been reached").**
-  Manual "Share now" posts count too. Before creating the YouTube post: `list_posts` for the YouTube channel, status sent/sending/scheduled, `dueAt`
-  from (your planned YouTube time − 24 h 10 min) to (planned time + 24 h 10 min). If that already holds 2 posts, do NOT schedule YouTube in Buffer;
-  use the Metricool fallback below for YouTube instead (Metricool Free: 20 posts/month — count Metricool posts this month with getScheduledPosts/
-  the report history; if 20 are used, skip YouTube for this video, keep TikTok, and say so in the report). TikTok via Buffer has no such limit so far.
-  (Planned fix: own YouTube Data API upload, see owner discussion 2026-12-03 — replace this rule once it exists.)
+- **YouTube = 2 videos per day, TikTok = 3 (owner decision 2026-12-03: no paid plans).** Buffer Free allows only 2 YouTube posts per rolling 24 h
+  (paid plans 5/100), shareNow posts count too. So: the slot whose YouTube videos had the LOWEST median views in performance.md skips YouTube
+  (until there is enough data: slot A, the morning slot, skips YouTube). In the skipping slot, make the video as usual and post it to TikTok only.
+  Safety check before every YouTube post: `list_posts` for the YouTube channel, status sent/sending/scheduled/draft, from (planned time − 24 h 10 min)
+  to (planned time + 24 h 10 min). If that already holds 2, skip YouTube for this video and say so. Do NOT use Metricool for regular YouTube posts;
+  its 20 free posts/month are kept only as an emergency fallback when Buffer refuses a post (error), not for the daily limit.
+  Note in performance.md which slot skipped YouTube that day, so the weekly report can re-check which slot is weakest.
 - **Fallback:** if a channel (YouTube or TikTok) is not connected in Buffer, or Buffer refuses the post for it, schedule that network
   via Metricool instead (blogId `8428205`, `createScheduledPost`, `autoPublish: true`, `providers: [{"network":"youtube"}]` and/or `{"network":"tiktok"}`,
   `media: [<raw URL>]`, `publicationDate: {dateTime, timezone: "Europe/Berlin"}`, same text,
