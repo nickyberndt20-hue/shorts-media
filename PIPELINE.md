@@ -99,6 +99,15 @@ Rules (explore vs. exploit, same idea as 1a):
 - Formats and categories combine freely (e.g. what-if + space, guess-first + vehicles); pick the pair that fits the topic best.
 - Add a new format idea to this table only after noting it in Learnings, and test it like the others.
 
+## 1e. Trend & season topics (owner request, 2026-12-03)
+- Once per batch (05:25 run), before picking topics: 2–3 web searches for what is current right now: season/holidays (e.g. December → Christmas,
+  ice, snow, New Year fireworks physics), space launches/eclipses/meteor showers this week, extreme weather, viral science/engineering news of the last 7 days.
+- If one of them fits the channel (engineering/physics answer, drawable with simple 3D shapes, fact-checked, no tragedy/gore, no real people's
+  likenesses, no brands), make **at most 1 of the 3 daily videos** about it (it may also be the explore video). Mark it "[trend]" in topics.md and
+  a "Trend" column (yes/no) in performance.md. Post trend videos in the earliest good slot of the day (news ages fast).
+- Learn: once 4+ trend videos are judged, compare their median views with evergreen videos. If trend videos are ≥ 25 % better, make 1 trend video
+  EVERY day when a fitting topic exists; if they are worse, only every 3rd day. Note the result in Learnings.
+
 ## 1. Pick a topic
 - Read `topics.md`. Never repeat a topic or a close variant that is listed there. Choose the category per 1a.
 - Good topics: everyday engineering/physics "why is X built like this" with a **problem → solution → new problem → solution** chain
@@ -148,6 +157,15 @@ Rules (explore vs. exploit, same idea as 1a):
 - **Big centre pills** for the 3–5 key beats (problem, "NOT EVEN CLOSE", reveal, "NOPE/EXACTLY", payoff), placed so they never cover the subject.
 - **Seamless loop:** the last sentence should flow back into the first (e.g. ends "…and that's why" → first line), and the last shot
   should look close to the first shot so the replay feels continuous. The ending must not slow down; cut on the last word + 0.4 s.
+
+### 2d. Title test (owner request, 2026-12-03)
+Every title (YouTube + TikTok, max 70 chars) uses one of these styles; log it in a "Title style" column in performance.md:
+- **question** — "Why doesn't this tower fall over?"
+- **statement** — "This tower should have fallen over."
+- **number** — "660 tons of steel stop this tower from falling" (a striking number up front)
+Rules: rotate question → statement → number until each style has 4 judged videos. After that use the style with the best median YouTube views
+for about 2 of 3 videos and test the others in the rest (same explore/exploit idea as 1a/1d). Re-check every week; note the result in Learnings.
+The title must still be honest (1c) and match the video's hook.
 
 ## 3. Build the video
 ```
