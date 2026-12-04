@@ -68,5 +68,55 @@
   "loud": 0.07,
   "mood": "energetic",
   "source": "red ring visualizer track"
+ },
+ "ah-music": {
+  "file": "ah-music.m4a",
+  "dur": 156.1,
+  "bpm": 156,
+  "start": 114.5,
+  "brightness": 1685,
+  "loud": 0.494,
+  "mood": "energetic",
+  "source": "TikTok saved sound, screen recording 2026-12-04: \"AH MUSIC - Originalton\" (AH♪MUSIC音乐)"
+ },
+ "want-to-love": {
+  "file": "want-to-love.m4a",
+  "dur": 63.1,
+  "bpm": 117,
+  "start": 24.0,
+  "brightness": 1908,
+  "loud": 0.143,
+  "mood": "calm",
+  "source": "TikTok saved sound, screen recording 2026-12-04: \"Want To Love - Just Raw\" (Aloboi)"
+ },
+ "moon-in-virgo": {
+  "file": "moon-in-virgo.m4a",
+  "dur": 120.5,
+  "bpm": 123,
+  "start": 16.5,
+  "brightness": 1072,
+  "loud": 0.079,
+  "mood": "calm",
+  "source": "TikTok saved sound, screen recording 2026-12-04: \"Moon in Virgo - Originalton\""
+ },
+ "dark-fantasy": {
+  "file": "dark-fantasy.m4a",
+  "dur": 67.9,
+  "bpm": 117,
+  "start": 5.0,
+  "brightness": 1119,
+  "loud": 0.122,
+  "mood": "energetic",
+  "source": "TikTok saved sound, screen recording 2026-12-04: \"Dark Fantasy\" (MPDV)"
+ },
+ "slowedrai": {
+  "file": "slowedrai.m4a",
+  "dur": 73.4,
+  "bpm": 80,
+  "start": 1.5,
+  "brightness": 536,
+  "loud": 0.173,
+  "mood": "calm",
+  "source": "TikTok saved sound, screen recording 2026-12-04: \"slowedrai - Originalton\" (slowed)"
  }
 }

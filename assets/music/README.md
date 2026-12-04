@@ -13,3 +13,12 @@ Use via `bgm.load(name, DUR, SR, drop_t=...)` — see PIPELINE 3.4a. No talking 
 | sax | calm | 112 | sax cover |
 | piano-closeyoureyes | calm | 83 | "Close your eyes and listen" piano |
 | dragonfly-jazz | calm | ~110 | "Dragonfly" – Dana and Alden |
+| ah-music | energetic | ~156 | TikTok "AH MUSIC – Originalton" (added 2026-12-04) |
+| want-to-love | calm | ~117 | "Want To Love – Just Raw" (Aloboi) (added 2026-12-04) |
+| moon-in-virgo | calm | ~123 | "Moon in Virgo – Originalton" (added 2026-12-04) |
+| dark-fantasy | energetic | ~117 | "Dark Fantasy" (MPDV) (added 2026-12-04) |
+| slowedrai | calm | ~80 | "slowedrai – Originalton", slowed (added 2026-12-04) |
+
+Tracks added 2026-12-04 come from screen recordings of the owner's TikTok sound list; tempo and mood were estimated automatically
+(no listening check), so correct them in index.json if a track feels wrong. Sound from the phone UI may be in the first/last seconds;
+`start` skips the beginning and `bgm.load` always cuts the last 5 s.
