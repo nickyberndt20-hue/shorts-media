@@ -113,6 +113,13 @@ The owner thinks history Shorts fit the channel better and have more demand than
   how people really lived (castles, ships, medieval cities, ancient jobs) · strange-but-true history facts · history myths fact-checked
   (Vikings' horned helmets, "people thought the Earth was flat", 1c rules apply) · lost cities & mysteries (only what sources support) ·
   famous historical mistakes/disasters and what changed after (no gore, no death counts as the hook).
+- **Controversial history (owner request, 2026-12-04) — at least 1 of the 3 daily videos** (2 if it performs best in 1a):
+  real, well-documented scandals where companies or authorities knowingly did something shocking. Examples: tobacco ads that used doctors
+  ("doctors recommend smoking"), leaded petrol, radium watch painters and radium "health" drinks, asbestos, lead paint, the sugar industry
+  paying for research, cocaine in old medicines and drinks, "safe" X-ray shoe fitting machines in shoe shops.
+  Rules: only facts proven by court cases, released documents or solid historians (2+ good sources); say "documents show", not guesses.
+  Talk about the past and what changed after. Product names in narration are okay only if the sources name them; never draw real logos or packs.
+  No current politics, no promoting smoking/drugs (the payoff is always "and that's why it's banned/regulated today"), no medical advice, no gore.
 - History beat chain (replaces the fix-chain when the format is fix-chain): cold-open hook with the surprising payoff ("This wall was built with rice…")
   → "Back then, X was a huge problem." → their fix → **"Problem solved? Not even close."** → new problem → clever/odd solution → **"Wait. … right?"**
   → "Nope." → why it worked → payoff that links to today ("And we still do it."). Other 1d formats (what-if, fact-or-fake, guess-first) work too.
