@@ -104,6 +104,27 @@ Rules (explore vs. exploit, same idea as 1a):
 - Learn: once 4+ trend videos are judged, compare their median views with evergreen videos. If trend videos are ≥ 25 % better, make 1 trend video
   EVERY day when a fitting topic exists; if they are worse, only every 3rd day. Note the result in Learnings.
 
+## 1f. HISTORY FOCUS (owner request, 2026-12-04) — wins over 1a/1e/1 where they disagree
+The owner thinks history Shorts fit the channel better and have more demand than engineering/physics. From now on:
+- **2 of the 3 daily videos are history** (slots A and C). **Slot B stays engineering/physics** as a comparison (it is also the explore slot,
+  so it may explore a physics category). Backup runs follow the same slot rule.
+- History categories (track them in performance.md like the others, explore/exploit inside history per 1a):
+  ancient engineering (pyramids, Roman roads/aqueducts, Great Wall) · inventions that changed everything (and the weird first versions) ·
+  how people really lived (castles, ships, medieval cities, ancient jobs) · strange-but-true history facts · history myths fact-checked
+  (Vikings' horned helmets, "people thought the Earth was flat", 1c rules apply) · lost cities & mysteries (only what sources support) ·
+  famous historical mistakes/disasters and what changed after (no gore, no death counts as the hook).
+- History beat chain (replaces the fix-chain when the format is fix-chain): cold-open hook with the surprising payoff ("This wall was built with rice…")
+  → "Back then, X was a huge problem." → their fix → **"Problem solved? Not even close."** → new problem → clever/odd solution → **"Wait. … right?"**
+  → "Nope." → why it worked → payoff that links to today ("And we still do it."). Other 1d formats (what-if, fact-or-fake, guess-first) work too.
+- Rules: fact-check every claim with **2+ good sources**; if historians disagree, say "probably"/"historians think". No invented dates or numbers.
+  No real people's faces or likenesses (show buildings, objects, maps, ships, generic figures). No war glorification, no extremist symbols,
+  no atrocities, no gore, no current politics or religion bashing. Plain language rules 2a still apply. Visuals: simple 3D shapes + map/timeline pills.
+- History hashtags (5, same structure as 4a): YouTube `#shorts` + 2 of `#history #historyfacts #ancienthistory #didyouknow` + 1 topic tag + `#factmotion`;
+  TikTok `#learnontiktok` + `#historytok` + 1 of `#history #historyfacts` + 1 topic tag + `#factmotion`. YouTube `categoryId: "27"` (Education) for history.
+- 1e trend topics may be history too (anniversaries this week, "on this day"). Add a "Genre" column (history / physics) in performance.md.
+- Learn: once 6+ history and 4+ physics videos from 2026-12-05 on are judged, compare median views per genre and note it in Learnings.
+  If history wins by 25 %+, make slot B history too (all 3); if physics wins, report that to the owner in the final report instead of switching back on your own.
+
 ## 1. Pick a topic
 - Read `topics.md`. Never repeat a topic or a close variant that is listed there. Choose the category per 1a.
 - Good topics: everyday engineering/physics "why is X built like this" with a **problem → solution → new problem → solution** chain
