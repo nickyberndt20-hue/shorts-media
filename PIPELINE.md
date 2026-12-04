@@ -229,7 +229,7 @@ mkdir -p videos/<YYYY-MM-DD>_<HHMM>_<slug> && cp template/*.py videos/<...>/ && 
 4a. **Background music = the owner's tracks (owner request, 2026-12-03).** In `audio.py` set `BGM = '<track>'` (block right after `music = mus + drums*0.8`,
    already in `template/audio.py`; copy that block if you start from an older video's audio.py). Choose the track:
    - danger / fast / "slam" topics -> an **energetic** track; curiosity or calm topics -> a **calm** track (moods in `assets/music/index.json`).
-   - Never the same track as in any of the last 3 videos (check `topics.md`), so all 7 rotate.
+   - Never the same track as in any of the last 3 videos (check `topics.md`), so all tracks in index.json rotate.
    - The default start offset is the strongest part of the track; you may pass `start=` to line a beat hit up with the hook.
    - The breakdown before the reveal is built in (`drop_t`); keep SFX as before. Voice must stay clearly on top: after `python3 audio.py`,
      "music" rms (printed by audio.py) should be about 0.45–0.6 of "voice" rms (raised 2026-12-03, owner wants the music a bit louder); if not, change `target_rms` in the `bgm.load` call.
