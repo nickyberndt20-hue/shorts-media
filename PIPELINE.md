@@ -106,8 +106,8 @@ Rules (explore vs. exploit, same idea as 1a):
 
 ## 1f. HISTORY FOCUS (owner request, 2026-12-04) — wins over 1a/1e/1 where they disagree
 The owner thinks history Shorts fit the channel better and have more demand than engineering/physics. From now on:
-- **2 of the 3 daily videos are history** (slots A and C). **Slot B stays engineering/physics** as a comparison (it is also the explore slot,
-  so it may explore a physics category). Backup runs follow the same slot rule.
+- **All 3 daily videos are history** (owner confirmed 2026-12-04: "alles Geschichte"). Engineering/physics only as a history angle
+  (how old builders solved a problem). Backup runs follow the same rule. Explore/exploit (1a) now runs between the history categories below.
 - History categories (track them in performance.md like the others, explore/exploit inside history per 1a):
   ancient engineering (pyramids, Roman roads/aqueducts, Great Wall) · inventions that changed everything (and the weird first versions) ·
   how people really lived (castles, ships, medieval cities, ancient jobs) · strange-but-true history facts · history myths fact-checked
@@ -122,8 +122,33 @@ The owner thinks history Shorts fit the channel better and have more demand than
 - History hashtags (5, same structure as 4a): YouTube `#shorts` + 2 of `#history #historyfacts #ancienthistory #didyouknow` + 1 topic tag + `#factmotion`;
   TikTok `#learnontiktok` + `#historytok` + 1 of `#history #historyfacts` + 1 topic tag + `#factmotion`. YouTube `categoryId: "27"` (Education) for history.
 - 1e trend topics may be history too (anniversaries this week, "on this day"). Add a "Genre" column (history / physics) in performance.md.
-- Learn: once 6+ history and 4+ physics videos from 2026-12-05 on are judged, compare median views per genre and note it in Learnings.
-  If history wins by 25 %+, make slot B history too (all 3); if physics wins, report that to the owner in the final report instead of switching back on your own.
+- Learn: once 10+ history videos are judged, compare their median views with the old physics videos (performance.md) and note it in Learnings.
+  If history is clearly worse, say so in the final report; never switch back on your own.
+
+## 1g. Research-based virality rules (owner request, 2026-12-04) — apply to every video, wins over older style rules where stricter
+Sources checked 2026-12-04: YouTube blog on views vs. engaged views (Aug 2026), a study of 46,605 TikTok hooks (OSF preprint rj2mz),
+TikTok algorithm guides (completion, rewatch, shares strongest), length datasets (conflicting results), history-Shorts guides.
+No rule guarantees a viral video; these raise the odds. Keep measuring (1a) and trust our own data over these rules once it is solid.
+1. **What the algorithms reward:** people who keep watching past the first seconds (YouTube "engaged views", "viewed vs. swiped away"),
+   completion, rewatches, shares and real comments. Likes matter less. So every decision serves: don't swipe → finish → replay → share.
+2. **Hook (0–2 s) = curiosity gap or urgency, concrete, no intro.** The hook study found curiosity-gap and urgency hooks beat plain
+   "you"-address and how-to phrasing, and emotional hooks got more comments/shares. Use a specific detail, not a vague one
+   ("In 1518, a whole town danced for weeks." beats "History is weird."). Never start with "Did you know", "Today", "In this video".
+   The gap must close inside the video: tease it, then really pay it off (too-vague teases push people away). Title + hook promise the same thing.
+3. **History hook patterns to rotate (log as "Hook type"):** shocking-specific fact · "Everyone gets this wrong" (myth) · "This should not have worked" ·
+   "They had no X, so they did Y" · countdown/urgency ("They had 3 days before…"). Lead with the most surprising detail of the story, never the context.
+4. **Emotion:** each video has one clear feeling — awe, disbelief, "that's disgusting/funny", or "unfair!". Name it in the script plan. No tragedy-bait.
+5. **Share trigger:** the payoff should be something people want to send ("I need to tell someone this"). Alternate the last line:
+   comment question (as now) vs. a share line ("Send this to someone who thinks the Middle Ages were boring."). Log "End type" and compare.
+6. **Rewatch:** keep the seamless loop (2c). Hide one small detail in the first shot that the ending explains, so a replay feels rewarding.
+7. **Length test:** studies disagree (one 108k-Shorts dataset peaks at 11–20 s, others favour longer). Rotate "short" 18–24 s and "normal" 25–32 s,
+   log "Length band", and after 6 judged videos each, use the winner for 2 of 3 videos.
+8. **Series feel:** history channels grow with recurring formats. Start the YouTube description with "FactMotion History:" and keep visuals,
+   voice and pills consistent so returning viewers recognise the channel instantly.
+9. **Accuracy is part of virality:** wrong history gets corrected in comments and hurts trust. 2+ sources per claim, "probably" where historians disagree,
+   no invented quotes. If a hook can only work by exaggerating, pick another hook.
+10. **Quality gate before publishing (add to 4b):** a video scores max 5 on Hook if sentence 1 has no concrete detail, and max 5 on Curiosity
+   if the payoff isn't clear by the end. Any video below 55 total goes to TikTok only (never YouTube), even in BACKUP mode, and is noted in the report.
 
 ## 1. Pick a topic
 - Read `topics.md`. Never repeat a topic or a close variant that is listed there. Choose the category per 1a.
