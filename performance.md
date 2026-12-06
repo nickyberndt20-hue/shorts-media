@@ -33,6 +33,7 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-06 A (TT 10:00, YT 16:35) | Radium watch painters glowed [history] | controversial history | shocking-specific fact | 29.3 | – | – | – | – | no (young) |
 | 2026-12-06 B (TT 16:00, no YT) | Red Flag Act: 4 mph + walker [history] | strange-but-true history | they had no X, so they did Y | 29.6 | – (no YT) | – | – | – | no (young) |
 | 2026-12-06 C (TT 18:00, YT 19:05) | Medieval flat-Earth myth [history] | history myths fact-checked | everyone gets this wrong | 30.2 | – | – | – | – | no (young) |
+| 2026-12-06 20:15 (TT only) | Radiation doesn't exist? 1896 plate (comment reply, owner one-off) | history myths fact-checked | busted (comment reply) | 30.5 | – (no YT) | – | – | – | no (young; hashtags #learnontiktok #historytok #historyfacts #radiation #factmotion; music red-visualizer) |
 
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
