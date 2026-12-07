@@ -86,6 +86,11 @@ Every video has a FORMAT (how the story is told) in addition to its category (wh
 | **fact-or-fake** | one surprising claim on screen → "Fact or fake?" → evidence beats → verdict pill (FACT / FAKE) → "Fooled you?" (1c rules for myths still apply) |
 | **top-3** | "3 things that …" → #3, #2, #1 each 7–9 s with its own mini-visual, #1 the most dramatic → "Which one shocked you?" |
 | **scale** | "How big is …?" → compare to things everyone knows (bus, football field, Eiffel-like tower without brands) → zoom-outs → final mind-blow number |
+| **sigma-vs-beta** (owner request 2026-12-07) | 3 quick rounds of history myths. Each round: "Beta thinks <common myth>." (red BETA pill + quoted myth pill, goofy hoodie figure pointing) → "Sigma knows <real fact>." (gold "SIGMA ✓" pill, suited figure with sunglasses + red tie, low-angle slow push-in, **black-and-white grade with only red kept**, 808 hit + glitch) → 1 proof sentence with its own visual → next round. Strongest fact last. Finale: "Beta is still loading." (loading ring) → "Which one fooled you? Be honest." → last shot = first shot (loop). |
+
+**sigma-vs-beta rules:** Sigma ALWAYS says the fact-checked truth, Beta ALWAYS the popular myth (1c/1f checks, 2+ sources per round). Music = owner's `psycho-edit` track (American Psycho edit sound) — owner's choice for this format, the "not in the last 3 videos" rule does not apply to it.
+Figures stay generic simple shapes: no Patrick Bateman / American Psycho character likeness, no real people. "Beta" is a playful meme only — no insults about looks, gender or any group. Max 1 sigma-vs-beta video per day until it has 3 judged videos.
+Reference implementation: `videos/2026-12-07_2100_sigma-vs-beta/` (scene.py figures `guy()`, overlay.py `SIGMA_SHOTS` grade + film grain).
 Rules (explore vs. exploit, same idea as 1a):
 - Log the format in the `topics.md` row ("[format: …]") and in a "Format" column in `performance.md`; keep a format table there (judged videos, median YouTube views, median TikTok views, average watch time).
 - Choose per video: about 2 of 3 videos use one of the **top 2 formats** by median views; about 1 of 3 **explores** a format with fewer than 3 judged videos.
