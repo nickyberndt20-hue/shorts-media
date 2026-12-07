@@ -16,7 +16,13 @@ If the push is rejected, `git pull --rebase origin main`; if the lock file now c
 Delete lock files older than 14 days together with the old media (step 5).
 
 ## 0b. One-off requests from the owner (do them, then delete the entry in the same commit as the topic log)
-- (none open; the 3-run myths test finished 2026-12-04 B+C, see performance.md)
+- **2026-12-08 slot A is already filled** (owner request 2026-12-07): the Sigma-vs-Beta video `media/2026-12-07_2100_sigma-vs-beta.mp4`
+  has Buffer drafts + one-time publish tasks: TikTok 10:00 (draft 6b16d339c891c1ac41ef8b84, task trig_01QMGVekvUD8zizm6YCRYAif),
+  YouTube 17:00 (draft 6b16d33ac6a419312f0f4d5c, task trig_01H4KdAfmiaj6ggTibKnQd6k; earliest time allowed by the 24 h limit after 12-07 16:50/19:20).
+  The 05:25 batch on 2026-12-08: the A lock exists on purpose — do NOT stop the batch, skip slot A, do 1a and make only B and C.
+  This video always keeps its YouTube post; rank only B and C: the better one gets YouTube at ≥ 19:30 (≥ 2 h after 17:00 and
+  outside the 24 h window of 12-07 19:20), the lower one is TikTok only. Add this video's row to performance.md (format sigma-vs-beta, slot A).
+  Delete this entry after the 2026-12-08 batch.
 
 ## 0. Setup (fresh session)
 ```
