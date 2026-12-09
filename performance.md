@@ -30,16 +30,19 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-05 A (TT 10:00, YT 16:20) | X-ray shoe fitting [history] | controversial history | it was actually real | 29.1 | 1093 | 3591 | 15.9 | 15 | yes |
 | 2026-12-05 B (TT 16:00, YT 18:50) | Viking horned helmets [history] | history myths fact-checked | everyone gets this wrong | 24.3 | 1414 | 950 | 11.7 | 18 | yes |
 | 2026-12-05 C (TT 18:00, no YT) | Roman concrete self-healing [history] | ancient engineering | this should not have worked | 29.4 | – (no YT) | 3919 | 14.8 | – | yes (TT only; 82 TT likes) |
-| 2026-12-06 A (TT 10:00, YT 16:35) | Radium watch painters glowed [history] | controversial history | shocking-specific fact | 29.3 | 972 | 1766 | 16.1 | 9 | no (judged after 16:35 today) |
-| 2026-12-06 B (TT 16:00, no YT) | Red Flag Act: 4 mph + walker [history] | strange-but-true history | they had no X, so they did Y | 29.6 | – (no YT) | 694 | 11.7 | – | no (judged after 16:00 today) |
-| 2026-12-06 C (TT 18:00, YT 19:05) | Medieval flat-Earth myth [history] | history myths fact-checked | everyone gets this wrong | 30.2 | 2146 | 2926 | 17.3 | 35 | no (judged after 19:05 today) |
-| 2026-12-06 20:15 (TT only) | Radiation doesn't exist? 1896 plate (comment reply, owner one-off) | history myths fact-checked | busted (comment reply) | 30.5 | – (no YT) | 5861 | 16.4 | – | no (young; now 91 likes, 24 comments; 73 likes, 17 comments; hashtags #learnontiktok #historytok #historyfacts #radiation #factmotion; music red-visualizer) |
-| 2026-12-07 A (TT 10:00, YT 19:20) | Leaded petrol for 100 years [history] | controversial history | shocking-specific fact | 27.7 | 0 (not refreshed) | 937 | 16.5 | – | no (young) |
-| 2026-12-07 B (TT 16:00, YT 16:50) | First traffic light exploded 1868 [history, trend] | inventions (weird first versions) | this should not have worked | 28.8 | 0 (not refreshed) | 768 | 13.2 | – | no (young) |
-| 2026-12-07 C (TT 18:00, no YT) | Napoleon height myth [history] | history myths fact-checked | everyone gets this wrong | 20.5 | – (no YT) | 1912 | 13.3 | – | no (young) |
-| 2026-12-08 A (TT 10:00, YT 17:00) | Beta vs Sigma: 3 history myths [history, made in chat] | history myths fact-checked | everyone gets this wrong | 26.7 | – | – | – | – | no (new; format sigma-vs-beta, music psycho-edit) |
-| 2026-12-08 B (TT 14:00 test hour, no YT) | Knocker-uppers: peas at windows [history] | how people really lived | they had no X, so they did Y | 27.9 | – (no YT) | – | – | – | no (new) |
-| 2026-12-08 C (TT 18:00, YT 19:35) | Asbestos Christmas snow [history, trend] | controversial history | shocking-specific fact | 27.0 | – | – | – | – | no (new) |
+| 2026-12-06 A (TT 10:00, YT 16:35) | Radium watch painters glowed [history] | controversial history | shocking-specific fact | 29.3 | 1218 | 1769 | 16.0 | 12 | yes |
+| 2026-12-06 B (TT 16:00, no YT) | Red Flag Act: 4 mph + walker [history] | strange-but-true history | they had no X, so they did Y | 29.6 | – (no YT) | 697 | 11.7 | – | yes (TT only) |
+| 2026-12-06 C (TT 18:00, YT 19:05) | Medieval flat-Earth myth [history] | history myths fact-checked | everyone gets this wrong | 30.2 | 3171 | 2952 | 17.2 | 36 | yes |
+| 2026-12-06 20:15 (TT only) | Radiation doesn't exist? 1896 plate (comment reply, owner one-off) | history myths fact-checked | busted (comment reply) | 30.5 | – (no YT) | 5927 | 16.4 | – | yes (TT only; 92 likes, 24 comments; earlier: now 91 likes, 24 comments; 73 likes, 17 comments; hashtags #learnontiktok #historytok #historyfacts #radiation #factmotion; music red-visualizer) |
+| 2026-12-07 A (TT 10:00, YT 19:20) | Leaded petrol for 100 years [history] | controversial history | shocking-specific fact | 27.7 | 1428 | 942 | 16.5 | 19 | no (young) |
+| 2026-12-07 B (TT 16:00, YT 16:50) | First traffic light exploded 1868 [history, trend] | inventions (weird first versions) | this should not have worked | 28.8 | 1115 | 801 | 13.2 | 23 | no (young) |
+| 2026-12-07 C (TT 18:00, no YT) | Napoleon height myth [history] | history myths fact-checked | everyone gets this wrong | 20.5 | – (no YT) | 2967 | 14.2 | – | no (young) |
+| 2026-12-08 A (TT 10:00, YT 17:00) | Beta vs Sigma: 3 history myths [history, made in chat] | history myths fact-checked | everyone gets this wrong | 26.7 | 0 (not refreshed) | 3435 | 17.1 | – | no (new; format sigma-vs-beta, music psycho-edit; 78 TT likes) |
+| 2026-12-08 B (TT 14:00 test hour, no YT) | Knocker-uppers: peas at windows [history] | how people really lived | they had no X, so they did Y | 27.9 | – (no YT) | 1113 | 14.7 | – | no (new) |
+| 2026-12-08 C (TT 18:00, YT 19:35) | Asbestos Christmas snow [history, trend] | controversial history | shocking-specific fact | 27.0 | 0 (not refreshed) | 875 | 15.1 | – | no (new) |
+| 2026-12-09 A (TT 10:00, YT 19:50) | Pyramid builders not slaves [history] | history myths fact-checked | everyone gets this wrong | 26.6 | – | – | – | – | no (new) |
+| 2026-12-09 B (TT 16:00, YT 17:15) | Christmas lights: candles to 1882 bulbs [history, trend] | inventions (weird first versions) | this should not have worked | 30.1 | – | – | – | – | no (new) |
+| 2026-12-09 C (TT 18:00, no YT) | Sugar industry paid scientists [history] | controversial history | shocking-specific fact | 29.3 | – (no YT) | – | – | – | no (new) |
 
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
@@ -84,6 +87,14 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | B Knocker-upper | history | fix-chain (history chain) | question | they had no X, so they did Y | comment question | normal (27.9 s) | no | sax | – / #learnontiktok #historytok #historyfacts #knockerupper #factmotion | 8 | 8 | 5 | 7 | 8 | 72 | **skipped (lower score) – slot B TikTok only** |
 | C Asbestos snow | history | fix-chain (history chain) | statement | shocking-specific fact | comment question | normal (27.0 s) | yes (Christmas season) | dark-fantasy | #shorts #history #historyfacts #asbestos #factmotion / #learnontiktok #historytok #historyfacts #asbestos #factmotion | 9 | 8 | 5 | 8 | 8 | 77 | yes, 19:35 (≥ 24 h after 12-07 19:20, ≥ 2 h after 17:00) |
 
+## Batch 2026-12-09 — history day 5 (PIPELINE 1f/1g/4b)
+
+| Video | Genre | Format | Title style | Hook type | End type | Length band | Trend | Music | Hashtags YT / TT | Hook | Curio | Categ | Visual | Pace | Score | YouTube |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A Pyramid builders | history | fact-or-fake | number | everyone gets this wrong | share line | normal (26.6 s) | no | red-visualizer | #shorts #history #ancienthistory #pyramids #factmotion / #learnontiktok #historytok #historyfacts #pyramids #factmotion | 8 | 8 | 5 | 7 | 8 | 72 | yes, 19:50 (≥ 24 h 10 min after 12-08 19:35) |
+| B Christmas lights | history | fix-chain (history chain) | question | this should not have worked | comment question | normal (30.1 s) | yes (Christmas) | ah-music | #shorts #history #historyfacts #christmaslights #factmotion / #learnontiktok #historytok #history #christmaslights #factmotion | 8 | 7 | 5 | 7 | 8 | 70 | yes, 17:15 (earliest allowed: 12-08 YT at 17:01 + 19:35; trend video gets the earliest) |
+| C Sugar money | history | fix-chain (history chain) | statement | shocking-specific fact | comment question | normal (29.3 s) | no | purple-visualizer | – / #learnontiktok #historytok #historyfacts #sugar #factmotion | 7 | 8 | 5 | 7 | 7 | 68 | **skipped (lowest score: slow 3.8 s first sentence, calm office first frame) – slot C TikTok only** |
+
 ## Category scores (recompute every run from judged videos)
 
 Score = median YT views of judged videos in that category. Fewer than 3 judged videos = "testing".
@@ -97,10 +108,10 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 | aviation | 1 | – | testing |
 | trains | 1 | – | testing |
 | myths & conspiracies | 2 (+1 TT only) | – | testing (Moon flag 23,828 YT; ship horizon 1,111; bulb cartel TT only 698) |
-| history: controversial | 1 | – | testing (X-ray shoes 1,093 YT; TT strong: 3,591) |
-| history: myths fact-checked | 1 | – | testing (Vikings 1,414 YT) |
+| history: controversial | 2 | 1158 | testing (X-ray 1,097, radium 1,218 YT; TT 3,595 / 1,769) |
+| history: myths fact-checked | 2 | 2297 | testing, best history category so far (Vikings 1,422, flat-Earth myth 3,171 YT) |
 | history: ancient engineering | 0 | – | testing (new 2026-12-05) |
-| history: strange-but-true | 0 | – | testing (new 2026-12-06) |
+| history: strange-but-true | 0 (+1 TT only) | – | testing (Red Flag TT 697) |
 | history: inventions (weird first versions) | 0 | – | testing (new 2026-12-07) |
 | history: how people really lived | 0 | – | testing (new 2026-12-08, knocker-upper) |
 
@@ -131,6 +142,9 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 | moon-in-virgo | 1 (Roman concrete) | – | 2026-12-05 C |
 | dragonfly-jazz | 1 (Red Flag Act) | – | 2026-12-06 B |
 | want-to-love | 1 (flat-Earth myth) | – | 2026-12-06 C |
+| red-visualizer (2nd) | 2 (bridge ice, pyramid builders) | – | 2026-12-09 A |
+| ah-music (2nd) | 2 (Viking horns, Christmas lights) | – | 2026-12-09 B |
+| purple-visualizer (3rd) | 3 (moon flag, radium glow, sugar money) | – | 2026-12-09 C |
 | psycho-edit | 2 (leaded petrol, sigma vs beta) | – | 2026-12-07 A, 2026-12-08 A |
 | beanie-beat | 2 (ship horizon, traffic light) | – | 2026-12-04 C, 2026-12-07 B |
 | slowedrai | 1 (Napoleon) | – | 2026-12-07 C |
@@ -152,3 +166,4 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
   Batch: first "scale" format test (Napoleon) and first "inventions" explore (traffic light, trend: 9 Dec anniversary). Scheduled-task creation is still blocked in scheduled runs, so all posts went into Buffer with fixed times again (fallback d). YT again 16:50/19:20 because of the 2-per-24 h limit.
 - 2026-12-08: TikTok by slot is the clearest pattern so far: the 18:00 TT posts (Roman concrete 3,919, flat-Earth myth 2,926, Napoleon 1,912) and comment replies (5,861 / 3,827) win, while every 16:00 TT post stayed under 1,000 (698, 950, 694, 768). Test day (8th): slot B TikTok tried 14:00 instead of 16:00.
   History fix-chains keep the best TT watch time (16–17 s); guess-first/short fact-or-fake ~11–12 s. YouTube for 12-06: flat-Earth myth 2,146 after ~1 day. Scheduled-task creation still blocked in the scheduled run, so B/C posts went into Buffer with fixed times (fallback d).
+- 2026-12-09: First judged history YouTube numbers: flat-Earth myth 3,171, radium 1,218, Vikings 1,422, X-ray 1,097 → myths ("everyone gets this wrong") lead history on YouTube (median 2,297 vs. controversial 1,158). TikTok 18:00 slot keeps winning (Napoleon now 2,967, flat-Earth 2,952) and the Sigma vs Beta edit got 3,435 TT on day 1; 16:00 TT stays < 1,000 (5 of 5). Batch: myth (exploit), Christmas-lights invention (explore + trend), sugar-research scandal (controversial). Scheduled-task creation still blocked in scheduled runs → all posts went into Buffer with fixed times (fallback d); YouTube 17:15 / 19:50 because of the 2-per-24 h limit.
