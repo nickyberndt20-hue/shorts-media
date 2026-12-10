@@ -6,6 +6,7 @@ Faces (assets/memes/<name>.png) and what they are for:
   bigbrain   – genius trick of the old builders                     feels     – "Problem solved? Not even close." / sad twist
   doomer     – dark turn ("it got worse"), poison, danger           bloomer   – happy payoff ("and that's why we have X today")
   smug       – sneaky companies / cheaters getting away with it     angry     – authorities / companies caught lying, "they knew"
+  lion       – "How bro felt after saying that": right after a bold/confident line (Sigma's fact, the cheeky inventor, the flex)
 
 Usage in finalize.py:  MEMES = [(wt(3, 0), 'feels'), (wt(7, 0), 'soy_shock'), (wt(8, 0), 'chad')]
   each entry: (start_time, name) or (start_time, name, duration, pos) with pos 'left' (default, bottom-left) or 'top' (top-left).
@@ -19,7 +20,7 @@ W, H = 1080, 1920
 BOX = 330                                  # max size of a face on screen
 CW = CH = 560                              # overlay canvas (room for pop/shake)
 POS = {'left': (-10, 1230), 'top': (-10, 170)}   # top-left of canvas in the 1080x1920 frame
-NAMES = ['soy_shock', 'soy_cry', 'chad', 'brainlet', 'bigbrain', 'feels', 'doomer', 'bloomer', 'smug', 'angry']
+NAMES = ['soy_shock', 'soy_cry', 'chad', 'brainlet', 'bigbrain', 'feels', 'doomer', 'bloomer', 'smug', 'angry', 'lion']
 
 
 def sticker(name):
