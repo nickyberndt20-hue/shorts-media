@@ -247,7 +247,7 @@ mkdir -p videos/<YYYY-MM-DD>_<HHMM>_<slug> && cp template/*.py videos/<...>/ && 
    bottom-left for ~1.3 s at key beats. Fill `MEMES = [(wt(sentence, word), '<face>'), ...]` in the video's `finalize.py` (list of faces and what each
    beat they fit in `assets/memes/memes.py`). Rules: 3–5 memes per video, always on the strongest beats — "Problem solved? Not even close." → `feels`,
    "Wait… right?" → `soy_shock`, "Nope." → `chad`, the myth/bad old idea → `brainlet`, scandal reveal → `soy_cry` or `angry`, dark turn → `doomer`,
-   happy payoff → `bloomer`, sneaky company → `smug`, genius old trick → `bigbrain`, right after a bold/confident line → `lion` ("How bro felt after saying that"). No face twice in one video; vary the order between videos.
+   happy payoff → `bloomer`, sneaky company → `smug`, genius old trick → `bigbrain`, right after a bold/confident line → `lion` ("How bro felt after saying that"); more faces (dog, chains, thinking, cool, insane, npc, cope, smirk, stare, scheme) are described in memes.py — use the whole set, not only the same 5. No face twice in one video; vary the order between videos.
    Pass `pos='top'` (4th item, e.g. `(t, 'chad', 1.3, 'top')`) only if the subject is in the bottom-left. Keep labels and the subject out of the
    bottom-left area (x < 520, y 1230–1790) while a meme is on screen. In `audio.py` add a short punchy SFX (pop / boom hit) at every meme start.
    In sigma-vs-beta videos use `brainlet`/`soy_cry` for Beta and `chad` for Sigma. Log "Memes: yes" in performance.md.

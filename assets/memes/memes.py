@@ -8,6 +8,12 @@ Faces (assets/memes/<name>.png) and what they are for:
   smug       – sneaky companies / cheaters getting away with it     angry     – authorities / companies caught lying, "they knew"
   lion       – "How bro felt after saying that": right after a bold/confident line (Sigma's fact, the cheeky inventor, the flex)
 
+  dog        – calm "peace" moment: the problem finally solved, ahh relief  chains    – freedom: a ban that finally freed people, escape, rule broken
+  thinking   – "hmm…" just before the twist / a question to the viewer        cool      – the smooth trick that just works, effortless genius
+  insane     – the craziest fact of the video, people going mad              npc       – everyone blindly following the trend / the myth
+  cope       – people pretending it's fine ("it's totally safe!")            smirk     – "they knew…" knowing look, little sneaky detail
+  stare      – weird unsettling fact, "wait, what?"                          scheme    – the evil plan / company plotting
+
 Usage in finalize.py:  MEMES = [(wt(3, 0), 'feels'), (wt(7, 0), 'soy_shock'), (wt(8, 0), 'chad')]
   each entry: (start_time, name) or (start_time, name, duration, pos) with pos 'left' (default, bottom-left) or 'top' (top-left).
 """
@@ -20,7 +26,8 @@ W, H = 1080, 1920
 BOX = 330                                  # max size of a face on screen
 CW = CH = 560                              # overlay canvas (room for pop/shake)
 POS = {'left': (-10, 1230), 'top': (-10, 170)}   # top-left of canvas in the 1080x1920 frame
-NAMES = ['soy_shock', 'soy_cry', 'chad', 'brainlet', 'bigbrain', 'feels', 'doomer', 'bloomer', 'smug', 'angry', 'lion']
+NAMES = ['soy_shock', 'soy_cry', 'chad', 'brainlet', 'bigbrain', 'feels', 'doomer', 'bloomer', 'smug', 'angry', 'lion',
+         'dog', 'chains', 'thinking', 'cool', 'insane', 'npc', 'cope', 'smirk', 'stare', 'scheme']
 
 
 def sticker(name):
