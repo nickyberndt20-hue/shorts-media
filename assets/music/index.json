@@ -77,7 +77,7 @@
   "brightness": 1685,
   "loud": 0.494,
   "mood": "energetic",
-  "source": "TikTok saved sound, screen recording 2026-12-04: \"AH MUSIC - Originalton\" (AH♪MUSIC音乐)"
+  "source": "TikTok saved sound, screen recording 2026-12-04: \"AH MUSIC - Originalton\" (AH\u266aMUSIC\u97f3\u4e50)"
  },
  "want-to-love": {
   "file": "want-to-love.m4a",
@@ -118,5 +118,25 @@
   "loud": 0.173,
   "mood": "calm",
   "source": "TikTok saved sound, screen recording 2026-12-04: \"slowedrai - Originalton\" (slowed)"
+ },
+ "minecraft-beat": {
+  "file": "minecraft-beat.m4a",
+  "dur": 67.5,
+  "bpm": 136,
+  "start": 15.95,
+  "brightness": 912,
+  "loud": 0.245,
+  "mood": "energetic",
+  "source": "TikTok sound (@skzyl0, Minecraft village clip), added 2026-12-10"
+ },
+ "pastel-ghost": {
+  "file": "pastel-ghost.m4a",
+  "dur": 205.0,
+  "bpm": 72,
+  "start": 141.22,
+  "brightness": 1409,
+  "loud": 0.16,
+  "mood": "calm",
+  "source": "Spotify screen recording via TikTok (@nxstalgia.audios): Pastel Ghost, dreamy, has sung vocals -> keep music lower under the voice, added 2026-12-10"
  }
 }

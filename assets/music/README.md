@@ -18,6 +18,8 @@ Use via `bgm.load(name, DUR, SR, drop_t=...)` — see PIPELINE 3.4a. No talking 
 | moon-in-virgo | calm | ~123 | "Moon in Virgo – Originalton" (added 2026-12-04) |
 | dark-fantasy | energetic | ~117 | "Dark Fantasy" (MPDV) (added 2026-12-04) |
 | slowedrai | calm | ~80 | "slowedrai – Originalton", slowed (added 2026-12-04) |
+| minecraft-beat | energetic | ~136 | TikTok sound from a Minecraft clip (added 2026-12-10) |
+| pastel-ghost | calm | ~72 | Pastel Ghost, dreamy synth, has vocals (added 2026-12-10) |
 
 Tracks added 2026-12-04 come from screen recordings of the owner's TikTok sound list; tempo and mood were estimated automatically
 (no listening check), so correct them in index.json if a track feels wrong. Sound from the phone UI may be in the first/last seconds;
