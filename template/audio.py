@@ -112,6 +112,20 @@ for k in range(4):
     add(sc.T_DANGER - 0.1 + k*0.32, 0.18*np.sign(np.sin(2*np.pi*(880 if k % 2 == 0 else 660)*u))*np.minimum(1, (0.22-u)/0.05))
 cr = np.array([1.0 if sc.shot_of(x)[1] == 'taipei' else 0.0 for x in ctrl]); cr = np.convolve(cr, np.ones(30)/30, 'same')
 sfx += bp(rng.standard_normal(N), 300, 1200)*(0.6+0.4*np.sin(2*np.pi*3.1*t)*np.sin(2*np.pi*1.7*t))*np.interp(t, ctrl, cr)*0.25
+# ---- meme hits (owner request 2026-12-10): own synthesized "meme boom" on every meme, music dips for the big 'center' punch ----
+from memeplan import MEMES
+def meme_boom(big=False):
+    n = int(1.1*SR); u = np.arange(n)/SR
+    body = np.sin(2*np.pi*(52 + 140*np.exp(-u*30))*u)*np.exp(-u*(3.2 if big else 5))
+    body = np.tanh(body*3.0)*0.9                                    # saturated, "deep-fried" meme boom
+    click = bp(rng.standard_normal(n), 2000, 8000)*np.exp(-u*120)*0.5
+    return (body + click)*(1.3 if big else 1.0)
+for m in MEMES:
+    big = len(m) > 3 and m[3] == 'center'
+    add(m[0], meme_boom(big), 1.0)
+    if big:                                                          # comedic beat: music drops out under the punch
+        dip = np.ones(N); a, b = int((m[0]-0.05)*SR), int((m[0] + (m[2] if len(m) > 2 else 0.8))*SR)
+        dip[max(0, a):min(N, b)] = 0.15; music = music*np.convolve(dip, np.ones(800)/800, 'same')
 mix = voice*1.0 + music*0.50 + sfx*0.30   # music raised 0.30 -> 0.50 (owner request 2026-12-03)
 print('rms voice', np.sqrt(np.mean(voice**2)), 'music', np.sqrt(np.mean((music*0.50)**2)), 'sfx', np.sqrt(np.mean((sfx*0.30)**2)))
 stt = np.stack([mix, mix], 1)

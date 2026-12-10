@@ -12,8 +12,7 @@ run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'list.txt
 AVATAR = False
 sys.path.insert(0, '/home/claude/shorts-media/assets/avatar')
 # reaction memes at key beats (owner request 2026-12-10, see PIPELINE.md 3.7b and assets/memes/memes.py for which face fits which beat)
-wt = sc.wt
-MEMES = []          # e.g. [(wt(3, 0), 'feels'), (wt(7, 0), 'soy_shock'), (wt(8, 0), 'chad')]
+from memeplan import MEMES   # fill the list in memeplan.py (audio.py uses it too for the meme SFX)
 sys.path.insert(0, '/home/claude/shorts-media/assets/memes')
 layers = []         # (overlay file, (x, y))
 if AVATAR:

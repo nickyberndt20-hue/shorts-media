@@ -25,15 +25,17 @@ FPS = 30
 W, H = 1080, 1920
 BOX = 330                                  # max size of a face on screen
 CW = CH = 560                              # overlay canvas (room for pop/shake)
-POS = {'left': (-10, 1230), 'top': (-10, 170)}   # top-left of canvas in the 1080x1920 frame
+POS = {'left': (-10, 1230), 'top': (-10, 170), 'center': (190, 560)}   # top-left of canvas in the 1080x1920 frame
+SCALE = {'left': 1.0, 'top': 1.0, 'center': 1.75}                  # 'center' = big punch in the middle
+CANVAS = {'left': 560, 'top': 560, 'center': 700}
 NAMES = ['soy_shock', 'soy_cry', 'chad', 'brainlet', 'bigbrain', 'feels', 'doomer', 'bloomer', 'smug', 'angry', 'lion',
          'dog', 'chains', 'thinking', 'cool', 'insane', 'npc', 'cope', 'smirk', 'stare', 'scheme']
 
 
-def sticker(name):
+def sticker(name, k=1.0):
     im = cv2.imread(os.path.join(HERE, name + '.png'), cv2.IMREAD_UNCHANGED)
     ys, xs = np.nonzero(im[:, :, 3] > 20); im = im[ys.min():ys.max()+1, xs.min():xs.max()+1]   # tight crop
-    h, w = im.shape[:2]; s = min(BOX * 0.9 / np.sqrt(w * h), 420 / max(w, h)); im = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+    h, w = im.shape[:2]; s = min(BOX * 0.9 * k / np.sqrt(w * h), 420 * k / max(w, h)); im = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
     b = 10; im = cv2.copyMakeBorder(im, b, b, b, b, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))
     a = im[:, :, 3]
     edge = cv2.GaussianBlur(cv2.dilate(a, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))), (3, 3), 0)
@@ -48,10 +50,12 @@ def make(events, dur, out='memes.mov'):
     for e in events:
         t0, name = e[0], e[1]; d = e[2] if len(e) > 2 else 1.3; pos = e[3] if len(e) > 3 else 'left'
         if name not in NAMES: sys.exit(f'unknown meme {name}; use one of {NAMES}')
-        ev.append((t0, t0 + d, sticker(name), pos))
+        if pos == 'center' and len(e) < 3: d = 0.8
+        ev.append((t0, t0 + d, sticker(name, SCALE[pos]), pos))
     n = int(round(dur * FPS)) + 2
     layers = {}
     for pos in {e[3] for e in ev} or {'left'}:
+        CW = CH = CANVAS[pos]
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{CW}x{CH}', '-r', str(FPS), '-i', '-',
                               '-c:v', 'qtrle', f'{pos}_{out}'], stdin=subprocess.PIPE)
         empty = np.zeros((CH, CW, 4), np.uint8)
