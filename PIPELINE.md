@@ -243,6 +243,14 @@ mkdir -p videos/<YYYY-MM-DD>_<HHMM>_<slug> && cp template/*.py videos/<...>/ && 
 5. Check stills before the full render: `python3 render.py still 2.0 6.0 …` (one per shot) and LOOK at them (contact sheet). Fix framing, unreadable shots, labels covering the subject.
 6. Full render (run in background, poll the log; ~15–25 min): `nohup python3 render.py all > render.log 2>&1 &`
 7. Owner avatar: switched OFF by the owner (2026-12-10). Keep `AVATAR = False` in finalize.py; only turn it on again if the owner asks.
+7b. **Reaction memes = channel trademark (owner request, 2026-12-10). Every Short gets them.** Meme faces (owner-supplied, `assets/memes/*.png`) pop in
+   bottom-left for ~1.3 s at key beats. Fill `MEMES = [(wt(sentence, word), '<face>'), ...]` in the video's `finalize.py` (list of faces and what each
+   beat they fit in `assets/memes/memes.py`). Rules: 3–5 memes per video, always on the strongest beats — "Problem solved? Not even close." → `feels`,
+   "Wait… right?" → `soy_shock`, "Nope." → `chad`, the myth/bad old idea → `brainlet`, scandal reveal → `soy_cry` or `angry`, dark turn → `doomer`,
+   happy payoff → `bloomer`, sneaky company → `smug`, genius old trick → `bigbrain`. No face twice in one video; vary the order between videos.
+   Pass `pos='top'` (4th item, e.g. `(t, 'chad', 1.3, 'top')`) only if the subject is in the bottom-left. Keep labels and the subject out of the
+   bottom-left area (x < 520, y 1230–1790) while a meme is on screen. In `audio.py` add a short punchy SFX (pop / boom hit) at every meme start.
+   In sigma-vs-beta videos use `brainlet`/`soy_cry` for Beta and `chad` for Sigma. Log "Memes: yes" in performance.md.
 8. `python3 audio.py` then `python3 finalize.py` → `final.mp4` + `contact_sheet.jpg`. finalize exits non-zero if checks fail. Look at the contact sheet.
 
 ## 4. Upload + schedule

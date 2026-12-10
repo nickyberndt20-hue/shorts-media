@@ -11,11 +11,24 @@ run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'list.txt
 # owner's avatar bottom-left, moving with the voice (owner request 2026-12-10, Shorts only; set AVATAR = False to skip)
 AVATAR = False
 sys.path.insert(0, '/home/claude/shorts-media/assets/avatar')
-vf = []
+# reaction memes at key beats (owner request 2026-12-10, see PIPELINE.md 3.7b and assets/memes/memes.py for which face fits which beat)
+wt = sc.wt
+MEMES = []          # e.g. [(wt(3, 0), 'feels'), (wt(7, 0), 'soy_shock'), (wt(8, 0), 'chad')]
+sys.path.insert(0, '/home/claude/shorts-media/assets/memes')
+layers = []         # (overlay file, (x, y))
 if AVATAR:
     import avatar
-    avatar.make('voice.wav' if os.path.exists('voice.wav') else 'mix.wav', out='avatar.mov')
-    vf = ['-i', 'avatar.mov', '-filter_complex', f'[0:v][2:v]overlay={avatar.POS[0]}:{avatar.POS[1]}:eof_action=pass[v]', '-map', '[v]']
+    layers.append((avatar.make('voice.wav' if os.path.exists('voice.wav') else 'mix.wav', out='avatar.mov'), avatar.POS))
+if MEMES:
+    import memes
+    vdur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'video_only.mp4'],
+                                capture_output=True, text=True).stdout)
+    layers += memes.make(MEMES, vdur)
+if layers:
+    ins, chain, last = [], '', '0:v'
+    for i, (f, (x, y)) in enumerate(layers):
+        ins += ['-i', f]; chain += f'[{last}][{i+2}:v]overlay={x}:{y}:eof_action=pass[o{i}];'; last = f'o{i}'
+    vf = [*ins, '-filter_complex', chain.rstrip(';'), '-map', f'[{last}]']
 else:
     vf = ['-map', '0:v']
 run('ffmpeg', '-v', 'error', '-y', '-i', 'video_only.mp4', '-i', 'mix.wav', *vf, '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast',
