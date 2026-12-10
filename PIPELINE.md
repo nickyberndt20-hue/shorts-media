@@ -16,7 +16,7 @@ If the push is rejected, `git pull --rebase origin main`; if the lock file now c
 Delete lock files older than 14 days together with the old media (step 5).
 
 ## 0b. One-off requests from the owner (do them, then delete the entry in the same commit as the topic log)
-- 2026-12-10: an extra owner-requested Short (alien-pyramids reply) is already scheduled in Buffer at 12:30 on BOTH YouTube and TikTok. It is not a slot. Keep today's A/B/C posts at least 2 h away from 12:30 (A by 10:30, B from 14:30). Do not count it as slot A or B in the duplicate check. Delete this entry in the 2026-12-10 batch commit.
+- (none open)
 
 ## 0. Setup (fresh session)
 ```
