@@ -242,9 +242,7 @@ mkdir -p videos/<YYYY-MM-DD>_<HHMM>_<slug> && cp template/*.py videos/<...>/ && 
    - If YouTube or TikTok mutes or blocks a video because of the music, write it in the report and stop using that track (mark it in index.json `"blocked": true`).
 5. Check stills before the full render: `python3 render.py still 2.0 6.0 …` (one per shot) and LOOK at them (contact sheet). Fix framing, unreadable shots, labels covering the subject.
 6. Full render (run in background, poll the log; ~15–25 min): `nohup python3 render.py all > render.log 2>&1 &`
-7. **Owner avatar (owner request, 2026-12-10):** `finalize.py` puts the owner's own photo (`assets/avatar/face.png`, his consent, logo removed) bottom-left,
-   moving with the voice (`assets/avatar/avatar.py`). Keep `AVATAR = True` in every Short; keep the bottom-left corner (x < 300, y 1330–1770) free of labels and
-   the subject. This is the only allowed real face — the "no real people's likenesses" rules still apply to everything else. Not used in the long Iceberg doc.
+7. Owner avatar: switched OFF by the owner (2026-12-10). Keep `AVATAR = False` in finalize.py; only turn it on again if the owner asks.
 8. `python3 audio.py` then `python3 finalize.py` → `final.mp4` + `contact_sheet.jpg`. finalize exits non-zero if checks fail. Look at the contact sheet.
 
 ## 4. Upload + schedule

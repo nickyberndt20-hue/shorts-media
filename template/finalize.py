@@ -9,7 +9,7 @@ open('list.txt', 'w').write(''.join(f"file 'shots/{n}.mp4'\n" for n in names))
 run = lambda *a: subprocess.run(list(a), check=True)
 run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'list.txt', '-c', 'copy', 'video_only.mp4')
 # owner's avatar bottom-left, moving with the voice (owner request 2026-12-10, Shorts only; set AVATAR = False to skip)
-AVATAR = True
+AVATAR = False
 sys.path.insert(0, '/home/claude/shorts-media/assets/avatar')
 vf = []
 if AVATAR:
