@@ -8,7 +8,17 @@ if missing: sys.exit(f'missing shots: {missing}')
 open('list.txt', 'w').write(''.join(f"file 'shots/{n}.mp4'\n" for n in names))
 run = lambda *a: subprocess.run(list(a), check=True)
 run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', 'list.txt', '-c', 'copy', 'video_only.mp4')
-run('ffmpeg', '-v', 'error', '-y', '-i', 'video_only.mp4', '-i', 'mix.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast',
+# owner's avatar bottom-left, moving with the voice (owner request 2026-12-10, Shorts only; set AVATAR = False to skip)
+AVATAR = True
+sys.path.insert(0, '/home/claude/shorts-media/assets/avatar')
+vf = []
+if AVATAR:
+    import avatar
+    avatar.make('voice.wav' if os.path.exists('voice.wav') else 'mix.wav', out='avatar.mov')
+    vf = ['-i', 'avatar.mov', '-filter_complex', f'[0:v][2:v]overlay={avatar.POS[0]}:{avatar.POS[1]}:eof_action=pass[v]', '-map', '[v]']
+else:
+    vf = ['-map', '0:v']
+run('ffmpeg', '-v', 'error', '-y', '-i', 'video_only.mp4', '-i', 'mix.wav', *vf, '-map', '1:a', '-c:v', 'libx264', '-preset', 'veryfast',
     '-crf', '24', '-maxrate', '4M', '-bufsize', '8M', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', 'final.mp4')
 # checks
 err = subprocess.run(['ffmpeg', '-v', 'error', '-i', 'final.mp4', '-f', 'null', '-'], capture_output=True, text=True).stderr.strip()
