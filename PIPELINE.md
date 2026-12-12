@@ -213,15 +213,18 @@ No rule guarantees a viral video; these raise the odds. Keep measuring (1a) and 
   should look close to the first shot so the replay feels continuous. The ending must not slow down; cut on the last word + 0.4 s.
 
 ### 2e. Meme comedy — make every video more entertaining (owner request, 2026-12-10) — wins over 2b where stricter
-The memes (3.7b) are the channel's comedy engine. Every video:
-- **5–7 memes**, spread over the whole video (first one inside the first 3 s, e.g. `npc`/`brainlet` on the myth or `stare` on the weird hook fact).
-- **Exactly 1 big 'center' punch** (`(t, face, 0.8, 'center')`) on the biggest moment — usually "Wait… right?" (`soy_shock`) or the scandal reveal (`soy_cry`/`insane`).
-  Right before it, leave a **0.35 s comedic pause** (silence in the voice: split the sentence in tts.py or add a gap) so the punch lands.
+The memes (3.7b) are the channel's comedy engine. **Meme flood (owner request 2026-12-12: "ganz viele Wojaks") — wins over the older 5–7 rule.** Every video:
+- **10–14 memes**, roughly one every 2–3 s over the whole video (first one inside the first 1.5 s, e.g. `npc`/`brainlet` on the myth or `stare` on the weird hook fact).
+- **Alternate sides**: bottom-left (`'left'`) and bottom-right (`'right'`, use the `_flip` variant there so the face looks into the frame); `'top'`/`'topright'` when the subject is at the bottom.
+- **Variants**: a face may come twice per video, the 2nd time as `<face>_flip` or `<face>_fried` (deep-fried look, for the most absurd beat). Use at least 9 different faces per video.
+- **Up to 2 big 'center' punches** (`(t, face, 0.8, 'center')`): the biggest moment — usually "Wait… right?" (`soy_shock`) or the scandal reveal (`soy_cry`/`insane`) — and optionally the final twist/payoff.
+  Right before each, leave a **0.35 s comedic pause** (silence in the voice: split the sentence in tts.py or add a gap) so the punch lands.
 - **One meme-speak joke line** in the script, short and clean, still true: "Bro really thought paint was safe.", "Victorians be like: more green!",
   "POV: you're a doctor in 1890.", "Nah, they doubled down." Max 1 per video, never mocking real victims or any group.
 - **Pills may use meme words** for 1–2 beats: "BRO WHAT", "NAH", "IT GOT WORSE", "THEY KNEW" (still max 3 words, plain words).
 - **Sync the 3D figures with the meme**: when a meme pops, the figure on screen reacts too (head snap, jaw drop / shrug, quick lean back) — a 0.3 s exaggerated move.
-- **Contrast is the joke**: serious narration → absurd meme reaction → straight back to the facts. Never two memes within 1.5 s.
+- **Contrast is the joke**: serious narration → absurd meme reaction → straight back to the facts. Never two memes within 1.0 s (memes.py warns).
+- `memes.py` checks the plan on render: unknown face/pos, overlaps on one side, >2 center punches or a face >2x stop finalize.py; fewer than 10 memes only warns.
 - **Never** put a meme on (or within 1.5 s of) a sentence about deaths, injuries, sick children, victims, war or disasters — those beats stay serious.
   Put the meme on the reaction AFTER ("And nobody stopped it?" → `angry`), not on the tragedy itself.
 - Rate "Comedy" in the 4b score notes (does a stranger smile at least twice?) and log "Memes: n" in performance.md, so we can see if more memes = more views.
@@ -258,12 +261,12 @@ mkdir -p videos/<YYYY-MM-DD>_<HHMM>_<slug> && cp template/*.py videos/<...>/ && 
 6. Full render (run in background, poll the log; ~15–25 min): `nohup python3 render.py all > render.log 2>&1 &`
 7. Owner avatar: switched OFF by the owner (2026-12-10). Keep `AVATAR = False` in finalize.py; only turn it on again if the owner asks.
 7b. **Reaction memes = channel trademark (owner request, 2026-12-10). Every Short gets them.** Meme faces (owner-supplied, `assets/memes/*.png`) pop in
-   bottom-left for ~1.3 s at key beats. Fill `MEMES = [(wt(sentence, word), '<face>'), ...]` in the video's `memeplan.py` (finalize.py + audio.py read it; list of faces and what each
-   beat they fit in `assets/memes/memes.py`). Rules: 5–7 memes per video (see 2e), always on the strongest beats — "Problem solved? Not even close." → `feels`,
+   bottom-left / bottom-right for ~1.3 s at key beats. Fill `MEMES = [(wt(sentence, word), '<face>'), ...]` in the video's `memeplan.py` (finalize.py + audio.py read it; list of faces and what each
+   beat they fit in `assets/memes/memes.py`). Rules: 10–14 memes per video (meme flood, see 2e), always on the strongest beats — "Problem solved? Not even close." → `feels`,
    "Wait… right?" → `soy_shock`, "Nope." → `chad`, the myth/bad old idea → `brainlet`, scandal reveal → `soy_cry` or `angry`, dark turn → `doomer`,
-   happy payoff → `bloomer`, sneaky company → `smug`, genius old trick → `bigbrain`, right after a bold/confident line → `lion` ("How bro felt after saying that"); more faces (dog, chains, thinking, cool, insane, npc, cope, smirk, stare, scheme) are described in memes.py — use the whole set, not only the same 5. No face twice in one video; vary the order between videos.
+   happy payoff → `bloomer`, sneaky company → `smug`, genius old trick → `bigbrain`, right after a bold/confident line → `lion` ("How bro felt after saying that"); more faces (dog, chains, thinking, cool, insane, npc, cope, smirk, stare, scheme) are described in memes.py — use the whole set, not only the same 5. A face max 2x per video (2nd time as `_flip`/`_fried`); vary the order between videos.
    Pass `pos='top'` (4th item, e.g. `(t, 'chad', 1.3, 'top')`) only if the subject is in the bottom-left. Keep labels and the subject out of the
-   bottom-left area (x < 520, y 1230–1790) while a meme is on screen. audio.py adds the meme boom SFX automatically (and drops the music under the 'center' punch).
+   bottom-left area (x < 520, y 1230–1790) and the bottom-right area (x > 560, y 1230–1790) while a meme is on that side. audio.py adds the meme boom SFX automatically (and drops the music under the 'center' punch).
    In sigma-vs-beta videos use `brainlet`/`soy_cry` for Beta and `chad` for Sigma. Log "Memes: yes" in performance.md.
 8. `python3 audio.py` then `python3 finalize.py` → `final.mp4` + `contact_sheet.jpg`. finalize exits non-zero if checks fail. Look at the contact sheet.
 
