@@ -217,3 +217,8 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
   Batch: pirate-treasure myth (exploit), first Christmas card 1843 (explore strange-but-true + Christmas trend), doctors in cigarette ads (controversial, top category). YouTube only fits 16:00 and 20:20 today (12-10 posts at 12:30 and 20:07); B (lowest score) TikTok only. One-time publish tasks still blocked in scheduled runs -> posts went into Buffer with fixed times (fallback d).
 - 2026-12-12: Pyramid builders (1,290 YT) and Christmas lights (1,181 YT) are now judged: history YouTube views stay around 1,100–1,300 unless the hook is a big myth or scandal (asbestos 2,120, leaded petrol 2,209, flat-Earth 3,187). Controversial history is the top history category on YouTube (median 1,663), myths 2nd (1,352). TikTok: arsenic wallpaper reached 3,244 after one day (controversial again), while Christmas card (score 71) is weakest so far (634 TT, 8.6 s watch) → the score keeps predicting the weakest video.
   Batch: DDT "good for me" (controversial, exploit), Persian desert ice house (explore ancient engineering), ninjas didn't wear black (myth, exploit). YouTube only fits 16:15 and 20:35 today (12-11 posts at 16:00 and 20:20). One-time publish tasks still blocked in scheduled runs → posts went into Buffer with fixed times (fallback d), drafts removed.
+
+## Metricool posts (free plan: 20 published per calendar month; 2 kept in reserve)
+| Date | Video | Network | Reason (third / reset / fallback) | Used this month |
+|---|---|---|---|---|
+| 2026-12-03 | Moon flag myth | YouTube | fallback | 1/20 |

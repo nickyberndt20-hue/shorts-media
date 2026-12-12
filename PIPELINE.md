@@ -382,6 +382,21 @@ Buffer Free has no monthly post cap (only max 10 scheduled posts per channel at 
      Metricool posts don't count against Buffer's limit, so the next day both Buffer YouTube posts can go back to the best times (16:00 / ~19:00–20:00).
      First check Metricool `getScheduledPosts` for this month: if 18 or more posts were already used, skip YouTube for that video instead and say so.
   3. Log in performance.md when a Metricool reset was used. The report must say "YouTube today: 2" (or why not).
+- **3rd YouTube Short via Metricool on as many days as possible (owner request, 2026-12-12).** The batch's lowest-scored video (until now TikTok only)
+  also goes to YouTube via Metricool on days the free budget allows; other days stay at 2. Metricool Free publishes only 20 posts per calendar month.
+  1. Budget: track every Metricool post in the "Metricool posts" table in performance.md (date, video, reason: third / reset / fallback).
+     **Keep 2 posts per month in reserve** for resets and emergencies → up to 18 third posts per month.
+  2. Spread them evenly: post a third YouTube video today only if `third posts used this month < round(18 × day_of_month / days_in_month)`
+     AND `all Metricool posts this month ≤ 17`. (December 2026: 1 already used on 12-03, so ~17 more are possible.)
+     If a reset (point 2 above) already used Metricool today, no third post today.
+  3. Quality gate still applies: a video below 55 points (1g.10) never goes to YouTube.
+  4. Time: the morning window, slot A best time (default 10:00, ~11:00–12:00 if needed), at least 2 h away from the Buffer YouTube posts.
+     Metricool posts don't count for Buffer's 2-per-24 h, so the Buffer times stay as planned. Use the fallback settings above (YouTube only,
+     `providers: [{"network":"youtube"}]`, category `EDUCATION` for history, same title/description/hashtags as the video would get on Buffer).
+     The video's TikTok post stays on Buffer as before.
+  5. Confirm with Metricool `getScheduledPosts` that it is scheduled. Report "YouTube today: 3 (1 via Metricool, n/20 used this month)" or "2 (budget)".
+  6. Measure: after 2 weeks compare total YouTube views per day on 3-video days vs. 2-video days, and the third video's views vs. the channel median;
+     write it in Learnings. If 3-video days aren't better, say so in the report (don't stop on your own; the owner decides).
 - **Fallback:** if a channel (YouTube or TikTok) is not connected in Buffer, or Buffer refuses the post for it, schedule that network
   via Metricool instead (blogId `8428205`, `createScheduledPost`, `autoPublish: true`, `providers: [{"network":"youtube"}]` and/or `{"network":"tiktok"}`,
   `media: [<raw URL>]`, `publicationDate: {dateTime, timezone: "Europe/Berlin"}`, same text,
