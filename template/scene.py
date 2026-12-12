@@ -1,3 +1,4 @@
+import sys as _s; _s.path.insert(0, '/home/claude/shorts-media/assets/memes'); import wojak3d as wj   # Wojak heads (PIPELINE.md 2f)
 import numpy as np, math, json
 import gl3d as g
 from gl3d import T, S, R, M
@@ -122,11 +123,13 @@ for gx in range(-9, 10):
         c = RNG.uniform(0.62, 0.86)
         CITY.append((gx*11.0, gz*11.0, w, h, d_, (c, c*1.0, c*1.03), RNG.random() < 0.5))
 
-def person(r, p, col, lean=0.0, sick=0.0):
+def person(r, p, col, lean=0.0, sick=0.0, face='feels', look=1, gear=None):
+    """3D body + Wojak head (owner request 2026-12-12: ALL characters in Wojak style; see PIPELINE.md 2f, assets/memes/wojak3d.py)."""
     I = []
     Pm = M(T(*p), R((0, 0, 1), lean))
     I.append(it(r, 'rb', M(Pm, T(0, 0.55, 0), S(0.22, 0.55, 0.16)), col, spec=0.2))
-    I.append(it(r, 'sph', M(Pm, T(0, 1.32, 0), S(0.19)), tuple(np.array([0.93, 0.78, 0.65])*(1-sick) + np.array([0.6, 0.85, 0.45])*sick), spec=0.2))
+    if sick > 0.5: face = 'soy_cry'
+    wj.head(p + np.array([-np.sin(lean), np.cos(lean), 0]) * 1.08, 0.19, face, lean=lean, look=look, gear=gear)   # no 3D head sphere
     return I
 
 def scene_items(r, t, opts):

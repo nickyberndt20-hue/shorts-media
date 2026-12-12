@@ -89,7 +89,7 @@ Every video has a FORMAT (how the story is told) in addition to its category (wh
 | **sigma-vs-beta** (owner request 2026-12-07) | 3 quick rounds of history myths. Each round: "Beta thinks <common myth>." (red BETA pill + quoted myth pill, goofy hoodie figure pointing) → "Sigma knows <real fact>." (gold "SIGMA ✓" pill, suited figure with sunglasses + red tie, low-angle slow push-in, **black-and-white grade with only red kept**, 808 hit + glitch) → 1 proof sentence with its own visual → next round. Strongest fact last. Finale: "Beta is still loading." (loading ring) → "Which one fooled you? Be honest." → last shot = first shot (loop). |
 
 **sigma-vs-beta rules:** Sigma ALWAYS says the fact-checked truth, Beta ALWAYS the popular myth (1c/1f checks, 2+ sources per round). Music = owner's `psycho-edit` track (American Psycho edit sound) — owner's choice for this format, the "not in the last 3 videos" rule does not apply to it.
-Figures stay generic simple shapes: no Patrick Bateman / American Psycho character likeness, no real people. "Beta" is a playful meme only — no insults about looks, gender or any group. Max 1 sigma-vs-beta video per day until it has 3 judged videos.
+Figures stay generic (3D body + Wojak head, 2f): Sigma = `chad` (or `cool`), Beta = `brainlet`/`soy_cry`; no Patrick Bateman / American Psycho character likeness, no real people. "Beta" is a playful meme only — no insults about looks, gender or any group. Max 1 sigma-vs-beta video per day until it has 3 judged videos.
 Reference implementation: `videos/2026-12-07_2100_sigma-vs-beta/` (scene.py figures `guy()`, overlay.py `SIGMA_SHOTS` grade + film grain).
 Rules (explore vs. exploit, same idea as 1a):
 - Log the format in the `topics.md` row ("[format: …]") and in a "Format" column in `performance.md`; keep a format table there (judged videos, median YouTube views, median TikTok views, average watch time).
@@ -225,12 +225,26 @@ The memes (3.7b) are the channel's comedy engine. **Meme flood (owner request 20
 - **One meme-speak joke line** in the script, short and clean, still true: "Bro really thought paint was safe.", "Victorians be like: more green!",
   "POV: you're a doctor in 1890.", "Nah, they doubled down." Max 1 per video, never mocking real victims or any group.
 - **Pills may use meme words** for 1–2 beats: "BRO WHAT", "NAH", "IT GOT WORSE", "THEY KNEW" (still max 3 words, plain words).
-- **Sync the 3D figures with the meme**: when a meme pops, the figure on screen reacts too (head snap, jaw drop / shrug, quick lean back) — a 0.3 s exaggerated move.
+- **Sync the figures with the meme**: when a meme pops, the figure on screen reacts too — its Wojak head switches expression (`wj.face_at`, see 2f) plus a quick 0.3 s lean back/shrug of the 3D body.
 - **Contrast is the joke**: serious narration → absurd meme reaction → straight back to the facts. Never two memes within 1.0 s (memes.py warns).
 - `memes.py` checks the plan on render: unknown face/pos, overlaps on one side, >2 center punches or a face >2x stop finalize.py; fewer than 10 memes only warns.
 - **Never** put a meme on (or within 1.5 s of) a sentence about deaths, injuries, sick children, victims, war or disasters — those beats stay serious.
   Put the meme on the reaction AFTER ("And nobody stopped it?" → `angry`), not on the tragedy itself.
 - Rate "Comedy" in the 4b score notes (does a stranger smile at least twice?) and log "Memes: n" in performance.md, so we can see if more memes = more views.
+
+## 2f. Wojak-style characters (owner request 2026-12-12: "alle Charaktere in den Videos sollen im Wojak-Style sein") — wins over older figure rules
+Every human character in every video has a **Wojak head**. The 3D world, camera, lighting and 3D bodies stay exactly as before (owner likes the look);
+only the heads change: no 3D head spheres, eyes or 3D hair anymore — `assets/memes/wojak3d.py` draws a camera-facing Wojak head on each figure.
+- In scene.py `person(...)` call `wj.head(neck, radius, face, up=..., look=..., gear=...)` instead of building a 3D head (template/scene.py shows it;
+  render.py must call `sc.wj.reset()` before `scene_items` and `img = sc.wj.draw(img, r)` after `r.render`).
+- **Casting**: give each character one face for the whole video by role (list in `wojak3d.CAST`): normal people `feels`, the hero/clever one `chad`,
+  villains/companies `scheme`/`smug`/`cool`/`mask`, angry officials `angry`, the believing crowd `npc`/`brainlet`, old people `boomer`/`withered`, young/today `zoomer`.
+  Crowds: mix 3–4 different faces, never all the same. Costumes via `gear` ('ninja', 'hood', hair colour) or variants (`chad_gold` = rich, `feels_gray` = "back then").
+- **Expressions**: swap the face at reaction beats with `wj.face_at(t, base, [(t0, face, dur), ...])` — this replaces the old 3D "jaw drop / head snap" reactions.
+  Sync with the memes (2e): when a meme pops, the person on screen switches to a matching face for ~1.5 s (e.g. scandal → `soy_cry`, "they knew" → `angry`/`scheme_sweat`).
+- Hats/helmets stay 3D but sit on top of the Wojak head (neck + up · radius · 2.6 · 1.35). Real people are still never shown (no portraits, no likeness) — Wojak heads are generic types only.
+- Serious beats (deaths, victims, disasters, 2e) use calm faces (`feels`, `feels_gray`), never mocking ones (`brainlet`, `npc`, `soy_cry`, `insane`) on victims.
+- Check a still of every shot with people before the full render: heads must sit on the neck, face readable, not cut by labels.
 
 ## 2d. Title test (owner request, 2026-12-03)
 Every title (YouTube + TikTok, max 70 chars) uses one of these styles; log it in a "Title style" column in performance.md:
