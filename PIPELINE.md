@@ -254,6 +254,48 @@ The format and the 3D/Wojak-meme look stay exactly as they are; this only sharpe
 - Measure: log "Hook type" (as 1g.3) and compare TikTok average watch time + YouTube views of 2f videos against the older ones after 6 judged videos;
   note the result in Learnings.
 
+### 2g. Entertainment science (owner request, 2026-12-12) — every video; adds to 1g/2c/2e/2f, never overrides 2f
+Based on studies the owner asked for: curiosity & memory (Loewenstein 1994 information gap; Kang 2009; Gruber 2014 Neuron), sharing & emotion
+(Berger & Milkman 2012, 7,000 NYT articles), stories (Green & Brock 2000 narrative transportation), suspense (Zillmann affective disposition theory),
+spoilers (Leavitt & Christenfeld 2011), optimal surprise (Berlyne's inverted U; music-complexity studies), fun vs. meaning (Oliver & Raney 2011;
+Bartsch & Hartmann 2015), humour (McGraw & Warren benign violation), film pacing (Cutting 2010, 1/f shot rhythm), video engagement
+(Guo 2014, 6.9 M edX sessions), unfinished tasks (Ghibellini & Meier 2025 meta-analysis). Format, look, memes and the 2f hook/verdict/loop stay as they are.
+1. **Feed the curiosity, don't starve it (information gap).** A tiny bit of the answer makes people hungrier; zero info or the full answer kills it.
+   Sentence 2 or 3 drops ONE concrete half-clue ("The fix involved… urine.", "It was in every shoe shop.") without explaining it.
+   Curiosity state also makes viewers remember the whole video better, so the gap must stay open until ~70 % of the video.
+2. **The hook may spoil the outcome — the pull is the HOW.** Spoiled stories were enjoyed MORE in studies. So 2f's brutal hook can state the shocking
+   result outright; the open question is how/why it happened. Never hide the topic to create mystery.
+3. **High-arousal emotions only.** Shared content evokes awe, outrage ("unfair!") or anxiety/tension; sad or calm "deactivating" content spreads less.
+   Positive awe spreads best overall. Pick ONE: awe ("they did THAT without machines?"), outrage-at-the-past ("and they knew"), or tension
+   ("it should have collapsed"). Write it in the script plan as "Emotion: …". Sad beats stay short, serious and meme-free (2e) and are followed
+   right away by an outrage/awe beat, never left as the mood.
+4. **Give the viewer someone to root for.** Suspense needs a character the viewer likes plus a real threat. Every story gets one generic person or group
+   (no real likeness): "a shoe shop kid", "the factory girls", "one stubborn engineer", "a ship's cook". Introduce them by sentence 3–4, show what they
+   risk, then show what happened to them. Villains are the company/idea/nature, never a group of people (1f rules).
+5. **One real surprise, in a familiar frame.** People like stimuli in the middle: not too predictable, not chaotic. Keep the series structure the viewer
+   knows (hook → problem → "Not even close" → reveal → verdict) and put exactly ONE genuine twist inside it (the "Wait… right? Nope." beat).
+   Don't stack 3 twists — the best one gets lost.
+6. **Let the viewer feel smart (competence).** Just before the twist, give the viewer half a second to guess ("You'd think they stopped. Right?").
+   The payoff line should leave them able to explain it to a friend ("Now you know why…" or a fact they can repeat) — that is what gets shared.
+7. **Jokes = harmless rule-breaking.** Funny = something is wrong/absurd but safe to laugh at. The safe distance in history is time: laugh at the absurd
+   old decision or the myth ("Victorians: more arsenic wallpaper!"), never at victims or anything still painful. This is why 2e's "no meme on
+   deaths/victims" rule exists — a violation that isn't benign is just upsetting.
+8. **Story > list.** Being pulled into a story needs attention + mental pictures + feeling. Every sentence must be easy to picture (concrete objects,
+   places, actions), and causes link the beats ("so… but… so…"), never "also… and also…". top-3 videos still connect their items with one thread.
+9. **Natural cut rhythm (1/f), not a metronome.** Film pacing that holds attention mixes short and longer shots, with neighbours of similar length,
+   rising toward the climax. Keep 2c's "never hold > 1.5 s", but vary shot lengths between ~0.5 s and 1.5 s: quicker cuts into the twist and the
+   verdict, one slightly longer 1.2–1.5 s shot right after the twist to let it land. No fixed 1.0 s grid.
+10. **Fast, personal voice.** The most engaging lecture videos had fast talkers and an informal, personal feel. Keep Kokoro `am_adam` at speed 1.1 and
+   the "you" address; never add slow narrator sentences or formal phrasing ("It is worth noting…").
+11. **Fun AND meaning.** Fun (light, easy) and appreciation (thought-provoking) are two separate drives; the best history Shorts give both in 30 s:
+   meme fun in the middle, one meaning beat near the end ("And that's why your paint has no lead today."). The meaning beat comes right before
+   the 2f verdict, not instead of it.
+12. **Open loops work by pulling people forward, not by memory.** The "unfinished tasks are remembered better" claim (Zeigarnik) failed in a 2025
+   meta-analysis; the urge to finish what was started did hold. So every open loop must be resolved on screen — an unresolved tease feels like a cheat.
+**Script plan checklist (write it in the plan, 1 line each):** Emotion · Character · Half-clue (sentence 2/3) · The one twist · Guess moment ·
+Meaning beat · Shot-length plan (short/long pattern). Log "2g: yes" in performance.md; after 6 judged 2g videos compare TikTok average watch time and
+YouTube views with the last 6 pre-2g videos and write the result in Learnings (keep only what our own numbers support).
+
 ## 2d. Title test (owner request, 2026-12-03)
 Every title (YouTube + TikTok, max 70 chars) uses one of these styles; log it in a "Title style" column in performance.md:
 - **question** — "Why doesn't this tower fall over?"
@@ -344,7 +386,8 @@ Buffer Free has no monthly post cap (only max 10 scheduled posts per channel at 
 ### 4b. Virality score (batch mode, owner request 2026-12-03)
 After all videos of the batch are finalized, rate each one honestly from its final.mp4 contact sheet, script and title, 1–10 per criterion:
 1. **Hook** — is the first frame dramatic and already moving, and does sentence 1 (≤ 8 words) create instant stakes/surprise?
-2. **Curiosity** — would a stranger need to know the answer (title + open loop in the first 4 s)?
+2. **Curiosity** — would a stranger need to know the answer (title + open loop in the first 4 s)? Max 6 if the 2g checklist misses the half-clue,
+   the character or the single twist, or if the emotion is low-arousal (sad/calm).
 3. **Category track record** — median YouTube views of this category/angle in performance.md (top category = 10, testing/unknown = 5, weak = 2).
 4. **Visual drama** — big failures, clear motion every ~1 s, readable labels, nothing static (judge the contact sheet).
 5. **Pacing & loop** — 25–32 s, no slow sentence, last line loops into the first, ends with a comment question.
