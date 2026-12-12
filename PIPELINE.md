@@ -216,7 +216,10 @@ No rule guarantees a viral video; these raise the odds. Keep measuring (1a) and 
 The memes (3.7b) are the channel's comedy engine. **Meme flood (owner request 2026-12-12: "ganz viele Wojaks") — wins over the older 5–7 rule.** Every video:
 - **10–14 memes**, roughly one every 2–3 s over the whole video (first one inside the first 1.5 s, e.g. `npc`/`brainlet` on the myth or `stare` on the weird hook fact).
 - **Alternate sides**: bottom-left (`'left'`) and bottom-right (`'right'`, use the `_flip` variant there so the face looks into the frame); `'top'`/`'topright'` when the subject is at the bottom.
-- **Variants**: a face may come twice per video, the 2nd time as `<face>_flip` or `<face>_fried` (deep-fried look, for the most absurd beat). Use at least 9 different faces per video.
+- **Variants** (owner request 2026-12-12 "mehr Varianten"; full list + which beat fits in `assets/memes/memes.py`): looks `_flip _fried _gray _gold _red _blue _invert _pixel _neon _sweat _wide _tall`,
+  motions `_shake _spin _bounce _slide`; combine up to 3 (e.g. `chad_gold_shake`, `soy_shock_fried_wide`). **Use at least 4 different variants per video**, matched to the beat
+  (money/greed → `_gold`, "they knew" → `_red`/`_shake`, caught/nervous → `_sweat`, "back then" → `_gray`, genius → `_neon`, creepy fact → `_invert`, punch → `_spin`).
+  A face may come twice per video, the 2nd time as a different variant. Use at least 9 different faces per video.
 - **Up to 2 big 'center' punches** (`(t, face, 0.8, 'center')`): the biggest moment — usually "Wait… right?" (`soy_shock`) or the scandal reveal (`soy_cry`/`insane`) — and optionally the final twist/payoff.
   Right before each, leave a **0.35 s comedic pause** (silence in the voice: split the sentence in tts.py or add a gap) so the punch lands.
 - **One meme-speak joke line** in the script, short and clean, still true: "Bro really thought paint was safe.", "Victorians be like: more green!",
