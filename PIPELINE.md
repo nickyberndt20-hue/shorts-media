@@ -226,6 +226,34 @@ The memes (3.7b) are the channel's comedy engine. Every video:
   Put the meme on the reaction AFTER ("And nobody stopped it?" → `angry`), not on the tragedy itself.
 - Rate "Comedy" in the 4b score notes (does a stranger smile at least twice?) and log "Memes: n" in performance.md, so we can see if more memes = more views.
 
+### 2f. Brutal hook + Wojak verdict + loop ending (owner request, 2026-12-12) — every video, wins over 1d/1g/2b/2c/2e where they disagree
+The format and the 3D/Wojak-meme look stay exactly as they are; this only sharpens the first second and the last seconds.
+**A. Brutal hook (0.0–1.5 s)**
+- Sentence 1 = the single most shocking, concrete claim of the whole story, ≤ 8 words, no context, no date-first openers.
+  Good: "Doctors were paid to sell you cigarettes." / "This Christmas snow was pure asbestos." Bad: "In the 1930s, people…", "Here's a weird fact".
+- Write **3 hook candidates** in the script plan, score each (concrete detail? emotion: disbelief/outrage/"wait what"? would a stranger stop scrolling?)
+  and use the best. Log the other two in the topics.md row as "[alt hooks: …]" so we can reuse them.
+- **Meme at 0.0–0.2 s:** the first MEMES entry starts at `wt(0, 0)` (≤ 0.2 s), face `stare`, `insane`, `smirk` or `brainlet` (whatever fits the claim).
+  The first frame is already the most dramatic shot (2c) — no calm start.
+- Sentence 2 still opens the loop (2c), e.g. "And they knew it." / "It got so much worse."
+**B. Wojak verdict = the signature ending (replaces the final comment question / share line of 1d, 1g.5 and 2b; guess-first keeps its "Comment A, B or C")**
+- Second-to-last sentence is always the verdict question about the most debatable decision in the story:
+  **"Chad move or soyjak move?"** (company/inventor/people in the story) — for myth videos aim it at the myth-makers or believers
+  ("Selling this myth for 100 years: chad move or soyjak move?"). Keep it ≤ 9 words incl. the question.
+- Put the card in `memeplan.py`: `VERDICT = (wt(<verdict sentence>, 0), <until the end of the video, ~2.2–2.8 s>, 'chad', 'soy_shock')`.
+  Right face may be `soy_shock`, `soy_cry` or `brainlet`; custom labels only if they fit better, e.g. `('GENIUS', 'SOYJAK?')` (max 2 words each).
+  The card covers the centre (y 560–1260): no other meme, centre pill or label in that time; the `chad` face here does not count for "no face twice".
+  audio.py and finalize.py read VERDICT automatically (two meme booms + the card).
+- Description and the TikTok text end with the same verdict question. Log "End type: verdict" in performance.md.
+**C. Loop ending**
+- The **last sentence is a bridge into sentence 1**, so the replay sounds like one continuous sentence:
+  "…either way, it all started because" → (loop) "Doctors were paid to sell you cigarettes." Read last + first sentence together out loud: it must make sense.
+- The last shot uses the same camera and framing as the first shot (copy shot 0's camera keys), so the cut back is nearly invisible.
+- Cut on the last word + **0.15 s** (not 0.4 s); no fade-out of music or picture at the end.
+- In 4b "Pacing & loop" scores max 5 if last + first sentence do not read as one sentence.
+- Measure: log "Hook type" (as 1g.3) and compare TikTok average watch time + YouTube views of 2f videos against the older ones after 6 judged videos;
+  note the result in Learnings.
+
 ## 2d. Title test (owner request, 2026-12-03)
 Every title (YouTube + TikTok, max 70 chars) uses one of these styles; log it in a "Title style" column in performance.md:
 - **question** — "Why doesn't this tower fall over?"
@@ -265,6 +293,7 @@ mkdir -p videos/<YYYY-MM-DD>_<HHMM>_<slug> && cp template/*.py videos/<...>/ && 
    Pass `pos='top'` (4th item, e.g. `(t, 'chad', 1.3, 'top')`) only if the subject is in the bottom-left. Keep labels and the subject out of the
    bottom-left area (x < 520, y 1230–1790) while a meme is on screen. audio.py adds the meme boom SFX automatically (and drops the music under the 'center' punch).
    In sigma-vs-beta videos use `brainlet`/`soy_cry` for Beta and `chad` for Sigma. Log "Memes: yes" in performance.md.
+7c. **Wojak verdict card + 0.0 s hook meme (2f):** fill `VERDICT` in memeplan.py and start MEMES with a face at ≤ 0.2 s. Check one still on the verdict sentence (card readable, nothing else in the centre).
 8. `python3 audio.py` then `python3 finalize.py` → `final.mp4` + `contact_sheet.jpg`. finalize exits non-zero if checks fail. Look at the contact sheet.
 
 ## 4. Upload + schedule

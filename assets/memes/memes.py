@@ -85,3 +85,71 @@ def make(events, dur, out='memes.mov'):
         if p.returncode: sys.exit('meme render failed')
         layers[pos] = f'{pos}_{out}'
     return [(path, POS[pos]) for pos, path in layers.items()]
+
+
+# ---- Wojak verdict card (owner request 2026-12-12, PIPELINE.md 2f): the channel's signature ending ----
+# Two faces side by side with labels, "OR" in the middle: "CHAD MOVE  or  SOYJAK MOVE?"  -> viewers vote in the comments.
+VW, VH = 1040, 700           # card canvas
+VPOS = (20, 560)             # top-left in the 1080x1920 frame (centre of the screen, above the captions)
+FONT = '/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf'
+
+
+def _label(text, fill, size=66):
+    from PIL import Image, ImageDraw, ImageFont
+    f = ImageFont.truetype(FONT, size)
+    bb = ImageDraw.Draw(Image.new('RGBA', (1, 1))).textbbox((0, 0), text, font=f, stroke_width=6)
+    w, h = bb[2] - bb[0] + 36, bb[3] - bb[1] + 26
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), radius=18, fill=fill + (245,), outline=(255, 255, 255, 255), width=5)
+    d.text((18 - bb[0], 13 - bb[1]), text, font=f, fill=(255, 255, 255, 255), stroke_width=6, stroke_fill=(15, 15, 18, 255))
+    a = np.array(im); return cv2.cvtColor(a, cv2.COLOR_RGBA2BGRA)
+
+
+def _paste(frame, st, cx, cy, sc, ang):
+    h, w = st.shape[:2]
+    M = cv2.getRotationMatrix2D((w / 2, h / 2), ang, sc); M[0, 2] += cx - w / 2; M[1, 2] += cy - h / 2
+    c = cv2.warpAffine(st, M, (VW, VH)); a = c[:, :, 3:4].astype(np.float32) / 255
+    frame[:, :, :3] = (c[:, :, :3] * a + frame[:, :, :3] * (1 - a)).astype(np.uint8)
+    frame[:, :, 3] = np.maximum(frame[:, :, 3], c[:, :, 3])
+
+
+def _pop(k, left):
+    if k < 0: return 0.0
+    if k < 0.12: s = 0.2 + 0.95 * (1 - (1 - k / 0.12) ** 3)
+    elif k < 0.2: s = 1.15 - 0.15 * (k - 0.12) / 0.08
+    else: s = 1.0 + 0.025 * np.sin(k * 8)
+    return s * (max(0.0, left / 0.12) if left < 0.12 else 1.0)
+
+
+def verdict(t0, d, dur, left='chad', right='soy_shock', labels=('CHAD MOVE', 'SOYJAK MOVE?'), out='verdict.mov'):
+    """t0 = start (on the verdict sentence), d = how long it stays (until the video ends is fine). Returns (file, (x, y))."""
+    for nm in (left, right):
+        if nm not in NAMES: sys.exit(f'unknown meme {nm}; use one of {NAMES}')
+    fl, fr = sticker(left, 1.05), sticker(right, 1.05)
+    ll, lr = _label(labels[0], (34, 150, 70)), _label(labels[1], (200, 40, 50))
+    orr = _label('OR', (240, 180, 0), 76)
+    n = int(round(dur * FPS)) + 2; t1 = t0 + d
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgra', '-s', f'{VW}x{VH}', '-r', str(FPS), '-i', '-',
+                          '-c:v', 'qtrle', out], stdin=subprocess.PIPE)
+    empty = np.zeros((VH, VW, 4), np.uint8)
+    for i in range(n):
+        t = i / FPS
+        if not (t0 <= t < t1): p.stdin.write(empty.tobytes()); continue
+        k = t - t0; rest = t1 - t; f = empty.copy()
+        # dark backing plate so the card reads over any 3D scene
+        pl = _pop(k, rest)
+        if pl > 0:
+            ov = f.copy(); cv2.rectangle(ov, (10, 40), (VW - 10, VH - 20), (20, 18, 16, 170), -1)
+            f = (ov * min(1.0, pl)).astype(np.uint8)
+        for (st, lb, cx, dt, sway) in ((fl, ll, 240, 0.0, -1), (fr, lr, VW - 240, 0.3, 1)):
+            s = _pop(k - dt, rest)
+            if s <= 0: continue
+            kk = k - dt; ang = 14 * np.exp(-kk * 6) * np.sin(kk * 40) * sway + 3 * np.sin(kk * 3 + sway)
+            _paste(f, st, cx, 290, s, ang)
+            _paste(f, lb, cx, 590, s, 0)
+        s = _pop(k - 0.15, rest)
+        if s > 0: _paste(f, orr, VW // 2, 300, s * (1.0 + 0.08 * np.sin((k - 0.15) * 10)), 0)
+        p.stdin.write(f.tobytes())
+    p.stdin.close(); p.wait()
+    if p.returncode: sys.exit('verdict render failed')
+    return (out, VPOS)

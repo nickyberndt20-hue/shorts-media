@@ -3,4 +3,7 @@ Faces + which beat they fit: /home/claude/shorts-media/assets/memes/memes.py. Ru
 Entry: (time, face) or (time, face, duration, pos); pos 'left' (default, bottom-left), 'top', or 'center' (big punch, max 1 per video)."""
 import scene as sc
 wt = sc.wt
+# Signature ending (owner request 2026-12-12, PIPELINE.md 2f): Wojak verdict card on the "Chad move or soyjak move?" sentence.
+# (start, duration, left face, right face[, (left label, right label)]) — usually (wt(<verdict sentence>, 0), 2.2, 'chad', 'soy_shock')
+VERDICT = None
 MEMES = []   # e.g. [(wt(1, 2), 'brainlet'), (wt(5, 0), 'feels'), (wt(9, 0), 'soy_shock', 0.8, 'center'), (wt(10, 0), 'chad')]

@@ -13,6 +13,7 @@ AVATAR = False
 sys.path.insert(0, '/home/claude/shorts-media/assets/avatar')
 # reaction memes at key beats (owner request 2026-12-10, see PIPELINE.md 3.7b and assets/memes/memes.py for which face fits which beat)
 from memeplan import MEMES   # fill the list in memeplan.py (audio.py uses it too for the meme SFX)
+import memeplan; VERDICT = getattr(memeplan, 'VERDICT', None)   # Wojak verdict card (PIPELINE.md 2f)
 sys.path.insert(0, '/home/claude/shorts-media/assets/memes')
 layers = []         # (overlay file, (x, y))
 if AVATAR:
@@ -23,6 +24,12 @@ if MEMES:
     vdur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'video_only.mp4'],
                                 capture_output=True, text=True).stdout)
     layers += memes.make(MEMES, vdur)
+if VERDICT:
+    import memes
+    vdur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'video_only.mp4'],
+                                capture_output=True, text=True).stdout)
+    v0, vd, vl, vr = VERDICT[:4]
+    layers.append(memes.verdict(v0, vd, vdur, vl, vr, *(VERDICT[4:5])))
 if layers:
     ins, chain, last = [], '', '0:v'
     for i, (f, (x, y)) in enumerate(layers):

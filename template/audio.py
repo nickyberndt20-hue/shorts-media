@@ -126,7 +126,10 @@ for m in MEMES:
     if big:                                                          # comedic beat: music drops out under the punch
         dip = np.ones(N); a, b = int((m[0]-0.05)*SR), int((m[0] + (m[2] if len(m) > 2 else 0.8))*SR)
         dip[max(0, a):min(N, b)] = 0.15; music = music*np.convolve(dip, np.ones(800)/800, 'same')
-mix = voice*1.0 + music*0.50 + sfx*0.30   # music raised 0.30 -> 0.50 (owner request 2026-12-03)
+import memeplan                                                      # Wojak verdict card (PIPELINE.md 2f): two booms, left face then right face
+if getattr(memeplan, 'VERDICT', None):
+    add(memeplan.VERDICT[0], meme_boom(True), 1.0); add(memeplan.VERDICT[0] + 0.3, meme_boom(False), 0.9)
+mix =voice*1.0 + music*0.50 + sfx*0.30   # music raised 0.30 -> 0.50 (owner request 2026-12-03)
 print('rms voice', np.sqrt(np.mean(voice**2)), 'music', np.sqrt(np.mean((music*0.50)**2)), 'sfx', np.sqrt(np.mean((sfx*0.30)**2)))
 stt = np.stack([mix, mix], 1)
 stt[:, 0] += 0.03*np.roll(mus, 260)*0.3; stt[:, 1] -= 0.03*np.roll(mus, 260)*0.3
