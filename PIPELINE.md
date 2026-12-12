@@ -234,19 +234,17 @@ The memes (3.7b) are the channel's comedy engine. **Meme flood (owner request 20
 
 ## 2f. Wojak characters (owner request 2026-12-12: "the format stays — just put Wojaks in, real bodies and faces") — wins over older figure rules
 **The video format does NOT change** (3D explainer, narrator, labels, captions, memes — everything as before). Only the PEOPLE change:
-every human in every video is a **drawn Wojak character** (body + clothes + hands + Wojak face as one drawing), never a 3D primitive person or a 3D body with a Wojak head.
-- In scene.py call `person(r, pos, col, face=…, outfit=…, hat=…, prop=…, pose=…, look=…, gear=…, lean=…)` (template/scene.py) or directly
-  `wj.figure(feet_world, top_world, ch)`; render.py must call `sc.wj.reset()` before `scene_items` and `img = sc.wj.draw(img, r)` after `r.render` (template does).
-  The drawing is `assets/memes/wojak_story.py` `figure(ch)`: outfits `shirt hoodie suit labcoat apron coat uniform dress rags tank`,
-  hats `cap beanie tophat bowler flatcap hardhat helmet nurse chef straw crown`, props `cigarette phone paper money bottle hammer sign coffee pill`,
-  poses `idle point hold shrug wave arms_up pockets`, `gear='ninja'|'hood'`, `look=±1` (which way the face looks — point it at the action).
-- Faces: only clean ones (`ws.STORY_FACES`: feels, smirk, stare, soy_cry, chad, angry, npc, mask, zoomer, printer, withered, thinking, smug).
-  Casting by role (`wojak3d.CAST`): normal people `feels`, hero `chad`, villain/company `smug`/`mask`/`printer`, angry boss `angry`, crowd `npc`, old `withered`, young `zoomer`.
-  Mix 3–4 faces in crowds. Era-correct clothes (no phones before ~1990, no hoodies in 1800).
-- Expressions/poses change by passing a different dict at the beat (e.g. `face='soy_cry'` on the scandal, `pose='shrug'` on "Nope."), synced with the memes (2e).
-- Realistic proportions since 2026-12-12 (owner sent reference drawings: small Wojak head on the neck, long legs, arms to mid-thigh) — so frame shots with people CLOSER than with the old 3D figures: the head must be ≥ 90 px tall on screen (medium shots, knees-up or waist-up for the key person).
-- Serious beats (deaths, victims, 2e): calm faces only (`feels`, `withered`), never mocking ones.
-- Check a still of every shot with people before the full render.
+every human is a **hand-drawn full-body Wojak from the library** (`assets/memes/bodies/*.png`, owner-supplied drawings), placed in the 3D scene.
+NEVER 3D primitive people, NEVER 3D bodies with Wojak heads, NEVER the code-drawn `wojak_story` bodies (owner: "sieht scheisse aus").
+- Library now: `casual` (beanie, hoodie, jeans, sneakers, cigarette) and `suit` (fedora, suit, tie, briefcase — fits ~1900–1960).
+  Variants: `top=(r,g,b)` recolours hoodie/jacket, `bottom=(r,g,b)` the trousers, `look=-1` mirrors. Faces are the drawings' own faces (no face swaps).
+- In scene.py: `person(r, pos, col=top_colour, body='casual'|'suit', bottom=…, look=…, lean=…)` (template/scene.py) or `wj.figure(feet, top, dict(body=…, …))`;
+  render.py must call `sc.wj.reset()` before `scene_items` and `img = sc.wj.draw(img, r)` after `r.render` (template does).
+- Give every person a different top colour so viewers can tell them apart (hero blue/green, villain black/brown, crowd greys). Ninjas/spies: `casual` all black.
+- People are ~1.8 world units tall with realistic proportions → frame shots with people closer (head ≥ 70 px on screen, knees-up for the key person).
+- Expressions come from the memes (2e) and a quick body lean (`lean=±0.15` for 0.3 s) on reactions.
+- Need another kind of person (soldier, doctor, worker, woman, king …)? Do NOT draw one in code — log "needs body: <type>" in the final report; the owner sends a drawing,
+  which gets added to `bodies/` + `wojak_bodies.BODIES` (measure chin, face width, hat line, cloth y-ranges, hand/face boxes like the two existing ones).
 
 ## 2g. Wojak STORY format — ON HOLD (owner 2026-12-12: "lass das Format an sich"). Do NOT use unless the owner asks for it again; kept for reference only
 What the references do: POV life stories ("Life of a warehouse employee", "Living in a ghetto"), hand-drawn Wojak characters with simple clothes,

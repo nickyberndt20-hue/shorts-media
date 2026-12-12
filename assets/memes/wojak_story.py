@@ -370,6 +370,12 @@ def figure(ch):
     """Full-body RGBA sprite (SW x SH, feet at the bottom). Cached per character look."""
     key = ('fig', tuple(sorted((k, str(v)) for k, v in ch.items())))
     if key in _CACHE: return _CACHE[key]
+    if ch.get('body'):                                     # hand-drawn body from the library (preferred look, PIPELINE 2f)
+        import wojak_bodies
+        spr = wojak_bodies.build(ch)
+        ys, xs = np.nonzero(spr[:, :, 3] > 10); spr = spr[:ys.max() + 1]
+        _CACHE[key] = spr
+        return spr
     body = _body(ch)
     face = ch.get('face', 'feels'); neckless = memes.split(face)[0] in NECKLESS
     head = hires_head(face, 290 if neckless else 345, ch.get('look', 1), ch.get('gear'))
@@ -431,7 +437,7 @@ def place(img, r, ch, feet, height=1.8, bob=0.0, up=(0, 1, 0)):
     sh = np.zeros_like(img[:, :, 0]); cv2.ellipse(sh, (int(p0[0]), int(p0[1])), (int(hp * 0.2), int(hp * 0.035) + 1), 0, 0, 360, 255, -1)
     sh = cv2.GaussianBlur(sh, (0, 0), hp * 0.02 + 1)[:, :, None].astype(np.float32) / 255 * 0.35
     img = (img * (1 - sh)).astype(np.uint8)
-    s = hp / (SH * 0.98) * (1 + 0.015 * bob)
+    s = hp / (spr.shape[0] * 0.98) * (1 + 0.015 * bob)
     ang = -math.degrees(math.atan2(p1[0] - p0[0], -(p1[1] - p0[1])))
     return _blit(img, spr, p0[0], p0[1] + hp * 0.01, s, ang)
 
