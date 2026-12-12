@@ -123,14 +123,14 @@ for gx in range(-9, 10):
         c = RNG.uniform(0.62, 0.86)
         CITY.append((gx*11.0, gz*11.0, w, h, d_, (c, c*1.0, c*1.03), RNG.random() < 0.5))
 
-def person(r, p, col, lean=0.0, sick=0.0, face='feels', look=1, gear=None):
-    """3D body + Wojak head (owner request 2026-12-12: ALL characters in Wojak style; see PIPELINE.md 2f, assets/memes/wojak3d.py)."""
-    I = []
-    Pm = M(T(*p), R((0, 0, 1), lean))
-    I.append(it(r, 'rb', M(Pm, T(0, 0.55, 0), S(0.22, 0.55, 0.16)), col, spec=0.2))
+def person(r, p, col, lean=0.0, sick=0.0, face='feels', look=1, gear=None, outfit='shirt', hat=None, prop=None, pose='idle', pants=(0.22, 0.24, 0.3), h=1.85):
+    """Drawn Wojak character (owner request 2026-12-12: real Wojak bodies + faces, PIPELINE.md 2f) - NO 3D body/head any more.
+    The figure (body, clothes, head) is drawn by assets/memes/wojak_story.py and placed in the 3D scene by render.py (wj.draw)."""
     if sick > 0.5: face = 'soy_cry'
-    wj.head(p + np.array([-np.sin(lean), np.cos(lean), 0]) * 1.08, 0.19, face, lean=lean, look=look, gear=gear)   # no 3D head sphere
-    return I
+    up = np.array([-np.sin(lean), np.cos(lean), 0])
+    wj.figure(np.asarray(p, float), np.asarray(p, float) + up * h,
+              dict(face=face, look=look, gear=gear, outfit=outfit, col=tuple(col), hat=hat, prop=prop, pose=pose, pants=tuple(pants)))
+    return []
 
 def scene_items(r, t, opts):
     k, n, a, b = shot_of(t); e = opts['eye']

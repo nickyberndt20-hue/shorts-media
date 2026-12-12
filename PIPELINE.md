@@ -232,21 +232,23 @@ The memes (3.7b) are the channel's comedy engine. **Meme flood (owner request 20
   Put the meme on the reaction AFTER ("And nobody stopped it?" → `angry`), not on the tragedy itself.
 - Rate "Comedy" in the 4b score notes (does a stranger smile at least twice?) and log "Memes: n" in performance.md, so we can see if more memes = more views.
 
-## 2f. Wojak-style characters (owner request 2026-12-12: "alle Charaktere in den Videos sollen im Wojak-Style sein") — wins over older figure rules
-Every human character in every video has a **Wojak head**. The 3D world, camera, lighting and 3D bodies stay exactly as before (owner likes the look);
-only the heads change: no 3D head spheres, eyes or 3D hair anymore — `assets/memes/wojak3d.py` draws a camera-facing Wojak head on each figure.
-- In scene.py `person(...)` call `wj.head(neck, radius, face, up=..., look=..., gear=...)` instead of building a 3D head (template/scene.py shows it;
-  render.py must call `sc.wj.reset()` before `scene_items` and `img = sc.wj.draw(img, r)` after `r.render`).
-- **Casting**: give each character one face for the whole video by role (list in `wojak3d.CAST`): normal people `feels`, the hero/clever one `chad`,
-  villains/companies `scheme`/`smug`/`cool`/`mask`, angry officials `angry`, the believing crowd `npc`/`brainlet`, old people `boomer`/`withered`, young/today `zoomer`.
-  Crowds: mix 3–4 different faces, never all the same. Costumes via `gear` ('ninja', 'hood', hair colour) or variants (`chad_gold` = rich, `feels_gray` = "back then").
-- **Expressions**: swap the face at reaction beats with `wj.face_at(t, base, [(t0, face, dur), ...])` — this replaces the old 3D "jaw drop / head snap" reactions.
-  Sync with the memes (2e): when a meme pops, the person on screen switches to a matching face for ~1.5 s (e.g. scandal → `soy_cry`, "they knew" → `angry`/`scheme_sweat`).
-- Hats/helmets stay 3D but sit on top of the Wojak head (neck + up · radius · 2.6 · 1.35). Real people are still never shown (no portraits, no likeness) — Wojak heads are generic types only.
-- Serious beats (deaths, victims, disasters, 2e) use calm faces (`feels`, `feels_gray`), never mocking ones (`brainlet`, `npc`, `soy_cry`, `insane`) on victims.
-- Check a still of every shot with people before the full render: heads must sit on the neck, face readable, not cut by labels.
+## 2f. Wojak characters (owner request 2026-12-12: "the format stays — just put Wojaks in, real bodies and faces") — wins over older figure rules
+**The video format does NOT change** (3D explainer, narrator, labels, captions, memes — everything as before). Only the PEOPLE change:
+every human in every video is a **drawn Wojak character** (body + clothes + hands + Wojak face as one drawing), never a 3D primitive person or a 3D body with a Wojak head.
+- In scene.py call `person(r, pos, col, face=…, outfit=…, hat=…, prop=…, pose=…, look=…, gear=…, lean=…)` (template/scene.py) or directly
+  `wj.figure(feet_world, top_world, ch)`; render.py must call `sc.wj.reset()` before `scene_items` and `img = sc.wj.draw(img, r)` after `r.render` (template does).
+  The drawing is `assets/memes/wojak_story.py` `figure(ch)`: outfits `shirt hoodie suit labcoat apron coat uniform dress rags tank`,
+  hats `cap beanie tophat bowler flatcap hardhat helmet nurse chef straw crown`, props `cigarette phone paper money bottle hammer sign coffee pill`,
+  poses `idle point hold shrug wave arms_up`, `gear='ninja'|'hood'`, `look=±1` (which way the face looks — point it at the action).
+- Faces: only clean ones (`ws.STORY_FACES`: feels, smirk, stare, soy_cry, chad, angry, npc, mask, zoomer, printer, withered, thinking, smug).
+  Casting by role (`wojak3d.CAST`): normal people `feels`, hero `chad`, villain/company `smug`/`mask`/`printer`, angry boss `angry`, crowd `npc`, old `withered`, young `zoomer`.
+  Mix 3–4 faces in crowds. Era-correct clothes (no phones before ~1990, no hoodies in 1800).
+- Expressions/poses change by passing a different dict at the beat (e.g. `face='soy_cry'` on the scandal, `pose='shrug'` on "Nope."), synced with the memes (2e).
+- Keep figures big enough to read the face (head ≥ 90 px tall on screen); frame shots with people a bit closer than with the old 3D figures.
+- Serious beats (deaths, victims, 2e): calm faces only (`feels`, `withered`), never mocking ones.
+- Check a still of every shot with people before the full render.
 
-## 2g. WOJAK STORY STYLE — the channel look from now on (owner request 2026-12-12, sent 4 reference TikToks: "Low Budget Stories"-type) — wins over 2f and older style rules
+## 2g. Wojak STORY format — ON HOLD (owner 2026-12-12: "lass das Format an sich"). Do NOT use unless the owner asks for it again; kept for reference only
 What the references do: POV life stories ("Life of a warehouse employee", "Living in a ghetto"), hand-drawn Wojak characters with simple clothes,
 big head-and-shoulder close-ups in shot / reverse shot, semi-real blurred backgrounds, deadpan DIALOGUE between characters, dark everyday humour,
 short pauses before punchlines, a white title pill on top for the whole video, calm/sad music. We do exactly this, but with HISTORY:

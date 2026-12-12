@@ -41,11 +41,19 @@ CAST = """Who gets which face (pick per character, keep it for the whole video; 
 Expressions for reactions (wj.face_at): soy_cry (outrage/despair), stare (wtf), insane (madness), cope ("it's fine"),
   smug/smirk (got away with it), chad (triumph), angry (caught), feels (sad calm), <face>_sweat (nervous)."""
 
-_HEADS, _CACHE = [], {}
+_HEADS, _FIGS, _CACHE = [], [], {}
 
 
 def reset():
-    _HEADS.clear()
+    _HEADS.clear(); _FIGS.clear()
+
+
+def figure(feet, top, ch):
+    """Full drawn Wojak character (body + clothes + head, see wojak_story.figure) standing in the 3D scene.
+    feet / top: world xyz of the soles and the top of the head (e.g. wp(Pm, (0,0,0)), wp(Pm, (0,1.85,0))) - height and lean follow them.
+    ch: dict(face, outfit, col, pants, hat, prop, pose, look, gear) - change it over time for expressions/poses."""
+    feet = np.asarray(feet, float); top = np.asarray(top, float)
+    _FIGS.append((feet, top, dict(ch)))
 
 
 def head(neck, radius, face='feels', lean=0.0, look=1, scale=1.35, up=None, gear=None):
@@ -109,8 +117,18 @@ def _sprite(face, look, gear=None):
 
 def draw(img, r):
     """Composite all registered heads onto the rendered RGB frame (far heads first)."""
-    if not _HEADS: return img
+    if not _HEADS and not _FIGS: return img
     img = np.ascontiguousarray(img).copy(); H, W = img.shape[:2]
+    if _FIGS:
+        import wojak_story as ws
+        figs = []
+        for feet, top, ch in _FIGS:
+            v = top - feet; hgt = float(np.linalg.norm(v))
+            if hgt < 1e-3: continue
+            figs.append(((r.VP @ np.array([*feet, 1.0]))[3], feet, v / hgt, hgt, ch))
+        for depth, feet, up, hgt, ch in sorted(figs, key=lambda x: -x[0]):
+            if depth <= 0.05: continue
+            img = ws.place(img, r, ch, feet, hgt, up=up)
     items = []
     for neck, rad, face, up, look, scale, gear in _HEADS:
         p0 = r.project(neck); p1 = r.project(neck + up * rad * 2.6 * scale)

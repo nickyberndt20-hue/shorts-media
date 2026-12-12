@@ -47,9 +47,9 @@ def shade_rgba(rgba, strength=0.22, light=(-0.6, -0.8)):
     return out
 
 
-def hires_head(face, height=420, look=1):
+def hires_head(face, height=420, look=1, gear=None):
     """Upscale a meme face and redraw it clean: thin crisp lines, skin fill + soft grey shading, thin outline."""
-    key = ('head', face, height, look)
+    key = ('head', face, height, look, str(gear))
     if key in _CACHE: return _CACHE[key]
     base, vs = memes.split(face)
     if base not in wojak3d.HEAD_CROP: raise SystemExit(f'wojak_story: {base} not usable as a head; use {STORY_FACES}')
@@ -83,6 +83,7 @@ def hires_head(face, height=420, look=1):
     rgba[:, :, 3] = cv2.GaussianBlur(edge, (3, 3), 0)
     for v in vs:
         if v in memes.LOOKS and v != '_flip': rgba = memes.look(rgba, v)
+    if gear is not None: rgba = wojak3d._gear(rgba, gear)
     if look < 0: rgba = cv2.flip(rgba, 1)
     rgba = cv2.cvtColor(rgba, cv2.COLOR_BGRA2RGBA)
     _CACHE[key] = rgba
@@ -132,7 +133,7 @@ def _sleeve(c, pts, w0, w1, fill):
         m = P[1]; _fold(c, [m + (-12, -8), m + (0, 4), m + (8, 6), m + (18, -4)], 0.4)
 
 
-def _hand(c, x, y, ang=math.pi / 2, r=30):
+def _hand(c, x, y, ang=math.pi / 2, r=40):
     """Mitten hand with a thumb, pointing along ang."""
     c.save(); c.translate(x, y); c.rotate(ang - math.pi / 2)
     _gshape(c, SKIN, lambda: (c.new_path(), c.save(), c.scale(0.85, 1.1), c.arc(0, 8, r, 0, 2 * math.pi), c.restore()), (-r, -r, r, r * 1.6), 4)
@@ -149,7 +150,7 @@ def _arm_points(pose, side, sh):
     if pose == 'shrug': return [(x0, y0), (x0 + sx * 70, y0 + 190), (x0 + sx * 160, y0 + 90)]
     if pose == 'wave' and side > 0: return [(x0, y0), (x0 + 120, y0 + 50), (x0 + 140, y0 - 170)]
     if pose == 'arms_up': return [(x0, y0), (x0 + sx * 90, y0 - 140), (x0 + sx * 100, y0 - 310)]
-    return [(x0, y0), (x0 + sx * 22, y0 + 200), (x0 + sx * 14, y0 + 370)]
+    return [(x0, y0), (x0 + sx * 26, y0 + 170), (x0 + sx * 18, y0 + 320)]
 
 
 def _prop(c, prop, x, y):
@@ -232,8 +233,9 @@ def _body(ch):
     _fold(c, [(cx - 150, ny + 150), (cx - 120, ny + 200), (cx - 130, ny + 260), (cx - 110, ny + 320)], 0.3)
     _fold(c, [(cx + 150, ny + 160), (cx + 125, ny + 210), (cx + 135, ny + 270), (cx + 112, ny + 330)], 0.3)
     c.set_source_rgb(*LINE); c.set_line_width(4)
-    if o in ('shirt', 'rags', 'tank', 'dress'):
-        _shape(c, SKIN, lambda: (c.new_path(), c.move_to(cx - 72, ny - 4), c.curve_to(cx - 50, ny + 70, cx + 50, ny + 70, cx + 72, ny - 4), c.close_path()), 4)
+    if o in ('shirt', 'rags', 'tank', 'dress'):           # round neckline: just the collar seam (the head's own neck shows above it)
+        c.set_source_rgb(*LINE); c.set_line_width(5); c.move_to(cx - 78, ny - 2); c.curve_to(cx - 50, ny + 40, cx + 50, ny + 40, cx + 78, ny - 2); c.stroke()
+        c.set_line_width(3); c.move_to(cx - 70, ny + 14); c.curve_to(cx - 45, ny + 50, cx + 45, ny + 50, cx + 70, ny + 14); c.stroke()
     if o == 'hoodie':
         _gshape(c, tuple(np.array(col) * 0.8), lambda: (c.new_path(), c.move_to(cx - 125, ny + 5), c.curve_to(cx - 70, ny + 85, cx + 70, ny + 85, cx + 125, ny + 5),
                                                           c.curve_to(cx + 70, ny - 30, cx - 70, ny - 30, cx - 125, ny + 5), c.close_path()), (cx - 125, ny - 30, cx + 125, ny + 85))
@@ -280,7 +282,7 @@ def _body(ch):
     # hanging arms in front
     for s_ in (-1, 1):
         if up_arm[s_] or (pose == 'hold' and s_ > 0): continue
-        _sleeve(c, arms[s_], 92, 70, sleeve)
+        _sleeve(c, arms[s_], 86, 64, sleeve)
     for s_ in (-1, 1):
         p = np.array(arms[s_][-1]); q = np.array(arms[s_][-2]); d = p - q
         _hand(c, *(p + d / (np.linalg.norm(d) + 1e-9) * 18), math.atan2(d[1], d[0]))
@@ -321,6 +323,11 @@ def _hat(c, hat, cx, top, hw):
         _shape(c, (0.98, 0.98, 0.98), lambda: (c.new_path(), c.rectangle(cx - hw * 0.8, top - 40, hw * 1.6, 90)))
     elif hat == 'flatcap':
         _shape(c, (0.42, 0.36, 0.28), lambda: (c.new_path(), c.move_to(cx - hw, top + 70), c.curve_to(cx - hw, top - 30, cx + hw * 1.3, top - 20, cx + hw * 1.4, top + 75), c.close_path()))
+    elif hat == 'straw':                       # wide conical straw hat (Asian farmer / amigasa)
+        _gshape(c, (0.85, 0.72, 0.42), lambda: (c.new_path(), c.move_to(cx - hw * 1.9, top + 75), c.line_to(cx, top - 110), c.line_to(cx + hw * 1.9, top + 75),
+                                                c.curve_to(cx + hw, top + 95, cx - hw, top + 95, cx - hw * 1.9, top + 75), c.close_path()), (cx - hw * 2, top - 110, cx + hw * 2, top + 95))
+        c.set_source_rgba(0.1, 0.1, 0.1, 0.35); c.set_line_width(3)
+        for k in (-2, -1, 1, 2): c.move_to(cx, top - 100); c.line_to(cx + k * hw * 0.85, top + 80); c.stroke()
     elif hat == 'crown':
         _shape(c, (0.98, 0.8, 0.2), lambda: (c.new_path(), c.move_to(cx - hw * 0.8, top + 40), c.line_to(cx - hw * 0.8, top - 70), c.line_to(cx - hw * 0.4, top - 10),
                                              c.line_to(cx, top - 90), c.line_to(cx + hw * 0.4, top - 10), c.line_to(cx + hw * 0.8, top - 70), c.line_to(cx + hw * 0.8, top + 40), c.close_path()))
@@ -332,7 +339,7 @@ def figure(ch):
     if key in _CACHE: return _CACHE[key]
     body = _body(ch)
     face = ch.get('face', 'feels'); neckless = memes.split(face)[0] in NECKLESS
-    head = hires_head(face, 500 if neckless else 560, ch.get('look', 1))
+    head = hires_head(face, 500 if neckless else 560, ch.get('look', 1), ch.get('gear'))
     out = np.zeros_like(body)
     if neckless:                                   # skin neck from under the chin into the collar
         nk = np.zeros_like(body); cv2.ellipse(nk, (SW // 2, NECK_Y - 5), (84, 95), 0, 0, 360, (*SKIN_RGB, 255), -1)
@@ -379,9 +386,10 @@ def _blit(img, spr, x, y, scale, ang=0.0, alpha=1.0):
     return img
 
 
-def place(img, r, ch, feet, height=1.8, bob=0.0):
-    """Full-body figure standing in the 3D set (feet = world xyz). Call after r.render(). bob: 0..1 talking bounce."""
-    p0 = r.project(np.asarray(feet, float)); p1 = r.project(np.asarray(feet, float) + np.array([0, height, 0]))
+def place(img, r, ch, feet, height=1.8, bob=0.0, up=(0, 1, 0)):
+    """Full-body figure standing in the 3D set (feet = world xyz). Call after r.render(). bob: 0..1 talking bounce. up: body axis (lean)."""
+    up = np.asarray(up, float); up = up / (np.linalg.norm(up) + 1e-9)
+    p0 = r.project(np.asarray(feet, float)); p1 = r.project(np.asarray(feet, float) + up * height)
     if p0 is None or p1 is None: return img
     hp = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
     if hp < 10: return img
@@ -391,7 +399,8 @@ def place(img, r, ch, feet, height=1.8, bob=0.0):
     sh = cv2.GaussianBlur(sh, (0, 0), hp * 0.02 + 1)[:, :, None].astype(np.float32) / 255 * 0.35
     img = (img * (1 - sh)).astype(np.uint8)
     s = hp / (SH * 0.98) * (1 + 0.015 * bob)
-    return _blit(img, spr, p0[0], p0[1] + hp * 0.01, s)
+    ang = -math.degrees(math.atan2(p1[0] - p0[0], -(p1[1] - p0[1])))
+    return _blit(img, spr, p0[0], p0[1] + hp * 0.01, s, ang)
 
 
 def blur_bg(img, k=0.0028):
