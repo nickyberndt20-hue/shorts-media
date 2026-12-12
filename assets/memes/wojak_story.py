@@ -21,11 +21,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 OUTFITS = ['hoodie', 'shirt', 'suit', 'labcoat', 'apron', 'coat', 'uniform', 'dress', 'rags', 'tank']
 HATS = [None, 'cap', 'beanie', 'tophat', 'bowler', 'hardhat', 'helmet', 'nurse', 'chef', 'flatcap', 'crown']
 PROPS = [None, 'cigarette', 'phone', 'paper', 'money', 'bottle', 'hammer', 'sign', 'coffee', 'pill']
-POSES = ['idle', 'point', 'hold', 'shrug', 'wave', 'arms_up']
+POSES = ['idle', 'point', 'hold', 'shrug', 'wave', 'arms_up', 'pockets']
 SKIN = (0.96, 0.96, 0.95)
 OUT = 5.0                       # outline width (sprite px)
-SW, SH = 700, 1330              # full-body sprite canvas (big head, short body = Wojak-comic proportions)
-NECK_Y = 560                    # where the head sits
+SW, SH = 760, 1900              # full-body sprite canvas, realistic proportions (head ~14 % of the height, like the owner's reference drawings)
+NECK_Y = 430                    # collar line (the head's neck goes into it)
 _CACHE = {}
 
 
@@ -133,27 +133,37 @@ def _sleeve(c, pts, w0, w1, fill):
         m = P[1]; _fold(c, [m + (-12, -8), m + (0, 4), m + (8, 6), m + (18, -4)], 0.4)
 
 
-def _hand(c, x, y, ang=math.pi / 2, r=40):
-    """Mitten hand with a thumb, pointing along ang."""
+def _hand(c, x, y, ang=math.pi / 2, r=40, side=1):
+    """Relaxed hand hanging from the wrist: palm, finger block, thumb on the inner side (towards the body)."""
     c.save(); c.translate(x, y); c.rotate(ang - math.pi / 2)
-    _gshape(c, SKIN, lambda: (c.new_path(), c.save(), c.scale(0.85, 1.1), c.arc(0, 8, r, 0, 2 * math.pi), c.restore()), (-r, -r, r, r * 1.6), 4)
-    _gshape(c, SKIN, lambda: (c.new_path(), c.save(), c.translate(-r * 0.75, -2), c.rotate(-0.5), c.scale(0.45, 0.8), c.arc(0, 0, r, 0, 2 * math.pi), c.restore()), (-r, -r, 0, r), 4)
-    c.set_source_rgba(0.1, 0.1, 0.1, 0.45); c.set_line_width(2.5)
-    for k in (-1, 0, 1): c.move_to(k * r * 0.28, r * 0.9); c.line_to(k * r * 0.3, r * 1.25); c.stroke()
+    if side < 0: c.scale(-1, 1)
+    def palm():
+        c.new_path(); c.move_to(-r * 0.55, -r * 0.35); c.curve_to(-r * 0.7, r * 0.5, -r * 0.55, r * 1.25, -r * 0.1, r * 1.3)
+        c.curve_to(r * 0.35, r * 1.35, r * 0.62, r * 0.9, r * 0.55, r * 0.2); c.curve_to(r * 0.5, -r * 0.3, r * 0.2, -r * 0.45, -r * 0.55, -r * 0.35); c.close_path()
+    _gshape(c, SKIN, palm, (-r, -r, r, r * 1.4), 3.5)
+    _gshape(c, SKIN, lambda: (c.new_path(), c.save(), c.translate(-r * 0.62, r * 0.3), c.rotate(0.35), c.scale(0.24, 0.55),
+                              c.arc(0, 0, r, 0, 2 * math.pi), c.restore()), (-r, 0, 0, r), 3.5)
+    c.set_source_rgba(0.1, 0.1, 0.1, 0.5); c.set_line_width(2.2)
+    for k in (-0.15, 0.12, 0.38): c.move_to(r * k, r * 0.75); c.line_to(r * (k + 0.02), r * 1.2); c.stroke()
     c.restore()
 
 
 def _arm_points(pose, side, sh):
     sx = 1 if side > 0 else -1; x0, y0 = sh
-    if pose == 'point' and side > 0: return [(x0, y0), (x0 + 120, y0 + 60), (x0 + 250, y0 + 10)]
-    if pose == 'hold' and side > 0: return [(x0, y0), (x0 + 25, y0 + 220), (x0 - 80, y0 + 170)]
-    if pose == 'shrug': return [(x0, y0), (x0 + sx * 70, y0 + 190), (x0 + sx * 160, y0 + 90)]
-    if pose == 'wave' and side > 0: return [(x0, y0), (x0 + 120, y0 + 50), (x0 + 140, y0 - 170)]
-    if pose == 'arms_up': return [(x0, y0), (x0 + sx * 90, y0 - 140), (x0 + sx * 100, y0 - 310)]
-    return [(x0, y0), (x0 + sx * 26, y0 + 170), (x0 + sx * 18, y0 + 320)]
+    if pose == 'point' and side > 0: return [(x0, y0), (x0 + 170, y0 + 120), (x0 + 380, y0 + 60)]
+    if pose == 'hold' and side > 0: return [(x0, y0), (x0 + 25, y0 + 240), (x0 - 110, y0 + 180)]
+    if pose == 'shrug': return [(x0, y0), (x0 + sx * 70, y0 + 230), (x0 + sx * 200, y0 + 120)]
+    if pose == 'wave' and side > 0: return [(x0, y0), (x0 + 170, y0 + 90), (x0 + 200, y0 - 160)]
+    if pose == 'arms_up': return [(x0, y0), (x0 + sx * 110, y0 - 200), (x0 + sx * 130, y0 - 430)]
+    if pose == 'pockets': return [(x0, y0), (x0 + sx * 30, y0 + 230), (x0 - sx * 25, y0 + 420)]
+    return [(x0, y0), (x0 + sx * 22, y0 + 240), (x0 + sx * 8, y0 + 460)]
 
 
 def _prop(c, prop, x, y):
+    c.save(); c.translate(x, y); c.scale(0.75, 0.75); c.translate(-x, -y); _prop_(c, prop, x, y); c.restore()
+
+
+def _prop_(c, prop, x, y):
     if prop == 'cigarette':
         c.save(); c.translate(x, y); c.rotate(-0.4)
         _shape(c, (0.98, 0.98, 0.96), lambda: (c.new_path(), c.rectangle(0, -9, 110, 18)), 4)
@@ -191,105 +201,128 @@ def _prop(c, prop, x, y):
 
 
 def _body(ch):
-    """Draw the body (no head) into an RGBA canvas SWxSH (RGBA, straight alpha)."""
-    o = ch.get('outfit', 'shirt'); col = ch.get('col', (0.35, 0.45, 0.6)); pants = ch.get('pants', (0.22, 0.24, 0.3)); pose = ch.get('pose', 'idle')
+    """Realistic-proportion body (no head) in an RGBA canvas SW x SH: neck goes into the collar, long legs, arms to mid-thigh."""
+    o = ch.get('outfit', 'shirt'); col = tuple(ch.get('col', (0.35, 0.45, 0.6))); pose = ch.get('pose', 'idle')
+    pants = tuple(ch.get('pants', col if o == 'suit' else (0.22, 0.24, 0.3)))
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, SW, SH); c = cairo.Context(surf)
     c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_cap(cairo.LINE_CAP_ROUND)
-    cx = SW / 2; ny = NECK_Y
+    cx = SW / 2; ny = NECK_Y; hip = ny + 530; knee = ny + 970; ank = SH - 110; sole = SH - 22
+    hem = {'labcoat': ny + 930, 'coat': ny + 880, 'dress': SH - 260, 'hoodie': ny + 545}.get(o, ny + 530)
     long_coat = o in ('labcoat', 'coat', 'dress')
-    hem = ny + (640 if long_coat else 450)
     sleeve = SKIN if o == 'tank' else col
-    # legs (tapered, crease line) + shoes
+    dk = lambda k: tuple(np.array(col) * k)
+    # ---- legs + shoes ----
     if o != 'dress':
         for sx in (-1, 1):
-            top_o, top_i, bot_o, bot_i = cx + sx * 128, cx + sx * 6, cx + sx * 104, cx + sx * 26
-            _gshape(c, pants, lambda: (c.new_path(), c.move_to(top_i, ny + 400), c.line_to(top_o, ny + 400), c.curve_to(top_o, SH - 300, bot_o + sx * 6, SH - 200, bot_o, SH - 78),
-                                       c.line_to(bot_i, SH - 78), c.curve_to(bot_i, SH - 250, top_i, SH - 380, top_i, ny + 400), c.close_path()),
-                    (cx - 130, ny + 400, cx + 130, SH))
-            _fold(c, [(cx + sx * 66, ny + 520), (cx + sx * 64, ny + 600), (cx + sx * 64, SH - 220), (cx + sx * 64, SH - 120)], 0.25, 2.5)
-            _gshape(c, (0.12, 0.11, 0.1), lambda: (c.new_path(), c.move_to(bot_i - sx * 6, SH - 80), c.curve_to(bot_i, SH - 30, bot_o + sx * 60, SH - 18, bot_o + sx * 52, SH - 52),
-                                                   c.curve_to(bot_o + sx * 40, SH - 80, bot_o, SH - 92, bot_i - sx * 6, SH - 80), c.close_path()), (cx - 200, SH - 100, cx + 200, SH - 10), 4)
-    else:
-        _gshape(c, col, lambda: (c.new_path(), c.move_to(cx - 150, ny + 380), c.line_to(cx - 210, SH - 120), c.line_to(cx + 210, SH - 120), c.line_to(cx + 150, ny + 380), c.close_path()),
-                (cx - 210, ny + 380, cx + 210, SH))
-    shL, shR = (cx - 150, ny + 105), (cx + 150, ny + 105)
+            def leg(sx=sx):
+                c.new_path(); c.move_to(cx + sx * 4, hip - 30); c.line_to(cx + sx * 150, hip - 30)
+                c.curve_to(cx + sx * 150, hip + 200, cx + sx * 128, knee - 100, cx + sx * 122, knee)
+                c.curve_to(cx + sx * 116, knee + 250, cx + sx * 106, ank - 120, cx + sx * 104, ank)
+                c.line_to(cx + sx * 30, ank)
+                c.curve_to(cx + sx * 28, ank - 200, cx + sx * 20, knee + 100, cx + sx * 18, knee)
+                c.curve_to(cx + sx * 14, knee - 200, cx + sx * 4, hip + 120, cx + sx * 4, hip - 30); c.close_path()
+            _gshape(c, pants, leg, (cx - 150, hip, cx + 150, ank))
+            _fold(c, [(cx + sx * 70, hip + 120), (cx + sx * 68, knee - 150), (cx + sx * 68, knee + 150), (cx + sx * 66, ank - 40)], 0.22, 2.5)
+            _fold(c, [(cx + sx * 40, knee - 10), (cx + sx * 70, knee + 15), (cx + sx * 95, knee - 5), (cx + sx * 115, knee + 10)], 0.3, 2.5)
+            def shoe(sx=sx):
+                c.new_path(); c.move_to(cx + sx * 26, ank - 6); c.line_to(cx + sx * 108, ank - 6)
+                c.curve_to(cx + sx * 150, ank + 10, cx + sx * 200, ank + 40, cx + sx * 196, sole - 14)
+                c.curve_to(cx + sx * 190, sole + 4, cx + sx * 40, sole + 4, cx + sx * 24, sole - 8); c.close_path()
+            _gshape(c, (0.13, 0.12, 0.12), shoe, (cx - 200, ank, cx + 200, sole), 4)
+            c.set_source_rgba(0.85, 0.85, 0.85, 0.8); c.set_line_width(3)
+            for k in range(3): c.move_to(cx + sx * (60 + k * 16), ank + 6 + k * 4); c.line_to(cx + sx * (84 + k * 16), ank + 14 + k * 4); c.stroke()
+    shL, shR = (cx - 160, ny + 75), (cx + 160, ny + 75)
     arms = {s_: _arm_points(pose, s_, sh) for s_, sh in ((-1, shL), (1, shR))}
-    up_arm = {s_: arms[s_][-1][1] < ny + 250 for s_ in arms}
-    # arms raised / pointing go behind the torso, hanging arms in front
+    behind = {s_: False for s_ in arms}                 # all arms in front of the torso (reads like the reference drawings)
     for s_ in (-1, 1):
-        if up_arm[s_] or (pose == 'hold' and s_ > 0): pass
-        else: continue
-        _sleeve(c, arms[s_], 92, 70, sleeve)
-    # torso with sloped shoulders
+        if behind[s_]: _sleeve(c, arms[s_], 98, 76, sleeve)
+    # ---- torso ----
     def torso():
-        c.new_path(); c.move_to(cx - 70, ny - 8)
-        c.curve_to(cx - 120, ny + 10, cx - 190, ny + 30, cx - 205, ny + 110)
-        c.curve_to(cx - 210, ny + 200, cx - 190, ny + 300, cx - (178 if not long_coat else 200), hem)
-        c.curve_to(cx - 60, hem + 14, cx + 60, hem + 14, cx + (178 if not long_coat else 200), hem)
-        c.curve_to(cx + 190, ny + 300, cx + 210, ny + 200, cx + 205, ny + 110)
-        c.curve_to(cx + 190, ny + 30, cx + 120, ny + 10, cx + 70, ny - 8); c.close_path()
-    _gshape(c, col, torso, (cx - 210, ny - 10, cx + 210, hem))
-    # neckline / outfit details
-    _fold(c, [(cx - 150, ny + 150), (cx - 120, ny + 200), (cx - 130, ny + 260), (cx - 110, ny + 320)], 0.3)
-    _fold(c, [(cx + 150, ny + 160), (cx + 125, ny + 210), (cx + 135, ny + 270), (cx + 112, ny + 330)], 0.3)
+        hw = 175 if long_coat else 152
+        c.new_path(); c.move_to(cx - 58, ny - 6)
+        c.curve_to(cx - 110, ny + 8, cx - 170, ny + 25, cx - 186, ny + 95)
+        c.curve_to(cx - 196, ny + 220, cx - 160, ny + 380, cx - 150, ny + 470)
+        c.curve_to(cx - 150, hem - 40, cx - hw, hem - 10, cx - hw, hem)
+        c.curve_to(cx - 60, hem + 12, cx + 60, hem + 12, cx + hw, hem)
+        c.curve_to(cx + hw, hem - 10, cx + 150, hem - 40, cx + 150, ny + 470)
+        c.curve_to(cx + 160, ny + 380, cx + 196, ny + 220, cx + 186, ny + 95)
+        c.curve_to(cx + 170, ny + 25, cx + 110, ny + 8, cx + 58, ny - 6); c.close_path()
+    _gshape(c, col, torso, (cx - 200, ny, cx + 200, hem))
+    _fold(c, [(cx - 120, ny + 150), (cx - 95, ny + 210), (cx - 110, ny + 280), (cx - 90, ny + 340)], 0.28)
+    _fold(c, [(cx + 125, ny + 160), (cx + 100, ny + 220), (cx + 112, ny + 290), (cx + 92, ny + 350)], 0.28)
+    _fold(c, [(cx - 60, ny + 420), (cx - 20, ny + 440), (cx + 30, ny + 430), (cx + 70, ny + 450)], 0.2)
     c.set_source_rgb(*LINE); c.set_line_width(4)
-    if o in ('shirt', 'rags', 'tank', 'dress'):           # round neckline: just the collar seam (the head's own neck shows above it)
-        c.set_source_rgb(*LINE); c.set_line_width(5); c.move_to(cx - 78, ny - 2); c.curve_to(cx - 50, ny + 40, cx + 50, ny + 40, cx + 78, ny - 2); c.stroke()
-        c.set_line_width(3); c.move_to(cx - 70, ny + 14); c.curve_to(cx - 45, ny + 50, cx + 45, ny + 50, cx + 70, ny + 14); c.stroke()
+    if o in ('shirt', 'rags', 'tank', 'dress'):
+        c.set_line_width(5); c.move_to(cx - 62, ny - 2); c.curve_to(cx - 40, ny + 34, cx + 40, ny + 34, cx + 62, ny - 2); c.stroke()
+    if o in ('shirt', 'uniform'):
+        _gshape(c, (0.15, 0.12, 0.1), lambda: (c.new_path(), c.rectangle(cx - 150, ny + 495, 300, 34)), (0, ny + 495, SW, ny + 530), 3)
+        _shape(c, (0.75, 0.65, 0.3), lambda: (c.new_path(), c.rectangle(cx - 18, ny + 493, 36, 38)), 3)
     if o == 'hoodie':
-        _gshape(c, tuple(np.array(col) * 0.8), lambda: (c.new_path(), c.move_to(cx - 125, ny + 5), c.curve_to(cx - 70, ny + 85, cx + 70, ny + 85, cx + 125, ny + 5),
-                                                          c.curve_to(cx + 70, ny - 30, cx - 70, ny - 30, cx - 125, ny + 5), c.close_path()), (cx - 125, ny - 30, cx + 125, ny + 85))
-        c.set_source_rgb(0.95, 0.95, 0.93); c.set_line_width(7)
-        for sx in (-1, 1): c.move_to(cx + sx * 34, ny + 62); c.curve_to(cx + sx * 36, ny + 110, cx + sx * 30, ny + 150, cx + sx * 36, ny + 190); c.stroke()
-        _fold(c, [(cx - 110, ny + 330), (cx - 60, ny + 300), (cx + 60, ny + 300), (cx + 110, ny + 330)], 0.6, 4)
+        _gshape(c, dk(0.78), lambda: (c.new_path(), c.move_to(cx - 115, ny + 6), c.curve_to(cx - 70, ny + 80, cx + 70, ny + 80, cx + 115, ny + 6),
+                                      c.curve_to(cx + 90, ny - 40, cx - 90, ny - 40, cx - 115, ny + 6), c.close_path()), (cx - 115, ny - 40, cx + 115, ny + 80))
+        if ch.get('inner'):
+            _shape(c, ch['inner'], lambda: (c.new_path(), c.move_to(cx - 62, ny + 2), c.curve_to(cx - 40, ny + 40, cx + 40, ny + 40, cx + 62, ny + 2),
+                                            c.curve_to(cx + 40, ny + 20, cx - 40, ny + 20, cx - 62, ny + 2), c.close_path()), 3)
+        c.set_source_rgb(0.92, 0.92, 0.9); c.set_line_width(6)
+        for sx in (-1, 1): c.move_to(cx + sx * 30, ny + 60); c.curve_to(cx + sx * 32, ny + 110, cx + sx * 26, ny + 150, cx + sx * 32, ny + 200); c.stroke()
+        _gshape(c, dk(0.92), lambda: (c.new_path(), c.move_to(cx - 115, ny + 330), c.line_to(cx + 115, ny + 330), c.line_to(cx + 135, ny + 470),
+                                      c.line_to(cx - 135, ny + 470), c.close_path()), (cx - 135, ny + 330, cx + 135, ny + 470), 4)
+        _gshape(c, dk(0.85), lambda: (c.new_path(), c.rectangle(cx - 150, hem - 40, 300, 40)), (0, hem - 40, SW, hem), 4)
     elif o == 'suit':
-        _shape(c, (0.97, 0.97, 0.96), lambda: (c.new_path(), c.move_to(cx - 75, ny - 4), c.line_to(cx, ny + 220), c.line_to(cx + 75, ny - 4), c.close_path()), 4)
-        _gshape(c, ch.get('tie', (0.75, 0.12, 0.12)), lambda: (c.new_path(), c.move_to(cx - 18, ny + 10), c.line_to(cx + 18, ny + 10), c.line_to(cx + 26, ny + 180),
-                                                               c.line_to(cx, ny + 215), c.line_to(cx - 26, ny + 180), c.close_path()), (cx - 26, ny, cx + 26, ny + 215), 4)
+        _shape(c, (0.97, 0.97, 0.96), lambda: (c.new_path(), c.move_to(cx - 62, ny - 4), c.line_to(cx, ny + 220), c.line_to(cx + 62, ny - 4), c.close_path()), 4)
+        _gshape(c, tuple(ch.get('tie', (0.6, 0.15, 0.12))), lambda: (c.new_path(), c.move_to(cx - 16, ny + 12), c.line_to(cx + 16, ny + 12), c.line_to(cx + 24, ny + 190),
+                                                                    c.line_to(cx, ny + 225), c.line_to(cx - 24, ny + 190), c.close_path()), (cx - 24, ny, cx + 24, ny + 225), 4)
         for sx in (-1, 1):
-            _gshape(c, tuple(np.array(col) * 0.92), lambda sx=sx: (c.new_path(), c.move_to(cx + sx * 75, ny - 4), c.line_to(cx + sx * 20, ny + 260), c.line_to(cx + sx * 55, ny + 120),
-                                                                    c.line_to(cx + sx * 110, ny + 90), c.close_path()), (cx - 110, ny, cx + 110, ny + 260), 4)
-        for k in range(2): c.arc(cx, ny + 300 + k * 70, 7, 0, 2 * math.pi); c.fill()
+            _gshape(c, dk(0.9), lambda sx=sx: (c.new_path(), c.move_to(cx + sx * 62, ny - 6), c.line_to(cx + sx * 6, ny + 300), c.line_to(cx + sx * 50, ny + 150),
+                                               c.line_to(cx + sx * 110, ny + 110), c.close_path()), (cx - 110, ny, cx + 110, ny + 300), 4)
+            c.set_source_rgb(*LINE); c.set_line_width(3); c.move_to(cx + sx * 60, ny + 400); c.line_to(cx + sx * 135, ny + 400); c.stroke()
+        c.move_to(cx + 6, ny + 300); c.line_to(cx + 6, hem); c.stroke()
+        for k in range(2): c.arc(cx - 14, ny + 330 + k * 90, 8, 0, 2 * math.pi); c.fill()
+        c.set_source_rgb(0.96, 0.96, 0.95); c.rectangle(cx - 140, ny + 190, 50, 14); c.fill()       # pocket square
     elif o in ('labcoat', 'coat'):
-        _shape(c, ch.get('inner', (0.55, 0.65, 0.8)) if o == 'labcoat' else (0.92, 0.9, 0.86), lambda: (c.new_path(), c.move_to(cx - 62, ny - 4), c.line_to(cx, ny + 180), c.line_to(cx + 62, ny - 4), c.close_path()), 4)
+        _shape(c, tuple(ch.get('inner', (0.55, 0.65, 0.8) if o == 'labcoat' else (0.9, 0.88, 0.84))),
+               lambda: (c.new_path(), c.move_to(cx - 58, ny - 4), c.line_to(cx, ny + 190), c.line_to(cx + 58, ny - 4), c.close_path()), 4)
         for sx in (-1, 1):
-            _gshape(c, tuple(np.array(col) * 0.95), lambda sx=sx: (c.new_path(), c.move_to(cx + sx * 64, ny - 6), c.line_to(cx + sx * 8, ny + 240), c.line_to(cx + sx * 60, ny + 150),
-                                                                    c.line_to(cx + sx * 120, ny + 100), c.close_path()), (cx - 120, ny, cx + 120, ny + 240), 4)
-        c.set_source_rgb(*LINE); c.set_line_width(4); c.move_to(cx + 6, ny + 240); c.line_to(cx + 6, hem); c.stroke()
-        for k in range(3): c.arc(cx - 22, ny + 300 + k * 110, 8, 0, 2 * math.pi); c.fill()
-        c.rectangle(cx + 50, ny + 400, 90, 75); c.stroke()
-        if o == 'labcoat':                       # pen in the breast pocket
-            c.rectangle(cx - 150, ny + 170, 80, 60); c.stroke(); c.set_source_rgb(0.2, 0.3, 0.7); c.rectangle(cx - 130, ny + 140, 10, 50); c.fill()
+            _gshape(c, dk(0.94), lambda sx=sx: (c.new_path(), c.move_to(cx + sx * 60, ny - 6), c.line_to(cx + sx * 6, ny + 260), c.line_to(cx + sx * 55, ny + 150),
+                                                c.line_to(cx + sx * 115, ny + 110), c.close_path()), (cx - 115, ny, cx + 115, ny + 260), 4)
+            c.set_source_rgb(*LINE); c.set_line_width(3); c.rectangle(cx + sx * 95 - 45, ny + 560, 90, 90); c.stroke()
+        c.set_line_width(4); c.move_to(cx + 6, ny + 260); c.line_to(cx + 6, hem); c.stroke()
+        for k in range(4): c.arc(cx - 18, ny + 300 + k * 140, 8, 0, 2 * math.pi); c.fill()
+        if o == 'labcoat':
+            c.set_line_width(3); c.rectangle(cx - 140, ny + 200, 70, 55); c.stroke(); c.set_source_rgb(0.2, 0.3, 0.7); c.rectangle(cx - 122, ny + 170, 9, 50); c.fill()
     elif o == 'apron':
-        _gshape(c, ch.get('apron_col', (0.95, 0.95, 0.92)), lambda: (c.new_path(), c.move_to(cx - 100, ny + 130), c.line_to(cx + 100, ny + 130), c.line_to(cx + 125, hem + 10),
-                                                                    c.line_to(cx - 125, hem + 10), c.close_path()), (cx - 125, ny + 130, cx + 125, hem))
-        c.set_source_rgb(*LINE); c.move_to(cx - 80, ny + 130); c.line_to(cx - 62, ny); c.stroke(); c.move_to(cx + 80, ny + 130); c.line_to(cx + 62, ny); c.stroke()
+        _gshape(c, tuple(ch.get('apron_col', (0.95, 0.95, 0.92))), lambda: (c.new_path(), c.move_to(cx - 95, ny + 170), c.line_to(cx + 95, ny + 170), c.line_to(cx + 130, ny + 800),
+                                                                          c.line_to(cx - 130, ny + 800), c.close_path()), (cx - 130, ny + 170, cx + 130, ny + 800))
+        c.set_source_rgb(*LINE); c.set_line_width(4)
+        for sx in (-1, 1): c.move_to(cx + sx * 80, ny + 170); c.line_to(cx + sx * 55, ny); c.stroke()
     elif o == 'uniform':
         for sx in (-1, 1):
-            _shape(c, tuple(np.array(col) * 0.9), lambda sx=sx: (c.new_path(), c.move_to(cx + sx * 70, ny - 4), c.line_to(cx + sx * 4, ny + 70), c.line_to(cx + sx * 50, ny + 90), c.close_path()), 4)
-            c.set_source_rgb(*LINE); c.rectangle(cx + sx * 85 - 38, ny + 150, 76, 60); c.stroke()
-        _shape(c, (0.95, 0.8, 0.25), lambda: (c.new_path(), c.arc(cx - 85, ny + 120, 13, 0, 2 * math.pi)), 3)
+            _shape(c, dk(0.9), lambda sx=sx: (c.new_path(), c.move_to(cx + sx * 60, ny - 4), c.line_to(cx + sx * 4, ny + 70), c.line_to(cx + sx * 46, ny + 90), c.close_path()), 4)
+            c.set_source_rgb(*LINE); c.set_line_width(3); c.rectangle(cx + sx * 78 - 36, ny + 170, 72, 60); c.stroke()
+        _shape(c, (0.95, 0.8, 0.25), lambda: (c.new_path(), c.arc(cx - 78, ny + 140, 13, 0, 2 * math.pi)), 3)
         c.set_source_rgb(*LINE)
-        for k in range(4): c.arc(cx, ny + 100 + k * 85, 7, 0, 2 * math.pi); c.fill()
+        for k in range(4): c.arc(cx, ny + 110 + k * 95, 7, 0, 2 * math.pi); c.fill()
     elif o == 'rags':
         c.set_source_rgb(*LINE); c.set_line_width(4)
         for k in range(5):
-            x = cx - 150 + k * 70; c.move_to(x, hem + 8); c.line_to(x + 22, hem - 30); c.line_to(x + 44, hem + 8); c.stroke()
-        _shape(c, tuple(np.array(col) * 0.75), lambda: (c.new_path(), c.rectangle(cx + 40, ny + 230, 70, 60)), 3)
-        _shape(c, tuple(np.array(col) * 1.1), lambda: (c.new_path(), c.rectangle(cx - 120, ny + 140, 55, 50)), 3)
+            x = cx - 140 + k * 64; c.move_to(x, hem + 8); c.line_to(x + 20, hem - 34); c.line_to(x + 40, hem + 8); c.stroke()
+        _shape(c, dk(0.75), lambda: (c.new_path(), c.rectangle(cx + 40, ny + 260, 70, 60)), 3)
+        _shape(c, dk(1.1), lambda: (c.new_path(), c.rectangle(cx - 120, ny + 150, 55, 50)), 3)
     elif o == 'tank':
-        _shape(c, SKIN, lambda: (c.new_path(), c.move_to(cx - 90, ny - 5), c.curve_to(cx - 40, ny + 100, cx + 40, ny + 100, cx + 90, ny - 5), c.close_path()), 4)
-    # hanging arms in front
+        _shape(c, SKIN, lambda: (c.new_path(), c.move_to(cx - 80, ny - 5), c.curve_to(cx - 40, ny + 110, cx + 40, ny + 110, cx + 80, ny - 5), c.close_path()), 4)
+    # ---- hanging arms in front, then hands ----
     for s_ in (-1, 1):
-        if up_arm[s_] or (pose == 'hold' and s_ > 0): continue
-        _sleeve(c, arms[s_], 86, 64, sleeve)
+        if not behind[s_]: _sleeve(c, arms[s_], 98, 76, sleeve)
+        if o in ('hoodie', 'suit', 'labcoat', 'coat', 'uniform'):            # cuff
+            p = np.array(arms[s_][-1]); q = np.array(arms[s_][-2]); d = (p - q) / (np.linalg.norm(p - q) + 1e-9); n = np.array([-d[1], d[0]])
+            c.set_source_rgba(0.1, 0.1, 0.1, 0.5); c.set_line_width(3); c.move_to(*(p - d * 34 + n * 37)); c.line_to(*(p - d * 34 - n * 37)); c.stroke()
     for s_ in (-1, 1):
         p = np.array(arms[s_][-1]); q = np.array(arms[s_][-2]); d = p - q
-        _hand(c, *(p + d / (np.linalg.norm(d) + 1e-9) * 18), math.atan2(d[1], d[0]))
+        _hand(c, *(p + d / (np.linalg.norm(d) + 1e-9) * 8), math.atan2(d[1], d[0]), 40, -s_)
     prop = ch.get('prop')
     if prop: _prop(c, prop, *arms[1][-1])
     surf.flush()
-    a = np.ndarray((SH, SW, 4), np.uint8, surf.get_data()).copy()           # BGRA premultiplied
+    a = np.ndarray((SH, SW, 4), np.uint8, surf.get_data()).copy()
     al = a[:, :, 3:4].astype(np.float32) / 255
     rgb = np.where(al > 0, a[:, :, :3] / np.maximum(al, 1e-3), 0).clip(0, 255).astype(np.uint8)[:, :, ::-1]
     return np.dstack([rgb, a[:, :, 3]])
@@ -339,13 +372,13 @@ def figure(ch):
     if key in _CACHE: return _CACHE[key]
     body = _body(ch)
     face = ch.get('face', 'feels'); neckless = memes.split(face)[0] in NECKLESS
-    head = hires_head(face, 500 if neckless else 560, ch.get('look', 1), ch.get('gear'))
+    head = hires_head(face, 290 if neckless else 345, ch.get('look', 1), ch.get('gear'))
     out = np.zeros_like(body)
     if neckless:                                   # skin neck from under the chin into the collar
-        nk = np.zeros_like(body); cv2.ellipse(nk, (SW // 2, NECK_Y - 5), (84, 95), 0, 0, 360, (*SKIN_RGB, 255), -1)
-        cv2.ellipse(nk, (SW // 2, NECK_Y - 5), (84, 95), 0, 0, 360, (25, 25, 25, 255), 5)
+        nk = np.zeros_like(body); cv2.ellipse(nk, (SW // 2, NECK_Y - 10), (50, 62), 0, 0, 360, (*SKIN_RGB, 255), -1)
+        cv2.ellipse(nk, (SW // 2, NECK_Y - 10), (50, 62), 0, 0, 360, (25, 25, 25, 255), 4)
         out = shade_rgba(nk, 0.3)
-    hh, hw_ = head.shape[:2]; x0 = int(SW / 2 - hw_ / 2); y0 = (NECK_Y - 40 if neckless else NECK_Y + 55) - hh
+    hh, hw_ = head.shape[:2]; x0 = int(SW / 2 - hw_ / 2); y0 = (NECK_Y - 45 if neckless else NECK_Y + 22) - hh
     ys, xs = max(0, y0), max(0, x0)
     hy0, hx0 = ys - y0, xs - x0
     hd = head[hy0:, hx0:][:SH - ys, :SW - xs]
@@ -361,7 +394,7 @@ def figure(ch):
         cols = np.nonzero(band.max(0) > 100)[0]
         hwid = (cols[-1] - cols[0]) / 2 * 0.92; cxh = xs + (cols[0] + cols[-1]) / 2
         top = ys + top_r + int(hd.shape[0] * 0.07)                    # hats sit ON the skull, not above it
-        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, SW, SH); c = cairo.Context(surf); _hat(c, hat, cxh, top, hwid); surf.flush()
+        surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, SW, SH); c = cairo.Context(surf); c.translate(cxh, top); k_ = hwid / 220; c.scale(k_, k_); _hat(c, hat, 0, 0, 220); surf.flush()
         hp = np.ndarray((SH, SW, 4), np.uint8, surf.get_data()).copy()
         ha = hp[:, :, 3:4].astype(np.float32) / 255
         hrgb = np.where(ha > 0, hp[:, :, :3] / np.maximum(ha, 1e-3), 0).clip(0, 255)[:, :, ::-1]
@@ -415,21 +448,21 @@ def closeup(bg, ch, t, side='center', talk=0.0, zoom=0.0, blur=True):
     zoom: 0..1 slow push-in. The figure is cut at the chest, filling ~75 % of the frame height."""
     img = blur_bg(bg) if blur else bg.copy(); H, W = img.shape[:2]
     spr = figure(ch)
-    s = (H * 0.66) / (SH * 0.66) * (1 + 0.10 * zoom)
+    s = (H * 0.9) / (SH * 0.42) * (1 + 0.10 * zoom)
     x = {'left': W * 0.33, 'center': W * 0.5, 'right': W * 0.67}[side]
     bob = 6 * talk * abs(math.sin(t * 9.0)) + 3 * math.sin(t * 1.7)
     ang = 1.2 * talk * math.sin(t * 5.3)
-    return _blit(img, spr, x, H + SH * s * 0.26 - bob, s, ang)
+    return _blit(img, spr, x, H + SH * s * 0.62 - bob, s, ang)
 
 
 def two_shot(bg, a, b, t, talk_a=0.0, talk_b=0.0, blur=True):
     """Two busts facing each other (left looks right, right looks left)."""
     img = blur_bg(bg) if blur else bg.copy(); H, W = img.shape[:2]
     a = dict(a, look=1); b = dict(b, look=-1)
-    s = (H * 0.62) / (SH * 0.66)
+    s = (H * 0.7) / (SH * 0.42)
     for ch, x, tk in ((a, W * 0.24, talk_a), (b, W * 0.76, talk_b)):
         bob = 5 * tk * abs(math.sin(t * 9.0))
-        img = _blit(img, figure(ch), x, H + SH * s * 0.30 - bob, s)
+        img = _blit(img, figure(ch), x, H + SH * s * 0.6 - bob, s)
     return img
 
 

@@ -239,12 +239,12 @@ every human in every video is a **drawn Wojak character** (body + clothes + hand
   `wj.figure(feet_world, top_world, ch)`; render.py must call `sc.wj.reset()` before `scene_items` and `img = sc.wj.draw(img, r)` after `r.render` (template does).
   The drawing is `assets/memes/wojak_story.py` `figure(ch)`: outfits `shirt hoodie suit labcoat apron coat uniform dress rags tank`,
   hats `cap beanie tophat bowler flatcap hardhat helmet nurse chef straw crown`, props `cigarette phone paper money bottle hammer sign coffee pill`,
-  poses `idle point hold shrug wave arms_up`, `gear='ninja'|'hood'`, `look=±1` (which way the face looks — point it at the action).
+  poses `idle point hold shrug wave arms_up pockets`, `gear='ninja'|'hood'`, `look=±1` (which way the face looks — point it at the action).
 - Faces: only clean ones (`ws.STORY_FACES`: feels, smirk, stare, soy_cry, chad, angry, npc, mask, zoomer, printer, withered, thinking, smug).
   Casting by role (`wojak3d.CAST`): normal people `feels`, hero `chad`, villain/company `smug`/`mask`/`printer`, angry boss `angry`, crowd `npc`, old `withered`, young `zoomer`.
   Mix 3–4 faces in crowds. Era-correct clothes (no phones before ~1990, no hoodies in 1800).
 - Expressions/poses change by passing a different dict at the beat (e.g. `face='soy_cry'` on the scandal, `pose='shrug'` on "Nope."), synced with the memes (2e).
-- Keep figures big enough to read the face (head ≥ 90 px tall on screen); frame shots with people a bit closer than with the old 3D figures.
+- Realistic proportions since 2026-12-12 (owner sent reference drawings: small Wojak head on the neck, long legs, arms to mid-thigh) — so frame shots with people CLOSER than with the old 3D figures: the head must be ≥ 90 px tall on screen (medium shots, knees-up or waist-up for the key person).
 - Serious beats (deaths, victims, 2e): calm faces only (`feels`, `withered`), never mocking ones.
 - Check a still of every shot with people before the full render.
 
