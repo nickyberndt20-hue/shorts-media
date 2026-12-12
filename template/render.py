@@ -9,12 +9,10 @@ LDIR = (0.45, -0.75, -0.50)
 
 def frame(t):
     e, tg, f, name = sc.camera(t)
-    sc.wj.reset()                                   # Wojak heads (PIPELINE.md 2f)
     items = sc.scene_items(r, t, {'eye': e})
     parts = sc.particles(t)
     fog = (90.0, 420.0)
     img = r.render(items, e, tg, f, BG, LDIR, particles=parts, fog=fog, shadow=sc.SHADOW[name])
-    img = sc.wj.draw(img, r)                        # draw the Wojak heads on top of the 3D figures
     return ov.compose(img, t, r)
 
 if sys.argv[1] == 'still':

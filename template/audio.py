@@ -114,16 +114,15 @@ cr = np.array([1.0 if sc.shot_of(x)[1] == 'taipei' else 0.0 for x in ctrl]); cr 
 sfx += bp(rng.standard_normal(N), 300, 1200)*(0.6+0.4*np.sin(2*np.pi*3.1*t)*np.sin(2*np.pi*1.7*t))*np.interp(t, ctrl, cr)*0.25
 # ---- meme hits (owner request 2026-12-10): own synthesized "meme boom" on every meme, music dips for the big 'center' punch ----
 from memeplan import MEMES
-def meme_boom(big=False, k=0):
+def meme_boom(big=False):
     n = int(1.1*SR); u = np.arange(n)/SR
-    f0 = 52*(1.0, 1.18, 0.9, 1.33)[k % 4]                               # meme flood (2026-12-12): vary pitch so 10-14 booms don't sound the same
-    body = np.sin(2*np.pi*(f0 + 140*np.exp(-u*30))*u)*np.exp(-u*(3.2 if big else 5))
+    body = np.sin(2*np.pi*(52 + 140*np.exp(-u*30))*u)*np.exp(-u*(3.2 if big else 5))
     body = np.tanh(body*3.0)*0.9                                    # saturated, "deep-fried" meme boom
     click = bp(rng.standard_normal(n), 2000, 8000)*np.exp(-u*120)*0.5
     return (body + click)*(1.3 if big else 1.0)
-for i, m in enumerate(sorted(MEMES, key=lambda m: m[0])):
+for m in MEMES:
     big = len(m) > 3 and m[3] == 'center'
-    add(m[0], meme_boom(big, i), 1.0 if big or i % 2 == 0 else 0.7)   # every 2nd small meme a bit softer
+    add(m[0], meme_boom(big), 1.0)
     if big:                                                          # comedic beat: music drops out under the punch
         dip = np.ones(N); a, b = int((m[0]-0.05)*SR), int((m[0] + (m[2] if len(m) > 2 else 0.8))*SR)
         dip[max(0, a):min(N, b)] = 0.15; music = music*np.convolve(dip, np.ones(800)/800, 'same')

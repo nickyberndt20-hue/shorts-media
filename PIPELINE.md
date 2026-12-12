@@ -89,7 +89,7 @@ Every video has a FORMAT (how the story is told) in addition to its category (wh
 | **sigma-vs-beta** (owner request 2026-12-07) | 3 quick rounds of history myths. Each round: "Beta thinks <common myth>." (red BETA pill + quoted myth pill, goofy hoodie figure pointing) → "Sigma knows <real fact>." (gold "SIGMA ✓" pill, suited figure with sunglasses + red tie, low-angle slow push-in, **black-and-white grade with only red kept**, 808 hit + glitch) → 1 proof sentence with its own visual → next round. Strongest fact last. Finale: "Beta is still loading." (loading ring) → "Which one fooled you? Be honest." → last shot = first shot (loop). |
 
 **sigma-vs-beta rules:** Sigma ALWAYS says the fact-checked truth, Beta ALWAYS the popular myth (1c/1f checks, 2+ sources per round). Music = owner's `psycho-edit` track (American Psycho edit sound) — owner's choice for this format, the "not in the last 3 videos" rule does not apply to it.
-Figures stay generic (3D body + Wojak head, 2f): Sigma = `chad` (or `cool`), Beta = `brainlet`/`soy_cry`; no Patrick Bateman / American Psycho character likeness, no real people. "Beta" is a playful meme only — no insults about looks, gender or any group. Max 1 sigma-vs-beta video per day until it has 3 judged videos.
+Figures stay generic simple shapes: no Patrick Bateman / American Psycho character likeness, no real people. "Beta" is a playful meme only — no insults about looks, gender or any group. Max 1 sigma-vs-beta video per day until it has 3 judged videos.
 Reference implementation: `videos/2026-12-07_2100_sigma-vs-beta/` (scene.py figures `guy()`, overlay.py `SIGMA_SHOTS` grade + film grain).
 Rules (explore vs. exploit, same idea as 1a):
 - Log the format in the `topics.md` row ("[format: …]") and in a "Format" column in `performance.md`; keep a format table there (judged videos, median YouTube views, median TikTok views, average watch time).
@@ -213,66 +213,18 @@ No rule guarantees a viral video; these raise the odds. Keep measuring (1a) and 
   should look close to the first shot so the replay feels continuous. The ending must not slow down; cut on the last word + 0.4 s.
 
 ### 2e. Meme comedy — make every video more entertaining (owner request, 2026-12-10) — wins over 2b where stricter
-The memes (3.7b) are the channel's comedy engine. **Meme flood (owner request 2026-12-12: "ganz viele Wojaks") — wins over the older 5–7 rule.** Every video:
-- **10–14 memes**, roughly one every 2–3 s over the whole video (first one inside the first 1.5 s, e.g. `npc`/`brainlet` on the myth or `stare` on the weird hook fact).
-- **Alternate sides**: bottom-left (`'left'`) and bottom-right (`'right'`, use the `_flip` variant there so the face looks into the frame); `'top'`/`'topright'` when the subject is at the bottom.
-- **Variants** (owner request 2026-12-12 "mehr Varianten"; full list + which beat fits in `assets/memes/memes.py`): looks `_flip _fried _gray _gold _red _blue _invert _pixel _neon _sweat _wide _tall`,
-  motions `_shake _spin _bounce _slide`; combine up to 3 (e.g. `chad_gold_shake`, `soy_shock_fried_wide`). **Use at least 4 different variants per video**, matched to the beat
-  (money/greed → `_gold`, "they knew" → `_red`/`_shake`, caught/nervous → `_sweat`, "back then" → `_gray`, genius → `_neon`, creepy fact → `_invert`, punch → `_spin`).
-  A face may come twice per video, the 2nd time as a different variant. Use at least 9 different faces per video.
-- **Up to 2 big 'center' punches** (`(t, face, 0.8, 'center')`): the biggest moment — usually "Wait… right?" (`soy_shock`) or the scandal reveal (`soy_cry`/`insane`) — and optionally the final twist/payoff.
-  Right before each, leave a **0.35 s comedic pause** (silence in the voice: split the sentence in tts.py or add a gap) so the punch lands.
+The memes (3.7b) are the channel's comedy engine. Every video:
+- **5–7 memes**, spread over the whole video (first one inside the first 3 s, e.g. `npc`/`brainlet` on the myth or `stare` on the weird hook fact).
+- **Exactly 1 big 'center' punch** (`(t, face, 0.8, 'center')`) on the biggest moment — usually "Wait… right?" (`soy_shock`) or the scandal reveal (`soy_cry`/`insane`).
+  Right before it, leave a **0.35 s comedic pause** (silence in the voice: split the sentence in tts.py or add a gap) so the punch lands.
 - **One meme-speak joke line** in the script, short and clean, still true: "Bro really thought paint was safe.", "Victorians be like: more green!",
   "POV: you're a doctor in 1890.", "Nah, they doubled down." Max 1 per video, never mocking real victims or any group.
 - **Pills may use meme words** for 1–2 beats: "BRO WHAT", "NAH", "IT GOT WORSE", "THEY KNEW" (still max 3 words, plain words).
-- **Sync the figures with the meme**: when a meme pops, the figure on screen reacts too — its Wojak head switches expression (`wj.face_at`, see 2f) plus a quick 0.3 s lean back/shrug of the 3D body.
-- **Contrast is the joke**: serious narration → absurd meme reaction → straight back to the facts. Never two memes within 1.0 s (memes.py warns).
-- `memes.py` checks the plan on render: unknown face/pos, overlaps on one side, >2 center punches or a face >2x stop finalize.py; fewer than 10 memes only warns.
+- **Sync the 3D figures with the meme**: when a meme pops, the figure on screen reacts too (head snap, jaw drop / shrug, quick lean back) — a 0.3 s exaggerated move.
+- **Contrast is the joke**: serious narration → absurd meme reaction → straight back to the facts. Never two memes within 1.5 s.
 - **Never** put a meme on (or within 1.5 s of) a sentence about deaths, injuries, sick children, victims, war or disasters — those beats stay serious.
   Put the meme on the reaction AFTER ("And nobody stopped it?" → `angry`), not on the tragedy itself.
 - Rate "Comedy" in the 4b score notes (does a stranger smile at least twice?) and log "Memes: n" in performance.md, so we can see if more memes = more views.
-
-## 2f. Wojak characters (owner request 2026-12-12: "the format stays — just put Wojaks in, real bodies and faces") — wins over older figure rules
-**The video format does NOT change** (3D explainer, narrator, labels, captions, memes — everything as before). Only the PEOPLE change:
-every human is a **hand-drawn full-body Wojak from the library** (`assets/memes/bodies/*.png`, owner-supplied drawings), placed in the 3D scene.
-NEVER 3D primitive people, NEVER 3D bodies with Wojak heads, NEVER the code-drawn `wojak_story` bodies (owner: "sieht scheisse aus").
-- Library now: `casual` (beanie, hoodie, jeans, sneakers, cigarette) and `suit` (fedora, suit, tie, briefcase — fits ~1900–1960).
-  Variants: `top=(r,g,b)` recolours hoodie/jacket, `bottom=(r,g,b)` the trousers, `look=-1` mirrors. Faces are the drawings' own faces (no face swaps).
-- In scene.py: `person(r, pos, col=top_colour, body='casual'|'suit', bottom=…, look=…, lean=…)` (template/scene.py) or `wj.figure(feet, top, dict(body=…, …))`;
-  render.py must call `sc.wj.reset()` before `scene_items` and `img = sc.wj.draw(img, r)` after `r.render` (template does).
-- Give every person a different top colour so viewers can tell them apart (hero blue/green, villain black/brown, crowd greys). Ninjas/spies: `casual` all black.
-- People are ~1.8 world units tall with realistic proportions → frame shots with people closer (head ≥ 70 px on screen, knees-up for the key person).
-- Expressions come from the memes (2e) and a quick body lean (`lean=±0.15` for 0.3 s) on reactions.
-- Need another kind of person (soldier, doctor, worker, woman, king …)? Do NOT draw one in code — log "needs body: <type>" in the final report; the owner sends a drawing,
-  which gets added to `bodies/` + `wojak_bodies.BODIES` (measure chin, face width, hat line, cloth y-ranges, hand/face boxes like the two existing ones).
-
-## 2g. Wojak STORY format — ON HOLD (owner 2026-12-12: "lass das Format an sich"). Do NOT use unless the owner asks for it again; kept for reference only
-What the references do: POV life stories ("Life of a warehouse employee", "Living in a ghetto"), hand-drawn Wojak characters with simple clothes,
-big head-and-shoulder close-ups in shot / reverse shot, semi-real blurred backgrounds, deadpan DIALOGUE between characters, dark everyday humour,
-short pauses before punchlines, a white title pill on top for the whole video, calm/sad music. We do exactly this, but with HISTORY:
-- **Story = "Life of a <job/person> in <time>"** (title pill text, max 32 chars): "Life of a 1950s doctor", "Life of a Victorian chimney sweep",
-  "Life of a Roman soldier", "Life of a 1900s radium factory worker". The hidden fact/scandal (1c fact-check rules still apply!) is the punchline.
-- **Script = dialogue**: 6–10 lines, 20–45 s. Narrator (am_adam, owner's voice) sets the scene in 1 short line ("1950. You're a doctor at a big medical meeting."),
-  then the characters talk (own Kokoro voices: hero `am_liam`, villain/salesman `am_puck`, boss `am_onyx` or `bm_george`, woman `af_bella`/`bf_emma`, old man `bm_lewis`).
-  Narrator gives the real fact near the end in 1–2 lines ("That really happened. In 1964 …"), last line = deadpan punchline by the hero ("Bro… I am the more doctors.").
-  0.3–0.7 s silence before each reply, longest before the punchline. Every claim true, plain words (2a). Meme-speak line (2e) counts as the punchline.
-- **Characters**: `assets/memes/wojak_story.py` — `figure(ch)` draws a full Wojak character (face, outfit, hat, prop, pose). Pick a fitting outfit per era
-  (`labcoat`, `suit`, `uniform`, `apron`, `rags`, `coat`, `dress`, `tank`, `hoodie`, `shirt`; hats `tophat`, `bowler`, `flatcap`, `hardhat`, `helmet`, `nurse`, `chef`, `crown`…;
-  props `cigarette`, `money`, `bottle`, `paper`, `pill`, `hammer`, `sign`, `coffee`, `phone` — no phones before ~1990). Faces/casting as in 2f (`wojak3d.CAST`),
-  expression per line via the character dict (hero `feels` → `smirk` → `stare` → `feels_sweat`; villain `scheme` → `smug`).
-- **Shots** (cut on every line change, slow push-in inside a shot): `ws.place(...)` full-body figures in the 3D set for the opening/establishing shot,
-  `ws.closeup(bg, ch, t, talk=…, zoom=u)` for most lines (the speaker), `ws.two_shot(bg, a, b, t, …)` for exchanges. Backgrounds = our 3D set rendered from the
-  shot's camera (it is auto-blurred in close-ups). `talk=1` while that character speaks (bob). Title: `ws.title_bar(img, TITLE)` on every frame.
-- **Captions**: word-by-word, 3 words, Anton, current word yellow, at 80 % of the height (over the chest, never over faces).
-- **Look v2 (owner: "sieht scheisse aus" → fixed 2026-12-12)**: only clean heads (`ws.STORY_FACES`: feels, smirk, stare, soy_cry, chad, angry, npc, mask, zoomer,
-  printer, withered, thinking, smug) — never scheme/boomer/cope/cool/insane/brainlet as story heads. Sets must look like a real place, not boxes on a plane:
-  walls with panelling, windows (mat=4), posters, plants, lamps, floor boards, 2–4 **background extras** (`ws.place`) BEFORE the close-up blur,
-  and `ws.grade(img, t)` (bloom, warm tone, vignette, grain) on every frame before title + captions. No colour variants (`_gold` …) on story heads.
-  Check 3 stills (wide, close-up, two-shot) against the owner's references before the full render.
-- **Memes (2e) stay**: 6–8 per story video on the reactions; Music: calm/sad owner tracks (`piano-closeyoureyes`, `dragonfly-jazz`, `want-to-love`) at 0.55, ducked under voices.
-- **Reference implementation (copy it!)**: `examples/wojak-story-1950s-doctor/demo.py` — tts (multi-voice + timing), 3D set, shots, captions, memes, audio in one file
-  (`python3 demo.py tts`, `python3 demo.py still 1.5 7 12`, `python3 demo.py all` → final.mp4, ~5 min render for 23 s). Then finalize checks + upload as usual (4).
-- Formats from 1d can still be told as a story (e.g. sigma-vs-beta = a Sigma and a Beta character talking); log "[format: story]" in topics.md + performance.md.
 
 ## 2d. Title test (owner request, 2026-12-03)
 Every title (YouTube + TikTok, max 70 chars) uses one of these styles; log it in a "Title style" column in performance.md:
@@ -306,12 +258,12 @@ mkdir -p videos/<YYYY-MM-DD>_<HHMM>_<slug> && cp template/*.py videos/<...>/ && 
 6. Full render (run in background, poll the log; ~15–25 min): `nohup python3 render.py all > render.log 2>&1 &`
 7. Owner avatar: switched OFF by the owner (2026-12-10). Keep `AVATAR = False` in finalize.py; only turn it on again if the owner asks.
 7b. **Reaction memes = channel trademark (owner request, 2026-12-10). Every Short gets them.** Meme faces (owner-supplied, `assets/memes/*.png`) pop in
-   bottom-left / bottom-right for ~1.3 s at key beats. Fill `MEMES = [(wt(sentence, word), '<face>'), ...]` in the video's `memeplan.py` (finalize.py + audio.py read it; list of faces and what each
-   beat they fit in `assets/memes/memes.py`). Rules: 10–14 memes per video (meme flood, see 2e), always on the strongest beats — "Problem solved? Not even close." → `feels`,
+   bottom-left for ~1.3 s at key beats. Fill `MEMES = [(wt(sentence, word), '<face>'), ...]` in the video's `memeplan.py` (finalize.py + audio.py read it; list of faces and what each
+   beat they fit in `assets/memes/memes.py`). Rules: 5–7 memes per video (see 2e), always on the strongest beats — "Problem solved? Not even close." → `feels`,
    "Wait… right?" → `soy_shock`, "Nope." → `chad`, the myth/bad old idea → `brainlet`, scandal reveal → `soy_cry` or `angry`, dark turn → `doomer`,
-   happy payoff → `bloomer`, sneaky company → `smug`, genius old trick → `bigbrain`, right after a bold/confident line → `lion` ("How bro felt after saying that"); cover-up / PR lie → `mask`, "years later…" → `withered`, old ways → `boomer`, "meanwhile today" → `zoomer`, sympathy for ordinary people → `feelbro`, money/profits/inflation → `printer`; more faces (dog, chains, thinking, cool, insane, npc, cope, smirk, stare, scheme) are described in memes.py — use the whole set, not only the same 5. A face max 2x per video (2nd time as `_flip`/`_fried`); vary the order between videos.
+   happy payoff → `bloomer`, sneaky company → `smug`, genius old trick → `bigbrain`, right after a bold/confident line → `lion` ("How bro felt after saying that"); more faces (dog, chains, thinking, cool, insane, npc, cope, smirk, stare, scheme) are described in memes.py — use the whole set, not only the same 5. No face twice in one video; vary the order between videos.
    Pass `pos='top'` (4th item, e.g. `(t, 'chad', 1.3, 'top')`) only if the subject is in the bottom-left. Keep labels and the subject out of the
-   bottom-left area (x < 520, y 1230–1790) and the bottom-right area (x > 560, y 1230–1790) while a meme is on that side. audio.py adds the meme boom SFX automatically (and drops the music under the 'center' punch).
+   bottom-left area (x < 520, y 1230–1790) while a meme is on screen. audio.py adds the meme boom SFX automatically (and drops the music under the 'center' punch).
    In sigma-vs-beta videos use `brainlet`/`soy_cry` for Beta and `chad` for Sigma. Log "Memes: yes" in performance.md.
 8. `python3 audio.py` then `python3 finalize.py` → `final.mp4` + `contact_sheet.jpg`. finalize exits non-zero if checks fail. Look at the contact sheet.
 
