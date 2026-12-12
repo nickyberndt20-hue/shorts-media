@@ -246,6 +246,29 @@ only the heads change: no 3D head spheres, eyes or 3D hair anymore — `assets/m
 - Serious beats (deaths, victims, disasters, 2e) use calm faces (`feels`, `feels_gray`), never mocking ones (`brainlet`, `npc`, `soy_cry`, `insane`) on victims.
 - Check a still of every shot with people before the full render: heads must sit on the neck, face readable, not cut by labels.
 
+## 2g. WOJAK STORY STYLE — the channel look from now on (owner request 2026-12-12, sent 4 reference TikToks: "Low Budget Stories"-type) — wins over 2f and older style rules
+What the references do: POV life stories ("Life of a warehouse employee", "Living in a ghetto"), hand-drawn Wojak characters with simple clothes,
+big head-and-shoulder close-ups in shot / reverse shot, semi-real blurred backgrounds, deadpan DIALOGUE between characters, dark everyday humour,
+short pauses before punchlines, a white title pill on top for the whole video, calm/sad music. We do exactly this, but with HISTORY:
+- **Story = "Life of a <job/person> in <time>"** (title pill text, max 32 chars): "Life of a 1950s doctor", "Life of a Victorian chimney sweep",
+  "Life of a Roman soldier", "Life of a 1900s radium factory worker". The hidden fact/scandal (1c fact-check rules still apply!) is the punchline.
+- **Script = dialogue**: 6–10 lines, 20–45 s. Narrator (am_adam, owner's voice) sets the scene in 1 short line ("1950. You're a doctor at a big medical meeting."),
+  then the characters talk (own Kokoro voices: hero `am_liam`, villain/salesman `am_puck`, boss `am_onyx` or `bm_george`, woman `af_bella`/`bf_emma`, old man `bm_lewis`).
+  Narrator gives the real fact near the end in 1–2 lines ("That really happened. In 1964 …"), last line = deadpan punchline by the hero ("Bro… I am the more doctors.").
+  0.3–0.7 s silence before each reply, longest before the punchline. Every claim true, plain words (2a). Meme-speak line (2e) counts as the punchline.
+- **Characters**: `assets/memes/wojak_story.py` — `figure(ch)` draws a full Wojak character (face, outfit, hat, prop, pose). Pick a fitting outfit per era
+  (`labcoat`, `suit`, `uniform`, `apron`, `rags`, `coat`, `dress`, `tank`, `hoodie`, `shirt`; hats `tophat`, `bowler`, `flatcap`, `hardhat`, `helmet`, `nurse`, `chef`, `crown`…;
+  props `cigarette`, `money`, `bottle`, `paper`, `pill`, `hammer`, `sign`, `coffee`, `phone` — no phones before ~1990). Faces/casting as in 2f (`wojak3d.CAST`),
+  expression per line via the character dict (hero `feels` → `smirk` → `stare` → `feels_sweat`; villain `scheme` → `smug`).
+- **Shots** (cut on every line change, slow push-in inside a shot): `ws.place(...)` full-body figures in the 3D set for the opening/establishing shot,
+  `ws.closeup(bg, ch, t, talk=…, zoom=u)` for most lines (the speaker), `ws.two_shot(bg, a, b, t, …)` for exchanges. Backgrounds = our 3D set rendered from the
+  shot's camera (it is auto-blurred in close-ups). `talk=1` while that character speaks (bob). Title: `ws.title_bar(img, TITLE)` on every frame.
+- **Captions**: word-by-word, 3 words, Anton, current word yellow, at 80 % of the height (over the chest, never over faces).
+- **Memes (2e) stay**: 6–8 per story video on the reactions; Music: calm/sad owner tracks (`piano-closeyoureyes`, `dragonfly-jazz`, `want-to-love`) at 0.55, ducked under voices.
+- **Reference implementation (copy it!)**: `examples/wojak-story-1950s-doctor/demo.py` — tts (multi-voice + timing), 3D set, shots, captions, memes, audio in one file
+  (`python3 demo.py tts`, `python3 demo.py still 1.5 7 12`, `python3 demo.py all` → final.mp4, ~5 min render for 23 s). Then finalize checks + upload as usual (4).
+- Formats from 1d can still be told as a story (e.g. sigma-vs-beta = a Sigma and a Beta character talking); log "[format: story]" in topics.md + performance.md.
+
 ## 2d. Title test (owner request, 2026-12-03)
 Every title (YouTube + TikTok, max 70 chars) uses one of these styles; log it in a "Title style" column in performance.md:
 - **question** — "Why doesn't this tower fall over?"
