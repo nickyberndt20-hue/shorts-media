@@ -264,6 +264,11 @@ short pauses before punchlines, a white title pill on top for the whole video, c
   `ws.closeup(bg, ch, t, talk=…, zoom=u)` for most lines (the speaker), `ws.two_shot(bg, a, b, t, …)` for exchanges. Backgrounds = our 3D set rendered from the
   shot's camera (it is auto-blurred in close-ups). `talk=1` while that character speaks (bob). Title: `ws.title_bar(img, TITLE)` on every frame.
 - **Captions**: word-by-word, 3 words, Anton, current word yellow, at 80 % of the height (over the chest, never over faces).
+- **Look v2 (owner: "sieht scheisse aus" → fixed 2026-12-12)**: only clean heads (`ws.STORY_FACES`: feels, smirk, stare, soy_cry, chad, angry, npc, mask, zoomer,
+  printer, withered, thinking, smug) — never scheme/boomer/cope/cool/insane/brainlet as story heads. Sets must look like a real place, not boxes on a plane:
+  walls with panelling, windows (mat=4), posters, plants, lamps, floor boards, 2–4 **background extras** (`ws.place`) BEFORE the close-up blur,
+  and `ws.grade(img, t)` (bloom, warm tone, vignette, grain) on every frame before title + captions. No colour variants (`_gold` …) on story heads.
+  Check 3 stills (wide, close-up, two-shot) against the owner's references before the full render.
 - **Memes (2e) stay**: 6–8 per story video on the reactions; Music: calm/sad owner tracks (`piano-closeyoureyes`, `dragonfly-jazz`, `want-to-love`) at 0.55, ducked under voices.
 - **Reference implementation (copy it!)**: `examples/wojak-story-1950s-doctor/demo.py` — tts (multi-voice + timing), 3D set, shots, captions, memes, audio in one file
   (`python3 demo.py tts`, `python3 demo.py still 1.5 7 12`, `python3 demo.py all` → final.mp4, ~5 min render for 23 s). Then finalize checks + upload as usual (4).

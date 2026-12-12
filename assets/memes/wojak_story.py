@@ -23,42 +23,64 @@ HATS = [None, 'cap', 'beanie', 'tophat', 'bowler', 'hardhat', 'helmet', 'nurse',
 PROPS = [None, 'cigarette', 'phone', 'paper', 'money', 'bottle', 'hammer', 'sign', 'coffee', 'pill']
 POSES = ['idle', 'point', 'hold', 'shrug', 'wave', 'arms_up']
 SKIN = (0.96, 0.96, 0.95)
-OUT = 7.0                       # outline width (sprite px)
+OUT = 5.0                       # outline width (sprite px)
 SW, SH = 700, 1330              # full-body sprite canvas (big head, short body = Wojak-comic proportions)
 NECK_Y = 560                    # where the head sits
 _CACHE = {}
 
 
 # ---------- head: clean hi-res line art from the small meme PNGs ----------
+NECKLESS = {'stare', 'angry', 'smug'}           # crops end at the chin -> the body draws a neck
+STORY_FACES = ['feels', 'smirk', 'stare', 'soy_cry', 'chad', 'angry', 'npc', 'mask', 'zoomer', 'printer', 'withered', 'thinking', 'smug']
+SKIN_RGB = (243, 242, 239)
+
+
+def shade_rgba(rgba, strength=0.22, light=(-0.6, -0.8)):
+    """Soft grey 'Low Budget Stories' shading inside a sprite: darker towards the edges away from the light (rgba = BGRA or RGBA uint8)."""
+    a = rgba[:, :, 3]; h, w = a.shape
+    d = cv2.distanceTransform((a > 128).astype(np.uint8), cv2.DIST_L2, 5)
+    rim = np.exp(-d / max(4.0, 0.07 * max(h, w)))
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    side = np.clip(0.5 - (light[0] * (xx / w - 0.5) + light[1] * (yy / h - 0.5)) * 1.2, 0, 1)
+    k = 1 - strength * rim * (0.35 + 0.65 * side) - 0.06 * side
+    out = rgba.copy(); out[:, :, :3] = np.clip(rgba[:, :, :3] * k[:, :, None], 0, 255).astype(np.uint8)
+    return out
+
+
 def hires_head(face, height=420, look=1):
-    """Upscale a meme face and redraw crisp black lines (sources are only 130-900 px tall)."""
+    """Upscale a meme face and redraw it clean: thin crisp lines, skin fill + soft grey shading, thin outline."""
     key = ('head', face, height, look)
     if key in _CACHE: return _CACHE[key]
     base, vs = memes.split(face)
-    if base not in wojak3d.HEAD_CROP: raise SystemExit(f'wojak_story: {base} not usable as a head; use {list(wojak3d.HEAD_CROP)}')
+    if base not in wojak3d.HEAD_CROP: raise SystemExit(f'wojak_story: {base} not usable as a head; use {STORY_FACES}')
     im = cv2.imread(os.path.join(HERE, base + '.png'), cv2.IMREAD_UNCHANGED)
     ys, xs = np.nonzero(im[:, :, 3] > 20); im = im[ys.min():ys.max()+1, xs.min():xs.max()+1]
     h, w = im.shape[:2]; x0, y0, x1, y1 = wojak3d.HEAD_CROP[base]
     im = im[int(y0*h):int(y1*h), int(x0*w):int(x1*w)]
     f = height / im.shape[0]
     up = cv2.resize(im, None, fx=f, fy=f, interpolation=cv2.INTER_CUBIC)
-    col = cv2.bilateralFilter(up[:, :, :3], 9, 40, 9)
+    col = cv2.bilateralFilter(up[:, :, :3], 9, 50, 9)
+    hsv = cv2.cvtColor(col, cv2.COLOR_BGR2HSV)
     g = cv2.cvtColor(up[:, :, :3], cv2.COLOR_BGR2GRAY).astype(np.float32)
-    g = cv2.GaussianBlur(g, (0, 0), max(0.8, f * 0.35))
-    ink = 1 / (1 + np.exp((g - 110) / 10))                   # sigmoid -> crisp lines
-    ink = ink * (cv2.cvtColor(col, cv2.COLOR_BGR2HSV)[:, :, 1] < 90)   # coloured areas (beard, hair) keep their colour
-    out = (col.astype(np.float32) * (1 - ink[:, :, None]) + 20 * ink[:, :, None]).astype(np.uint8)
-    a = cv2.GaussianBlur(up[:, :, 3], (0, 0), max(0.6, f * 0.25)); a = np.where(a > 128, 255, 0).astype(np.uint8)
-    a = cv2.GaussianBlur(a, (3, 3), 0)
-    # keep the biggest blob only (drops stray hands/props cut by the crop), then a drawn black outline all around
-    n, lab, st, _ = cv2.connectedComponentsWithStats((a > 128).astype(np.uint8))
+    g = cv2.GaussianBlur(g, (0, 0), max(0.8, f * 0.45))
+    ink = 1 / (1 + np.exp((g - 92) / 9))                                     # thinner, crisp lines
+    ink = ink * (hsv[:, :, 1] < 80)
+    # flat skin where the drawing is near-white, keep real colours (beard, hair, glasses, tears)
+    white = ((hsv[:, :, 1] < 40) & (hsv[:, :, 2] > 170)).astype(np.float32)
+    white = cv2.GaussianBlur(white, (0, 0), 1.2)[:, :, None]
+    fill = col.astype(np.float32) * (1 - white) + np.array(SKIN_RGB[::-1], np.float32) * white
+    out = (fill * (1 - ink[:, :, None]) + 25 * ink[:, :, None]).astype(np.uint8)
+    a = cv2.GaussianBlur(up[:, :, 3], (0, 0), max(0.6, f * 0.3)); a = np.where(a > 128, 255, 0).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(a // 255)
     if n > 2: a = np.where(lab == 1 + np.argmax(st[1:, 4]), a, 0).astype(np.uint8)
-    k = max(5, int(height * 0.016)) | 1
+    ko = max(5, int(height * 0.03)) | 1
+    a = cv2.morphologyEx(a, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (ko, ko)))
+    rgba = shade_rgba(np.dstack([out, a]), 0.24)
+    k = max(3, int(height * 0.007)) | 1                                    # thin drawn outline
     edge = cv2.dilate(a, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
-    inner = a[:, :, None].astype(np.float32) / 255
-    out = (out * inner + 20 * (1 - inner)).astype(np.uint8)
-    a = edge
-    rgba = np.dstack([out, a])
+    inner = cv2.GaussianBlur(a, (3, 3), 0)[:, :, None].astype(np.float32) / 255
+    rgba[:, :, :3] = (rgba[:, :, :3] * inner + 25 * (1 - inner)).astype(np.uint8)
+    rgba[:, :, 3] = cv2.GaussianBlur(edge, (3, 3), 0)
     for v in vs:
         if v in memes.LOOKS and v != '_flip': rgba = memes.look(rgba, v)
     if look < 0: rgba = cv2.flip(rgba, 1)
@@ -68,30 +90,66 @@ def hires_head(face, height=420, look=1):
 
 
 # ---------- body drawing (cairo) ----------
+LINE = (0.1, 0.1, 0.1)
+
+
 def _shape(c, fill, path_fn, lw=OUT):
-    path_fn(); c.set_source_rgb(*fill); c.fill_preserve(); c.set_source_rgb(0.08, 0.08, 0.08); c.set_line_width(lw); c.stroke()
+    path_fn(); c.set_source_rgb(*fill); c.fill_preserve(); c.set_source_rgb(*LINE); c.set_line_width(lw); c.stroke()
 
 
-def _limb(c, pts, w, fill):
-    for col, ww in (((0.08, 0.08, 0.08), w + OUT * 2), (fill, w)):
-        c.set_source_rgb(*col); c.set_line_width(ww); c.set_line_cap(cairo.LINE_CAP_ROUND); c.set_line_join(cairo.LINE_JOIN_ROUND)
-        c.move_to(*pts[0])
-        for p in pts[1:]: c.line_to(*p)
-        c.stroke()
+def _gshape(c, fill, path_fn, box, lw=OUT):
+    """Fill with a soft light-to-shadow gradient (light from top-left), then outline."""
+    x0, y0, x1, y1 = box; f = np.array(fill)
+    g = cairo.LinearGradient(x0, y0, x1, y1)
+    g.add_color_stop_rgb(0.0, *np.clip(f * 1.10 + 0.02, 0, 1)); g.add_color_stop_rgb(0.55, *f); g.add_color_stop_rgb(1.0, *(f * 0.72))
+    path_fn(); c.set_source(g); c.fill_preserve(); c.set_source_rgb(*LINE); c.set_line_width(lw); c.stroke()
 
 
-def _hand(c, x, y, r=30):
-    _shape(c, SKIN, lambda: (c.new_path(), c.arc(x, y, r, 0, 2 * math.pi)))
+def _fold(c, pts, a=0.35, w=3.0):
+    c.set_source_rgba(0.1, 0.1, 0.1, a); c.set_line_width(w); c.set_line_cap(cairo.LINE_CAP_ROUND)
+    c.move_to(*pts[0]); c.curve_to(*pts[1], *pts[2], *pts[3]); c.stroke()
+
+
+def _sleeve(c, pts, w0, w1, fill):
+    """Tapered sleeve along a polyline (shoulder -> elbow -> wrist), gradient + outline + elbow fold."""
+    P = np.array(pts, float); L = []; R = []
+    for i, p in enumerate(P):
+        d = (P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]); d /= np.linalg.norm(d) + 1e-9
+        n = np.array([-d[1], d[0]]); ww = (w0 + (w1 - w0) * i / (len(P) - 1)) / 2
+        L.append(p + n * ww); R.append(p - n * ww)
+    def path():
+        d0 = P[1] - P[0]; d0 /= np.linalg.norm(d0) + 1e-9
+        c.new_path(); c.move_to(*R[0]); c.curve_to(*(R[0] - d0 * w0 * 0.45), *(L[0] - d0 * w0 * 0.45), *L[0])
+        for q in L[1:]: c.line_to(*q)
+        e = P[-1]; d = P[-1] - P[-2]; d /= np.linalg.norm(d) + 1e-9
+        c.curve_to(*(L[-1] + d * w1 * 0.3), *(R[-1] + d * w1 * 0.3), *R[-1])
+        for q in R[::-1][1:]: c.line_to(*q)
+        c.close_path()
+    xs = [q[0] for q in L + R]; ys = [q[1] for q in L + R]
+    c.set_line_join(cairo.LINE_JOIN_ROUND)
+    _gshape(c, fill, path, (min(xs), min(ys), max(xs), max(ys)))
+    if len(P) > 2:
+        m = P[1]; _fold(c, [m + (-12, -8), m + (0, 4), m + (8, 6), m + (18, -4)], 0.4)
+
+
+def _hand(c, x, y, ang=math.pi / 2, r=30):
+    """Mitten hand with a thumb, pointing along ang."""
+    c.save(); c.translate(x, y); c.rotate(ang - math.pi / 2)
+    _gshape(c, SKIN, lambda: (c.new_path(), c.save(), c.scale(0.85, 1.1), c.arc(0, 8, r, 0, 2 * math.pi), c.restore()), (-r, -r, r, r * 1.6), 4)
+    _gshape(c, SKIN, lambda: (c.new_path(), c.save(), c.translate(-r * 0.75, -2), c.rotate(-0.5), c.scale(0.45, 0.8), c.arc(0, 0, r, 0, 2 * math.pi), c.restore()), (-r, -r, 0, r), 4)
+    c.set_source_rgba(0.1, 0.1, 0.1, 0.45); c.set_line_width(2.5)
+    for k in (-1, 0, 1): c.move_to(k * r * 0.28, r * 0.9); c.line_to(k * r * 0.3, r * 1.25); c.stroke()
+    c.restore()
 
 
 def _arm_points(pose, side, sh):
     sx = 1 if side > 0 else -1; x0, y0 = sh
-    if pose == 'point' and side > 0: return [(x0, y0), (x0 + 120, y0 + 40), (x0 + 250, y0 - 10)]
-    if pose == 'hold' and side > 0: return [(x0, y0), (x0 + 20, y0 + 230), (x0 - 90, y0 + 170)]
-    if pose == 'shrug': return [(x0, y0), (x0 + sx * 90, y0 + 170), (x0 + sx * 170, y0 + 60)]
-    if pose == 'wave' and side > 0: return [(x0, y0), (x0 + 120, y0 + 30), (x0 + 150, y0 - 190)]
-    if pose == 'arms_up': return [(x0, y0), (x0 + sx * 90, y0 - 150), (x0 + sx * 110, y0 - 330)]
-    return [(x0, y0), (x0 + sx * 30, y0 + 200), (x0 + sx * 20, y0 + 380)]
+    if pose == 'point' and side > 0: return [(x0, y0), (x0 + 120, y0 + 60), (x0 + 250, y0 + 10)]
+    if pose == 'hold' and side > 0: return [(x0, y0), (x0 + 25, y0 + 220), (x0 - 80, y0 + 170)]
+    if pose == 'shrug': return [(x0, y0), (x0 + sx * 70, y0 + 190), (x0 + sx * 160, y0 + 90)]
+    if pose == 'wave' and side > 0: return [(x0, y0), (x0 + 120, y0 + 50), (x0 + 140, y0 - 170)]
+    if pose == 'arms_up': return [(x0, y0), (x0 + sx * 90, y0 - 140), (x0 + sx * 100, y0 - 310)]
+    return [(x0, y0), (x0 + sx * 22, y0 + 200), (x0 + sx * 14, y0 + 370)]
 
 
 def _prop(c, prop, x, y):
@@ -132,69 +190,102 @@ def _prop(c, prop, x, y):
 
 
 def _body(ch):
-    """Draw the body (no head) into an RGBA canvas SWxSH. Returns (rgba, hand_right_xy)."""
+    """Draw the body (no head) into an RGBA canvas SWxSH (RGBA, straight alpha)."""
     o = ch.get('outfit', 'shirt'); col = ch.get('col', (0.35, 0.45, 0.6)); pants = ch.get('pants', (0.22, 0.24, 0.3)); pose = ch.get('pose', 'idle')
     surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, SW, SH); c = cairo.Context(surf)
+    c.set_line_join(cairo.LINE_JOIN_ROUND); c.set_line_cap(cairo.LINE_CAP_ROUND)
     cx = SW / 2; ny = NECK_Y
-    shL, shR = (cx - 150, ny + 40), (cx + 150, ny + 40)
-    sleeve = col if o not in ('tank', 'apron') else (SKIN if o == 'tank' else col)
-    if o == 'apron': sleeve = col
     long_coat = o in ('labcoat', 'coat', 'dress')
-    # legs
+    hem = ny + (640 if long_coat else 450)
+    sleeve = SKIN if o == 'tank' else col
+    # legs (tapered, crease line) + shoes
     if o != 'dress':
         for sx in (-1, 1):
-            _shape(c, pants, lambda sx=sx: (c.new_path(), c.move_to(cx + sx * 8, ny + 400), c.line_to(cx + sx * 118, ny + 400),
-                                            c.line_to(cx + sx * 108, SH - 70), c.line_to(cx + sx * 14, SH - 70), c.close_path()))
-            _shape(c, (0.1, 0.1, 0.1), lambda sx=sx: (c.new_path(), c.save(), c.translate(cx + sx * 70, SH - 55), c.scale(1.3, 0.55),
-                                                       c.arc(0, 0, 55, 0, 2 * math.pi), c.restore()))
-    # back arms first for some poses
-    hands = {}
-    for side, sh in ((-1, shL), (1, shR)):
-        pts = _arm_points(pose, side, sh); hands[side] = pts[-1]
-        _limb(c, pts, 74, sleeve)
-    # torso
-    hem = ny + (640 if long_coat else 440)
+            top_o, top_i, bot_o, bot_i = cx + sx * 128, cx + sx * 6, cx + sx * 104, cx + sx * 26
+            _gshape(c, pants, lambda: (c.new_path(), c.move_to(top_i, ny + 400), c.line_to(top_o, ny + 400), c.curve_to(top_o, SH - 300, bot_o + sx * 6, SH - 200, bot_o, SH - 78),
+                                       c.line_to(bot_i, SH - 78), c.curve_to(bot_i, SH - 250, top_i, SH - 380, top_i, ny + 400), c.close_path()),
+                    (cx - 130, ny + 400, cx + 130, SH))
+            _fold(c, [(cx + sx * 66, ny + 520), (cx + sx * 64, ny + 600), (cx + sx * 64, SH - 220), (cx + sx * 64, SH - 120)], 0.25, 2.5)
+            _gshape(c, (0.12, 0.11, 0.1), lambda: (c.new_path(), c.move_to(bot_i - sx * 6, SH - 80), c.curve_to(bot_i, SH - 30, bot_o + sx * 60, SH - 18, bot_o + sx * 52, SH - 52),
+                                                   c.curve_to(bot_o + sx * 40, SH - 80, bot_o, SH - 92, bot_i - sx * 6, SH - 80), c.close_path()), (cx - 200, SH - 100, cx + 200, SH - 10), 4)
+    else:
+        _gshape(c, col, lambda: (c.new_path(), c.move_to(cx - 150, ny + 380), c.line_to(cx - 210, SH - 120), c.line_to(cx + 210, SH - 120), c.line_to(cx + 150, ny + 380), c.close_path()),
+                (cx - 210, ny + 380, cx + 210, SH))
+    shL, shR = (cx - 150, ny + 105), (cx + 150, ny + 105)
+    arms = {s_: _arm_points(pose, s_, sh) for s_, sh in ((-1, shL), (1, shR))}
+    up_arm = {s_: arms[s_][-1][1] < ny + 250 for s_ in arms}
+    # arms raised / pointing go behind the torso, hanging arms in front
+    for s_ in (-1, 1):
+        if up_arm[s_] or (pose == 'hold' and s_ > 0): pass
+        else: continue
+        _sleeve(c, arms[s_], 92, 70, sleeve)
+    # torso with sloped shoulders
     def torso():
-        c.new_path(); c.move_to(cx - 85, ny - 5); c.curve_to(cx - 170, ny + 10, cx - 175, ny + 60, cx - 168, ny + 120)
-        c.line_to(cx - (150 if not long_coat else 175), hem); c.line_to(cx + (150 if not long_coat else 175), hem)
-        c.line_to(cx + 168, ny + 120); c.curve_to(cx + 175, ny + 60, cx + 170, ny + 10, cx + 85, ny - 5); c.close_path()
-    _shape(c, col if o != 'tank' else col, torso)
-    c.set_source_rgb(0.08, 0.08, 0.08); c.set_line_width(4)
+        c.new_path(); c.move_to(cx - 70, ny - 8)
+        c.curve_to(cx - 120, ny + 10, cx - 190, ny + 30, cx - 205, ny + 110)
+        c.curve_to(cx - 210, ny + 200, cx - 190, ny + 300, cx - (178 if not long_coat else 200), hem)
+        c.curve_to(cx - 60, hem + 14, cx + 60, hem + 14, cx + (178 if not long_coat else 200), hem)
+        c.curve_to(cx + 190, ny + 300, cx + 210, ny + 200, cx + 205, ny + 110)
+        c.curve_to(cx + 190, ny + 30, cx + 120, ny + 10, cx + 70, ny - 8); c.close_path()
+    _gshape(c, col, torso, (cx - 210, ny - 10, cx + 210, hem))
+    # neckline / outfit details
+    _fold(c, [(cx - 150, ny + 150), (cx - 120, ny + 200), (cx - 130, ny + 260), (cx - 110, ny + 320)], 0.3)
+    _fold(c, [(cx + 150, ny + 160), (cx + 125, ny + 210), (cx + 135, ny + 270), (cx + 112, ny + 330)], 0.3)
+    c.set_source_rgb(*LINE); c.set_line_width(4)
+    if o in ('shirt', 'rags', 'tank', 'dress'):
+        _shape(c, SKIN, lambda: (c.new_path(), c.move_to(cx - 72, ny - 4), c.curve_to(cx - 50, ny + 70, cx + 50, ny + 70, cx + 72, ny - 4), c.close_path()), 4)
     if o == 'hoodie':
-        _shape(c, tuple(np.array(col) * 0.85), lambda: (c.new_path(), c.move_to(cx - 110, ny), c.curve_to(cx - 60, ny + 60, cx + 60, ny + 60, cx + 110, ny),
-                                                          c.curve_to(cx + 60, ny - 30, cx - 60, ny - 30, cx - 110, ny)), 5)
-        for sx in (-1, 1): c.move_to(cx + sx * 30, ny + 40); c.line_to(cx + sx * 34, ny + 160); c.stroke()
-        c.rectangle(cx - 95, ny + 300, 190, 90); c.stroke()
+        _gshape(c, tuple(np.array(col) * 0.8), lambda: (c.new_path(), c.move_to(cx - 125, ny + 5), c.curve_to(cx - 70, ny + 85, cx + 70, ny + 85, cx + 125, ny + 5),
+                                                          c.curve_to(cx + 70, ny - 30, cx - 70, ny - 30, cx - 125, ny + 5), c.close_path()), (cx - 125, ny - 30, cx + 125, ny + 85))
+        c.set_source_rgb(0.95, 0.95, 0.93); c.set_line_width(7)
+        for sx in (-1, 1): c.move_to(cx + sx * 34, ny + 62); c.curve_to(cx + sx * 36, ny + 110, cx + sx * 30, ny + 150, cx + sx * 36, ny + 190); c.stroke()
+        _fold(c, [(cx - 110, ny + 330), (cx - 60, ny + 300), (cx + 60, ny + 300), (cx + 110, ny + 330)], 0.6, 4)
     elif o == 'suit':
-        _shape(c, (0.97, 0.97, 0.97), lambda: (c.new_path(), c.move_to(cx - 70, ny), c.line_to(cx, ny + 200), c.line_to(cx + 70, ny), c.close_path()), 4)
-        _shape(c, ch.get('tie', (0.75, 0.12, 0.12)), lambda: (c.new_path(), c.move_to(cx - 16, ny + 15), c.line_to(cx + 16, ny + 15),
-                                                              c.line_to(cx + 22, ny + 170), c.line_to(cx, ny + 200), c.line_to(cx - 22, ny + 170), c.close_path()), 4)
-        c.move_to(cx - 70, ny); c.line_to(cx - 20, ny + 250); c.stroke(); c.move_to(cx + 70, ny); c.line_to(cx + 20, ny + 250); c.stroke()
+        _shape(c, (0.97, 0.97, 0.96), lambda: (c.new_path(), c.move_to(cx - 75, ny - 4), c.line_to(cx, ny + 220), c.line_to(cx + 75, ny - 4), c.close_path()), 4)
+        _gshape(c, ch.get('tie', (0.75, 0.12, 0.12)), lambda: (c.new_path(), c.move_to(cx - 18, ny + 10), c.line_to(cx + 18, ny + 10), c.line_to(cx + 26, ny + 180),
+                                                               c.line_to(cx, ny + 215), c.line_to(cx - 26, ny + 180), c.close_path()), (cx - 26, ny, cx + 26, ny + 215), 4)
+        for sx in (-1, 1):
+            _gshape(c, tuple(np.array(col) * 0.92), lambda sx=sx: (c.new_path(), c.move_to(cx + sx * 75, ny - 4), c.line_to(cx + sx * 20, ny + 260), c.line_to(cx + sx * 55, ny + 120),
+                                                                    c.line_to(cx + sx * 110, ny + 90), c.close_path()), (cx - 110, ny, cx + 110, ny + 260), 4)
+        for k in range(2): c.arc(cx, ny + 300 + k * 70, 7, 0, 2 * math.pi); c.fill()
     elif o in ('labcoat', 'coat'):
-        if o == 'labcoat':
-            _shape(c, ch.get('inner', (0.55, 0.65, 0.8)), lambda: (c.new_path(), c.move_to(cx - 60, ny), c.line_to(cx, ny + 170), c.line_to(cx + 60, ny), c.close_path()), 4)
-        c.move_to(cx - 60, ny); c.line_to(cx - 5, ny + 220); c.line_to(cx - 5, hem); c.stroke()
-        c.move_to(cx + 60, ny); c.line_to(cx + 5, ny + 220); c.stroke()
-        for k in range(3): c.arc(cx + 30, ny + 280 + k * 110, 9, 0, 2 * math.pi); c.fill()
-        c.rectangle(cx - 140, ny + 420, 80, 70); c.stroke()
+        _shape(c, ch.get('inner', (0.55, 0.65, 0.8)) if o == 'labcoat' else (0.92, 0.9, 0.86), lambda: (c.new_path(), c.move_to(cx - 62, ny - 4), c.line_to(cx, ny + 180), c.line_to(cx + 62, ny - 4), c.close_path()), 4)
+        for sx in (-1, 1):
+            _gshape(c, tuple(np.array(col) * 0.95), lambda sx=sx: (c.new_path(), c.move_to(cx + sx * 64, ny - 6), c.line_to(cx + sx * 8, ny + 240), c.line_to(cx + sx * 60, ny + 150),
+                                                                    c.line_to(cx + sx * 120, ny + 100), c.close_path()), (cx - 120, ny, cx + 120, ny + 240), 4)
+        c.set_source_rgb(*LINE); c.set_line_width(4); c.move_to(cx + 6, ny + 240); c.line_to(cx + 6, hem); c.stroke()
+        for k in range(3): c.arc(cx - 22, ny + 300 + k * 110, 8, 0, 2 * math.pi); c.fill()
+        c.rectangle(cx + 50, ny + 400, 90, 75); c.stroke()
+        if o == 'labcoat':                       # pen in the breast pocket
+            c.rectangle(cx - 150, ny + 170, 80, 60); c.stroke(); c.set_source_rgb(0.2, 0.3, 0.7); c.rectangle(cx - 130, ny + 140, 10, 50); c.fill()
     elif o == 'apron':
-        _shape(c, ch.get('apron_col', (0.95, 0.95, 0.92)), lambda: (c.new_path(), c.rectangle(cx - 105, ny + 150, 210, 330)), 5)
-        c.move_to(cx - 80, ny + 150); c.line_to(cx - 60, ny); c.stroke(); c.move_to(cx + 80, ny + 150); c.line_to(cx + 60, ny); c.stroke()
+        _gshape(c, ch.get('apron_col', (0.95, 0.95, 0.92)), lambda: (c.new_path(), c.move_to(cx - 100, ny + 130), c.line_to(cx + 100, ny + 130), c.line_to(cx + 125, hem + 10),
+                                                                    c.line_to(cx - 125, hem + 10), c.close_path()), (cx - 125, ny + 130, cx + 125, hem))
+        c.set_source_rgb(*LINE); c.move_to(cx - 80, ny + 130); c.line_to(cx - 62, ny); c.stroke(); c.move_to(cx + 80, ny + 130); c.line_to(cx + 62, ny); c.stroke()
     elif o == 'uniform':
-        for sx in (-1, 1): c.rectangle(cx + sx * 75 - 35, ny + 120, 70, 55); c.stroke()
-        _shape(c, (0.95, 0.8, 0.25), lambda: (c.new_path(), c.arc(cx - 75, ny + 95, 14, 0, 2 * math.pi)), 3)
-        for k in range(4): c.arc(cx, ny + 60 + k * 90, 8, 0, 2 * math.pi); c.fill()
+        for sx in (-1, 1):
+            _shape(c, tuple(np.array(col) * 0.9), lambda sx=sx: (c.new_path(), c.move_to(cx + sx * 70, ny - 4), c.line_to(cx + sx * 4, ny + 70), c.line_to(cx + sx * 50, ny + 90), c.close_path()), 4)
+            c.set_source_rgb(*LINE); c.rectangle(cx + sx * 85 - 38, ny + 150, 76, 60); c.stroke()
+        _shape(c, (0.95, 0.8, 0.25), lambda: (c.new_path(), c.arc(cx - 85, ny + 120, 13, 0, 2 * math.pi)), 3)
+        c.set_source_rgb(*LINE)
+        for k in range(4): c.arc(cx, ny + 100 + k * 85, 7, 0, 2 * math.pi); c.fill()
     elif o == 'rags':
-        for k in range(4):
-            x = cx - 120 + k * 75; c.move_to(x, hem); c.line_to(x + 20, hem - 40); c.line_to(x + 40, hem); c.stroke()
-        c.move_to(cx - 100, ny + 150); c.line_to(cx - 60, ny + 190); c.stroke(); c.move_to(cx + 50, ny + 260); c.line_to(cx + 100, ny + 240); c.stroke()
+        c.set_source_rgb(*LINE); c.set_line_width(4)
+        for k in range(5):
+            x = cx - 150 + k * 70; c.move_to(x, hem + 8); c.line_to(x + 22, hem - 30); c.line_to(x + 44, hem + 8); c.stroke()
+        _shape(c, tuple(np.array(col) * 0.75), lambda: (c.new_path(), c.rectangle(cx + 40, ny + 230, 70, 60)), 3)
+        _shape(c, tuple(np.array(col) * 1.1), lambda: (c.new_path(), c.rectangle(cx - 120, ny + 140, 55, 50)), 3)
     elif o == 'tank':
-        _shape(c, SKIN, lambda: (c.new_path(), c.move_to(cx - 85, ny - 5), c.curve_to(cx - 40, ny + 90, cx + 40, ny + 90, cx + 85, ny - 5), c.close_path()), 4)
-    # front hands + prop
-    for side in (-1, 1):
-        _hand(c, *hands[side])
+        _shape(c, SKIN, lambda: (c.new_path(), c.move_to(cx - 90, ny - 5), c.curve_to(cx - 40, ny + 100, cx + 40, ny + 100, cx + 90, ny - 5), c.close_path()), 4)
+    # hanging arms in front
+    for s_ in (-1, 1):
+        if up_arm[s_] or (pose == 'hold' and s_ > 0): continue
+        _sleeve(c, arms[s_], 92, 70, sleeve)
+    for s_ in (-1, 1):
+        p = np.array(arms[s_][-1]); q = np.array(arms[s_][-2]); d = p - q
+        _hand(c, *(p + d / (np.linalg.norm(d) + 1e-9) * 18), math.atan2(d[1], d[0]))
     prop = ch.get('prop')
-    if prop: _prop(c, prop, *hands[1])
+    if prop: _prop(c, prop, *arms[1][-1])
     surf.flush()
     a = np.ndarray((SH, SW, 4), np.uint8, surf.get_data()).copy()           # BGRA premultiplied
     al = a[:, :, 3:4].astype(np.float32) / 255
@@ -240,13 +331,19 @@ def figure(ch):
     key = ('fig', tuple(sorted((k, str(v)) for k, v in ch.items())))
     if key in _CACHE: return _CACHE[key]
     body = _body(ch)
-    head = hires_head(ch.get('face', 'feels'), 560, ch.get('look', 1))
+    face = ch.get('face', 'feels'); neckless = memes.split(face)[0] in NECKLESS
+    head = hires_head(face, 500 if neckless else 560, ch.get('look', 1))
     out = np.zeros_like(body)
-    hh, hw_ = head.shape[:2]; x0 = int(SW / 2 - hw_ / 2); y0 = NECK_Y + 95 - hh
+    if neckless:                                   # skin neck from under the chin into the collar
+        nk = np.zeros_like(body); cv2.ellipse(nk, (SW // 2, NECK_Y - 5), (84, 95), 0, 0, 360, (*SKIN_RGB, 255), -1)
+        cv2.ellipse(nk, (SW // 2, NECK_Y - 5), (84, 95), 0, 0, 360, (25, 25, 25, 255), 5)
+        out = shade_rgba(nk, 0.3)
+    hh, hw_ = head.shape[:2]; x0 = int(SW / 2 - hw_ / 2); y0 = (NECK_Y - 40 if neckless else NECK_Y + 55) - hh
     ys, xs = max(0, y0), max(0, x0)
     hy0, hx0 = ys - y0, xs - x0
     hd = head[hy0:, hx0:][:SH - ys, :SW - xs]
-    out[ys:ys + hd.shape[0], xs:xs + hd.shape[1]] = hd
+    reg = out[ys:ys + hd.shape[0], xs:xs + hd.shape[1]]; ha = hd[:, :, 3:4].astype(np.float32) / 255
+    reg[:, :, :3] = (hd[:, :, :3] * ha + reg[:, :, :3] * (1 - ha)).astype(np.uint8); reg[:, :, 3] = np.maximum(reg[:, :, 3], hd[:, :, 3])
     a = body[:, :, 3:4].astype(np.float32) / 255            # body (collar) over the neck
     out[:, :, :3] = (body[:, :, :3] * a + out[:, :, :3] * (1 - a)).astype(np.uint8)
     out[:, :, 3] = np.maximum(out[:, :, 3], body[:, :, 3])
@@ -297,7 +394,7 @@ def place(img, r, ch, feet, height=1.8, bob=0.0):
     return _blit(img, spr, p0[0], p0[1] + hp * 0.01, s)
 
 
-def blur_bg(img, k=0.006):
+def blur_bg(img, k=0.0028):
     """Depth-of-field look behind close-ups (blur at quarter size = cheap)."""
     H, W = img.shape[:2]; sm = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
     sm = cv2.GaussianBlur(sm, (0, 0), max(1, W * k))
@@ -309,11 +406,11 @@ def closeup(bg, ch, t, side='center', talk=0.0, zoom=0.0, blur=True):
     zoom: 0..1 slow push-in. The figure is cut at the chest, filling ~75 % of the frame height."""
     img = blur_bg(bg) if blur else bg.copy(); H, W = img.shape[:2]
     spr = figure(ch)
-    s = (H * 0.74) / (SH * 0.66) * (1 + 0.10 * zoom)
+    s = (H * 0.66) / (SH * 0.66) * (1 + 0.10 * zoom)
     x = {'left': W * 0.33, 'center': W * 0.5, 'right': W * 0.67}[side]
     bob = 6 * talk * abs(math.sin(t * 9.0)) + 3 * math.sin(t * 1.7)
     ang = 1.2 * talk * math.sin(t * 5.3)
-    return _blit(img, spr, x, H + SH * s * 0.30 - bob, s, ang)
+    return _blit(img, spr, x, H + SH * s * 0.26 - bob, s, ang)
 
 
 def two_shot(bg, a, b, t, talk_a=0.0, talk_b=0.0, blur=True):
@@ -325,6 +422,26 @@ def two_shot(bg, a, b, t, talk_a=0.0, talk_b=0.0, blur=True):
         bob = 5 * tk * abs(math.sin(t * 9.0))
         img = _blit(img, figure(ch), x, H + SH * s * 0.30 - bob, s)
     return img
+
+
+def grade(img, t=0.0, warm=0.06, grain=7.0, bloom=0.22):
+    """Film look over the whole frame: soft bloom on bright parts, warm tone, gentle S-curve, vignette, moving grain."""
+    H, W = img.shape[:2]
+    sm = cv2.resize(img, (W // 4, H // 4), interpolation=cv2.INTER_AREA)
+    br = cv2.GaussianBlur(np.clip(sm.astype(np.int16) - 170, 0, 255).astype(np.uint8), (0, 0), 12)
+    img = cv2.add(img, cv2.resize((br * (bloom * 2)).clip(0, 255).astype(np.uint8), (W, H)))
+    lut = np.clip(255 * (0.5 + 0.5 * np.tanh((np.arange(256) / 255 - 0.5) * 2.2) / np.tanh(1.1)), 0, 255)
+    rgb = [np.clip(lut * (1 + warm), 0, 255), lut, np.clip(lut * (1 - warm), 0, 255)]
+    img = cv2.merge([cv2.LUT(img[:, :, i], rgb[i].astype(np.uint8)) for i in range(3)])
+    global _VIG
+    if '_VIG' not in globals() or _VIG.shape[:2] != (H, W):
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        _VIG = (1 - 0.38 * (((xx / W - 0.5) * 1.6) ** 2 + ((yy / H - 0.5) * 1.1) ** 2)).clip(0, 1)[:, :, None]
+    img = (img * _VIG).astype(np.uint8)
+    rng = np.random.default_rng(int(t * 30) + 1)
+    n = rng.normal(0, grain, (H // 2, W // 2, 1)).astype(np.float32)
+    n = cv2.resize(n, (W, H), interpolation=cv2.INTER_LINEAR)[:, :, None]
+    return np.clip(img + n, 0, 255).astype(np.uint8)
 
 
 _FONT = None

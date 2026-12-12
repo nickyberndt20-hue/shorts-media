@@ -6,7 +6,7 @@ W, H, FPS, SR = 1080, 1920, 30, 22050
 TITLE = 'Life of a 1950s doctor'
 
 DOC = dict(face='feels', outfit='labcoat', col=(0.96, 0.96, 0.96), inner=(0.55, 0.65, 0.8), pants=(0.25, 0.25, 0.3))
-SALES = dict(face='scheme', outfit='suit', col=(0.42, 0.3, 0.2), tie=(0.8, 0.15, 0.1), hat='bowler', pants=(0.3, 0.22, 0.15))
+SALES = dict(face='smug', outfit='suit', col=(0.42, 0.3, 0.2), tie=(0.8, 0.15, 0.1), hat='bowler', pants=(0.3, 0.22, 0.15))
 # (speaker, voice, text, shot, extra)
 LINES = [
  ('N', 'am_adam',  "Nineteen fifty. You're a doctor at a big medical meeting.", 'wide', {}),
@@ -54,26 +54,47 @@ r = g.Renderer(W, H)
 r.mesh('box', g.box()); r.mesh('cyl', g.cylinder(24)); r.mesh('sph', g.sphere(24, 32))
 def it(key, model, col, **kw): d = dict(mesh=r.cache[key], model=model, col=col); d.update(kw); return d
 def set_items():
-    I = [it('box', M(T(0, -0.05, 0), S(60, 0.1, 60)), (0.55, 0.38, 0.24), spec=0.15)]            # wooden floor
-    I.append(it('box', M(T(0, 3, -6), S(30, 6, 0.2)), (0.82, 0.78, 0.68)))                       # back wall
-    for x in (-8, -4, 0, 4, 8): I.append(it('box', M(T(x, 3, -5.85), S(0.3, 6, 0.2)), (0.6, 0.5, 0.38)))   # pillars
-    I.append(it('box', M(T(0, 4.6, -5.8), S(7, 1.0, 0.1)), (0.7, 0.12, 0.12)))                   # red banner
-    I.append(it('box', M(T(0, 4.6, -5.75), S(6.6, 0.12, 0.1)), (0.95, 0.85, 0.4)))
-    # booth: table + stacks of cartons (generic, no brand)
-    I.append(it('box', M(T(0.8, 0.5, -2.6), S(3.2, 1.0, 1.0)), (0.75, 0.15, 0.12), spec=0.2))
+    I = [it('box', M(T(0, -0.05, 0), S(60, 0.1, 60)), (0.48, 0.32, 0.2), spec=0.25)]            # polished wooden floor
+    for k in range(-14, 15): I.append(it('box', M(T(k * 1.0, 0.003, 0), S(0.02, 0.01, 60)), (0.36, 0.24, 0.15)))   # floor boards
+    I.append(it('box', M(T(0, 3.5, -6), S(30, 7, 0.2)), (0.86, 0.82, 0.70)))                     # back wall
+    I.append(it('box', M(T(0, 0.6, -5.85), S(30, 1.2, 0.12)), (0.38, 0.25, 0.16), spec=0.3))      # wood panelling
+    I.append(it('box', M(T(0, 1.22, -5.8), S(30, 0.06, 0.16)), (0.3, 0.2, 0.12)))
+    for x in (-9, -4.5, 4.5, 9):                                                                    # tall bright windows
+        I.append(it('box', M(T(x, 3.4, -5.88), S(1.8, 3.2, 0.05)), (1.0, 0.97, 0.88), mat=4, noshadow=True))
+        I.append(it('box', M(T(x, 3.4, -5.85), S(2.0, 3.4, 0.04)), (0.95, 0.95, 0.92)))
+        I.append(it('box', M(T(x, 3.4, -5.83), S(0.06, 3.2, 0.05)), (0.9, 0.9, 0.88)))
+    for x, c in ((-2.4, (0.2, 0.35, 0.6)), (2.4, (0.15, 0.45, 0.35)), (6.8, (0.6, 0.45, 0.2))):     # framed posters
+        I.append(it('box', M(T(x, 2.6, -5.86), S(1.0, 1.4, 0.04)), (0.95, 0.93, 0.88)))
+        I.append(it('box', M(T(x, 2.65, -5.83), S(0.8, 1.0, 0.04)), c))
+    I.append(it('box', M(T(0.8, 4.3, -5.8), S(6.0, 0.9, 0.1)), (0.72, 0.12, 0.12)))                # red banner
+    I.append(it('box', M(T(0.8, 4.3, -5.75), S(5.6, 0.1, 0.1)), (0.95, 0.85, 0.4)))
+    # booth: table + stacks of cartons (generic, no brand) + sign on a pole
+    I.append(it('box', M(T(0.8, 0.5, -2.6), S(3.2, 1.0, 1.0)), (0.72, 0.13, 0.11), spec=0.3))
     I.append(it('box', M(T(0.8, 1.02, -2.6), S(3.3, 0.05, 1.1)), (0.95, 0.92, 0.85)))
-    for k in range(9):
-        x = -0.4 + (k % 3) * 0.55 + (k // 3) * 0.1; y = 1.12 + (k // 3) * 0.2
-        I.append(it('box', M(T(x + 0.3, y, -2.6), S(0.5, 0.18, 0.28)), (0.95, 0.95, 0.92) if k % 2 else (0.85, 0.2, 0.15)))
-    for x, z in ((-4.5, -1.5), (5.5, -1.0), (-6, 1.5)):                                               # other tables
-        I.append(it('box', M(T(x, 0.45, z), S(2.0, 0.9, 0.9)), (0.3, 0.35, 0.5)))
-    for x in (-7, -3, 3, 7):                                                                          # ceiling lamps
-        I.append(it('sph', M(T(x, 5.4, -3), S(0.35)), (1.0, 0.95, 0.8), mat=4, noshadow=True))
+    I.append(it('box', M(T(0.8, 0.55, -2.09), S(2.6, 0.5, 0.02)), (0.95, 0.85, 0.4)))
+    for k in range(12):
+        x = -0.5 + (k % 4) * 0.45 + (k // 4) * 0.08; y = 1.12 + (k // 4) * 0.2
+        I.append(it('box', M(T(x + 0.3, y, -2.6), S(0.4, 0.18, 0.28)), (0.96, 0.96, 0.93) if (k + k // 4) % 2 else (0.82, 0.18, 0.14)))
+    I.append(it('cyl', M(T(2.5, 1.2, -2.7), S(0.04, 1.2, 0.04)), (0.25, 0.2, 0.15)))
+    I.append(it('box', M(T(2.5, 2.5, -2.7), S(0.9, 0.6, 0.05)), (0.95, 0.92, 0.82)))
+    for x, z, c in ((-4.5, -1.8, (0.25, 0.32, 0.5)), (5.5, -1.2, (0.3, 0.42, 0.3)), (-6.5, 1.2, (0.5, 0.35, 0.25))):   # other booths
+        I.append(it('box', M(T(x, 0.45, z), S(2.0, 0.9, 0.9)), c, spec=0.2))
+        I.append(it('box', M(T(x, 0.92, z), S(2.1, 0.04, 1.0)), (0.95, 0.93, 0.88)))
+    for x, z in ((-8, -4.5), (8, -4.5), (-3.2, -5.2)):                                               # potted plants
+        I.append(it('cyl', M(T(x, 0.3, z), S(0.3, 0.6, 0.3)), (0.55, 0.35, 0.25)))
+        I.append(it('sph', M(T(x, 1.1, z), S(0.6, 0.7, 0.6)), (0.22, 0.42, 0.2)))
+    for x in (-7, -3, 1, 5):                                                                          # hanging lamps
+        I.append(it('cyl', M(T(x, 6.0, -2.5), S(0.015, 1.2, 0.015)), (0.2, 0.2, 0.2)))
+        I.append(it('sph', M(T(x, 5.4, -2.5), S(0.28)), (1.0, 0.95, 0.8), noshadow=True))
     return I
-BG = (0.82, 0.78, 0.7); LDIR = (0.3, -0.8, -0.5)
+EXTRAS = [(dict(face='smirk', outfit='suit', col=(0.25, 0.27, 0.32)), (-3.0, 0, -3.6), 1.75),
+          (dict(face='feels', outfit='labcoat', col=(0.95, 0.95, 0.95), pose='hold', prop='paper'), (-3.8, 0, -3.9), 1.72),
+          (dict(face='thinking', outfit='suit', col=(0.35, 0.3, 0.25), hat='bowler', look=-1), (3.4, 0, -3.4), 1.75),
+          (dict(face='zoomer', outfit='coat', col=(0.5, 0.42, 0.3), look=-1), (4.3, 0, -3.8), 1.72)]
+BG = (0.86, 0.82, 0.74); LDIR = (0.35, -0.75, -0.55)
 
 def cam(shot, u):
-    if shot == 'wide': return (np.array([-1.2 + 0.8*u, 1.9, 4.8 - 0.8*u]), np.array([0.5, 1.2, -2.5]), 44)
+    if shot == 'wide': return (np.array([-0.6 + 0.5*u, 1.8, 6.4 - 0.6*u]), np.array([0.2, 1.3, -3.0]), 56)
     if shot in ('two', 'two_late'): return (np.array([0.3, 1.6, 2.6 - 0.3*u]), np.array([0.6, 1.4, -2.6]), 50)
     if shot == 'cu_D': return (np.array([-1.0, 1.6, 2.0]), np.array([1.2, 1.4, -2.6]), 46)
     return (np.array([1.8, 1.6, 2.0]), np.array([-0.8, 1.4, -2.6]), 46)
@@ -104,7 +125,8 @@ def frame(t):
     talking = LN[i]['t0'] <= t <= LN[i]['t1']
     tD = 1.0 if (talking and spk == 'D') else 0.0; tS = 1.0 if (talking and spk == 'S') else 0.0
     e, tg, fov = cam(shot, u)
-    img = r.render(set_items(), e, tg, fov, BG, LDIR, fog=(12, 40), shadow=((0, 0.5, -2), 7))
+    img = r.render(set_items(), e, tg, fov, BG, LDIR, fog=(14, 45), shadow=((0, 0.5, -2), 9))
+    for ech, ep, eh in EXTRAS: img = ws.place(img, r, ech, ep, eh)          # people in the background
     if shot == 'wide':
         img = ws.place(img, r, dict(SALES, pose='wave'), (1.6, 0, -1.6), 1.75, bob=tS)
         img = ws.place(img, r, dict(DOC, look=-1), (-2.2 + 2.4 * u, 0, 0.6 - 1.0 * u), 1.75)
@@ -114,8 +136,7 @@ def frame(t):
         img = ws.closeup(img, dict(D, look=1), t, 'center', talk=tD, zoom=u)
     else:
         img = ws.closeup(img, dict(Sa, look=-1), t, 'center', talk=tS, zoom=u)
-    vig = (1 - 0.35 * (((np.linspace(-1, 1, W)[None, :] ** 2) + (np.linspace(-1, 1, H)[:, None] ** 2)) / 2))
-    img = (img * vig[:, :, None]).astype(np.uint8)
+    img = ws.grade(img, t)
     img = ws.title_bar(img, TITLE)
     return caption(img, t)
 
