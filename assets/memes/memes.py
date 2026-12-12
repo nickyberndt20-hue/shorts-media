@@ -14,6 +14,14 @@ Faces (assets/memes/<name>.png) and what they are for:
   cope       – people pretending it's fine ("it's totally safe!")            smirk     – "they knew…" knowing look, little sneaky detail
   stare      – weird unsettling fact, "wait, what?"                          scheme    – the evil plan / company plotting
 
+  Added 2026-12-12 (owner request "find more Wojaks online"; classic anonymous Wojak variants found via Know Your Meme, cut out by hand):
+  mask       – smiling mask over a crying face: companies/officials covering up, "everything is fine" PR, hiding the truth
+  withered   – "years later…", waiting decades, the long wait/decline, time passing
+  boomer     – "back in my day", the old-school ways, grandpa-era habits (sunglasses boomer)
+  zoomer     – "meanwhile today…", modern people, the comparison to now
+  feelbro    – "I know that feel bro" hug: sympathy for ordinary people, shared struggle (never on real victims/deaths)
+  printer    – money printing, inflation, rich people / company profits ("haha money printer go brrr")
+
 Usage in finalize.py:  MEMES = [(wt(3, 0), 'feels'), (wt(7, 0), 'soy_shock'), (wt(8, 0), 'chad')]
   each entry: (start_time, name) or (start_time, name, duration, pos)
   pos: 'left' (default, bottom-left), 'right' (bottom-right), 'top' (top-left), 'topright', 'center' (big punch, max 2).
@@ -37,7 +45,8 @@ SCALE = {'left': 1.0, 'right': 1.0, 'top': 1.0, 'topright': 1.0, 'center': 1.75}
 CANVAS = {'left': 560, 'right': 560, 'top': 560, 'topright': 560, 'center': 700}
 VARIANTS = ('_flip', '_fried')
 NAMES = ['soy_shock', 'soy_cry', 'chad', 'brainlet', 'bigbrain', 'feels', 'doomer', 'bloomer', 'smug', 'angry', 'lion',
-         'dog', 'chains', 'thinking', 'cool', 'insane', 'npc', 'cope', 'smirk', 'stare', 'scheme']
+         'dog', 'chains', 'thinking', 'cool', 'insane', 'npc', 'cope', 'smirk', 'stare', 'scheme',
+         'mask', 'withered', 'boomer', 'zoomer', 'feelbro', 'printer']
 
 
 def split(name):
