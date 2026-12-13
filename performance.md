@@ -237,6 +237,27 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 - 2026-12-13: Vomitorium (1,373 YT) and alien-pyramids reply (1,159) now judged: myths median 1,332 YT, controversial still top (1,674). Doctor ads reached 1,570 YT after ~1.5 days (best recent controversial). TikTok stays split: arsenic wallpaper 3,246 / asbestos 3,988 vs. recent 16:00 posts (Christmas card 694, desert ice house 454) → controversial + myths keep winning, testing categories at 16:00 stay low. Ninja TikTok still shows 10 views (not refreshed).
   Batch: lead tinsel (controversial + Christmas trend), Vasa warship (explore: new category "famous mistakes"), "let them eat cake" myth. First batch with the 2f verdict card, loop bridge ending and 2g checklist. YouTube only fits 16:25 and 20:45 (12-12 posts at 16:15 and 20:35). One-time publish tasks still blocked in scheduled runs → posts went into Buffer with fixed times (fallback d), drafts removed.
 
+## Weekly reports
+
+### Wochenbericht 2026-12-13 (06.12.–13.12., Buffer metrics as of 13.12. ~16:20 UTC, Metricool YT evolution)
+- Posts: YT 15, TT 26 (41 total). Views: YT 20,554 (prev. week 71,867, −71 %; prev. week had Moon flag + elevator brake), TT 40,306 (prev. 27,137, +49 %), total 60,860 (prev. 99,004, −39 %). Likes 904 (prev. 984), comments 53 (prev. 58). TT avg watch 13.7 s (prev. 13.1).
+- Top: radiation reply TT 6,009; asbestos snow TT 4,164 / YT 2,130; Sigma vs Beta TT 3,498; Christmas lights TT 3,434; flat-Earth myth YT 3,209; leaded petrol YT 2,210.
+- Flop (≥ 2 days old): Christmas card TT 695, sugar money TT 697, Red Flag TT 707, doctor ads TT 707; YT: Sigma vs Beta 1,083, alien-pyramids reply 1,159.
+- Duplicate: ninja TikTok was posted twice (12-12 18:02 + 18:04), both ~53 views → check duplicate guard (PIPELINE step 3).
+
+| Format (this week, TT) | Videos | Median TT views | Note |
+|---|---|---|---|
+| fix-chain (history chain) | 11 | 955 | best hits (asbestos 4,164, Christmas lights 3,434, arsenic 3,248) but also most flops |
+| fact-or-fake | 5 (+ ninja, too new) | 1,200 | flat-Earth 2,991 TT / 3,209 YT = best YouTube video |
+| scale | 2 | – | Napoleon 3,020, first flight 940 |
+| guess-first | 1 | – | Red Flag 707 |
+| comment reply / owner one-offs | 3 | 3,498 | radiation reply 6,009, Sigma 3,498, alien pyramids 747 |
+
+- Categories: controversial history + myths carry both platforms; testing categories (strange-but-true, how people lived, ancient engineering, famous mistakes) all < 1,250 TT. Christmas trend: 1 hit (lights), 1 flop (card).
+- Times: YT evening posts (19:05–19:35) were the best 3 YT videos. TT 18:00 had 4 of the top 6 TT, TT 16:00 only 1 of 9 over 1,000.
+- Virality score: 5 of 6 lowest-scored (TT only, judged) stayed ≤ 1,231 TT → predicts flops well; highest score (vomitorium 85) only 1,373 YT / 1,200 TT → does not predict hits.
+- Tracker (YPP, thresholds checked 2026-12-13): subscribers 53 (12-06: 47, +6/week); YT views last 90 days ≈ 108,900 (Buffer; channel started 2026-11-27; counts all views, not only engaged). Uploads in 90 days: met. Stage 1 (500 subs + 3 M Shorts views): 10.6 % / 3.6 %. Stage 2 (1,000 subs + 10 M; new channels from 2027-02-01: 20 M): 5.3 % / 1.1 % (0.5 %). Current pace ~24 k YT views/week and ~6–9 subs/week → neither stage reachable without a breakout video (subs alone ≈ 50–75 weeks to 500).
+
 ## Metricool posts (free plan: 20 published per calendar month; 2 kept in reserve)
 | Date | Video | Network | Reason (third / reset / fallback) | Used this month |
 |---|---|---|---|---|
