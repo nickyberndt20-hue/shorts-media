@@ -37,23 +37,26 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-07 A (TT 10:00, YT 19:20) | Leaded petrol for 100 years [history] | controversial history | shocking-specific fact | 27.7 | 2206 | 952 | 16.4 | 22 | yes |
 | 2026-12-07 B (TT 16:00, YT 16:50) | First traffic light exploded 1868 [history, trend] | inventions (weird first versions) | this should not have worked | 28.8 | 1133 | 807 | 13.2 | 23 | yes |
 | 2026-12-07 C (TT 18:00, no YT) | Napoleon height myth [history] | history myths fact-checked | everyone gets this wrong | 20.5 | – (no YT) | 3008 | 14.2 | – | yes (TT only) |
-| 2026-12-08 A (TT 10:00, YT 17:00) | Beta vs Sigma: 3 history myths [history, made in chat] | history myths fact-checked | everyone gets this wrong | 26.7 | 1081 | 3479 | 17.1 | 14 | yes (format sigma-vs-beta, music psycho-edit; 81 TT likes) |
+| 2026-12-08 A (TT 10:00, YT 17:00) | Beta vs Sigma: 3 history myths [history, made in chat] | history myths fact-checked | everyone gets this wrong | 26.7 | 1083 | 3494 | 17.1 | 14 | yes (format sigma-vs-beta, music psycho-edit; 81 TT likes) |
 | 2026-12-08 B (TT 14:00 test hour, no YT) | Knocker-uppers: peas at windows [history] | how people really lived | they had no X, so they did Y | 27.9 | – (no YT) | 1227 | 14.7 | – | yes (TT only) |
-| 2026-12-08 C (TT 18:00, YT 19:35) | Asbestos Christmas snow [history, trend] | controversial history | shocking-specific fact | 27.0 | 2098 | 3570 | 15.8 | 18 | yes |
+| 2026-12-08 C (TT 18:00, YT 19:35) | Asbestos Christmas snow [history, trend] | controversial history | shocking-specific fact | 27.0 | 2130 | 3988 | 16.3 | 18 | yes |
 | 2026-12-09 A (TT 10:00, YT 19:50) | Pyramid builders not slaves [history] | history myths fact-checked | everyone gets this wrong | 26.6 | 1290 | 1201 | 14.3 | 32 | yes |
-| 2026-12-09 B (TT 16:00, YT 17:15) | Christmas lights: candles to 1882 bulbs [history, trend] | inventions (weird first versions) | this should not have worked | 30.1 | 1181 | 3421 | 13.3 | 19 | yes |
+| 2026-12-09 B (TT 16:00, YT 17:15) | Christmas lights: candles to 1882 bulbs [history, trend] | inventions (weird first versions) | this should not have worked | 30.1 | 1186 | 3430 | 13.3 | 19 | yes |
 | 2026-12-09 C (TT 18:00, no YT) | Sugar industry paid scientists [history] | controversial history | shocking-specific fact | 29.3 | – (no YT) | 697 | 11.6 | – | yes (TT only) |
-| 2026-12-10 extra (TT 12:30, YT 12:30) | Alien pyramids reply (owner request, made 12-09) | history myths fact-checked | everyone gets this wrong | 29.4 | 1162 | 744 | 11.2 | 18 | no (judged 12-12 12:30) |
-| 2026-12-10 A (TT 10:00, YT 20:05) | Vomitorium myth [history] | history myths fact-checked | everyone gets this wrong | 25.3 | 1221 | 1197 | 15.0 | 22 | no (judged 12-12 20:05) |
-| 2026-12-10 B (TT 16:00, no YT) | First flight shorter than a jumbo jet [history, trend] | inventions (weird first versions) | shocking-specific fact | 29.8 | – (no YT) | 939 | 11.8 | – | no (judged 12-12 16:00) |
-| 2026-12-10 C (TT 18:00, no YT) | Arsenic green wallpaper [history] | controversial history | shocking-specific fact | 29.3 | – (no YT) | 3244 | 14.2 | – | no (judged 12-12 18:00) |
-| 2026-12-11 A (TT 10:00, YT 16:00) | Pirates never buried treasure [history] | history myths fact-checked | everyone gets this wrong | 31.4 | 1096 | 710 | 14.0 | 17 | no (new) |
-| 2026-12-11 B (TT 16:00, no YT) | First Christmas card scandal 1843 [history, trend] | strange-but-true history | shocking-specific fact | 30.8 | – (no YT) | 634 | 8.6 | – | no (new) |
-| 2026-12-11 C (TT 18:00, YT 20:20) | Doctors in cigarette ads [history] | controversial history | shocking-specific fact | 31.0 | 0 (not refreshed) | 239 | 11.8 | – | no (new) |
+| 2026-12-10 extra (TT 12:30, YT 12:30) | Alien pyramids reply (owner request, made 12-09) | history myths fact-checked | everyone gets this wrong | 29.4 | 1159 | 746 | 11.2 | 18 | yes |
+| 2026-12-10 A (TT 10:00, YT 20:05) | Vomitorium myth [history] | history myths fact-checked | everyone gets this wrong | 25.3 | 1373 | 1199 | 15.0 | 22 | yes |
+| 2026-12-10 B (TT 16:00, no YT) | First flight shorter than a jumbo jet [history, trend] | inventions (weird first versions) | shocking-specific fact | 29.8 | – (no YT) | 940 | 11.8 | – | yes (TT only) |
+| 2026-12-10 C (TT 18:00, no YT) | Arsenic green wallpaper [history] | controversial history | shocking-specific fact | 29.3 | – (no YT) | 3246 | 14.2 | – | yes (TT only) |
+| 2026-12-11 A (TT 10:00, YT 16:00) | Pirates never buried treasure [history] | history myths fact-checked | everyone gets this wrong | 31.4 | 1225 | 714 | 14.0 | 18 | no (judged 12-13 16:00) |
+| 2026-12-11 B (TT 16:00, no YT) | First Christmas card scandal 1843 [history, trend] | strange-but-true history | shocking-specific fact | 30.8 | – (no YT) | 694 | 8.7 | – | no (judged 12-13 16:00) |
+| 2026-12-11 C (TT 18:00, YT 20:20) | Doctors in cigarette ads [history] | controversial history | shocking-specific fact | 31.0 | 1570 | 702 | 12.6 | 32 | no (judged 12-13 20:20) |
 
-| 2026-12-12 A (TT 09:00 test hour, YT 16:15) | DDT "good for me" bug poison [history] | controversial history | shocking-specific fact | 32.0 | – | – | – | – | no (new) |
-| 2026-12-12 B (TT 16:00, no YT) | Persian desert ice house (yakhchal) [history] | ancient engineering | they had no X, so they did Y | 29.2 | – (no YT) | – | – | – | no (new) |
-| 2026-12-12 C (TT 18:00, YT 20:35) | Ninjas didn't wear black [history] | history myths fact-checked | everyone gets this wrong | 29.8 | – | – | – | – | no (new) |
+| 2026-12-12 A (TT 09:00 test hour, YT 16:15) | DDT "good for me" bug poison [history] | controversial history | shocking-specific fact | 32.0 | 985 | 610 | 15.9 | 18 | no (new) |
+| 2026-12-12 B (TT 16:00, no YT) | Persian desert ice house (yakhchal) [history] | ancient engineering | they had no X, so they did Y | 29.2 | – (no YT) | 454 | 11.0 | – | no (new) |
+| 2026-12-12 C (TT 18:00, YT 20:35) | Ninjas didn't wear black [history] | history myths fact-checked | everyone gets this wrong | 29.8 | 768 | 10 (not refreshed) | – | 21 | no (new) |
+| 2026-12-13 A (TT 10:00, YT 16:25) | Lead tinsel on grandma's tree [history, trend] | controversial history | shocking-specific fact | 31.6 | – | – | – | – | no (new) |
+| 2026-12-13 B (TT 16:00, no YT) | Vasa warship sank in minutes [history] | famous mistakes & what changed (new) | this should not have worked | 29.0 | – (no YT) | – | – | – | no (new) |
+| 2026-12-13 C (TT 18:00, YT 20:45) | Marie Antoinette never said "eat cake" [history] | history myths fact-checked | everyone gets this wrong | 31.3 | – | – | – | – | no (new) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
@@ -131,6 +134,16 @@ Comedy (2e): each video has 1 meme-speak line ("Bro, not these guys." / "Bro inv
 | C Ninjas not in black | history | fact-or-fake | question | everyone gets this wrong | comment question | normal (29.8 s) | no | ah-music | 7 (npc, thinking, stare, soy_shock center, chad, insane, cool) | #shorts #history #historyfacts #ninja #factmotion / #learnontiktok #historytok #historyfacts #ninja #factmotion | 7 | 8 | 8 | 7 | 8 | 75 | yes, 20:35 (≥ 24 h after 12-11 20:20, ≥ 2 h after 16:15) |
 Comedy (2e): meme-speak lines "Bro wallpapered the nursery with bug spray." / "Bro really built a fridge out of mud." / "Bro's whole look came from the stage crew."; 0.35 s pause before each center punch. Test day (12th): slot A TikTok tried 09:00 instead of 10:00.
 
+## Batch 2026-12-13 — history day 9 (PIPELINE 1f/1g/2f/2g/4b; first day with the 2f verdict card + loop bridge and 2g checklist)
+
+| Video | Genre | Format | Title style | Hook type | End type | Length band | Trend | Music | Memes | Hashtags YT / TT | Hook | Curio | Categ | Visual | Pace | Score | YouTube |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A Lead tinsel | history | fix-chain (history chain) | statement | shocking-specific fact | verdict (2f) + loop bridge | normal (31.6 s) | yes (Christmas) | purple-visualizer | 7 (stare top, cope, feels, brainlet, soy_shock center, doomer, chains) + verdict | #shorts #history #historyfacts #tinsel #factmotion / #learnontiktok #historytok #historyfacts #tinsel #factmotion | 8 | 8 | 10 | 7 | 8 | 82 | yes, 16:25 (morning blocked by 24 h limit: YT 12-12 16:15 + 20:35) |
+| B Vasa warship | history | fix-chain (history chain) | number | this should not have worked | verdict (2f) + loop bridge | normal (29.0 s) | no | dark-fantasy | 7 (insane top, thinking, brainlet, npc, soy_shock center, smug, bigbrain) + verdict | – / #learnontiktok #historytok #history #vasa #factmotion | 9 | 8 | 5 | 8 | 8 | 77 | **skipped (lowest score: new testing category) – slot B TikTok only** |
+| C "Let them eat cake" | history | fact-or-fake | question | everyone gets this wrong | verdict (2f) + loop bridge | normal (31.3 s) | no | want-to-love | 7 (smirk top, npc, thinking, cope, soy_shock center, scheme, cool) + verdict | #shorts #history #historyfacts #marieantoinette #factmotion / #learnontiktok #historytok #historyfacts #marieantoinette #factmotion | 8 | 8 | 8 | 7 | 8 | 78 | yes, 20:45 (≥ 24 h 3 min after 12-12 20:35) |
+2g plans — A: emotion outrage-at-the-past, character the kid by the tree + grandma, half-clue "it was the upgrade", twist "someone stopped it fast… right? Nope, sold until 1972", meaning "now it's plastic". B: emotion tension, character the 30 sailors in the test, half-clue "they had tested it first", twist "fixed it before sailing… right? Nope, nobody dared tell the king", meaning "engineers still study it as a warning". C: emotion "unfair!", character the 9-year-old girl in Austria, half-clue "when it was written she was a kid", twist "revolutionaries used it… right? Nope, not in their pamphlets", meaning "it wasn't even cake, it was brioche". 2g: yes for all three.
+Comedy (2e): "Bro decorated with heavy metal for the vibes." / "Bro basically put a castle on a canoe." / "POV: blamed for a quote from fourth grade."; 0.35 s pause before each center punch; no meme on the sinking sentence.
+
 ## Category scores (recompute every run from judged videos)
 
 Score = median YT views of judged videos in that category. Fewer than 3 judged videos = "testing".
@@ -144,12 +157,13 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 | aviation | 1 | – | testing |
 | trains | 1 | – | testing |
 | myths & conspiracies | 2 (+1 TT only) | – | testing (Moon flag 23,828 YT; ship horizon 1,111; bulb cartel TT only 698) |
-| history: controversial | 4 (+1 TT only) | 1663 | ok, top history category (X-ray 1,105, radium 1,218, asbestos 2,120, leaded petrol 2,209 YT; TT 3,596 / 1,769 / 3,741 / 953; sugar TT only 697) |
-| history: myths fact-checked | 4 (+1 TT only) | 1352 | ok, 2nd (Vikings 1,414, flat-Earth myth 3,187, sigma vs beta 1,082, pyramid builders 1,290 YT; Napoleon TT only 3,014) |
+| history: controversial | 4 (+2 TT only) | 1674 | ok, top history category (X-ray 1,105, radium 1,218, asbestos 2,130, leaded petrol 2,206 YT; TT 3,596 / 1,769 / 3,988 / 952; TT only: sugar 697, arsenic 3,246) |
+| history: myths fact-checked | 6 (+1 TT only) | 1332 | ok, 2nd (Vikings 1,414, flat-Earth myth 3,187, sigma vs beta 1,083, pyramid builders 1,291, alien pyramids 1,159, vomitorium 1,373 YT; Napoleon TT only 3,008) |
 | history: ancient engineering | 0 (+1 TT only) | – | testing (Roman concrete TT 3,919; desert ice house 12-12 TT only) |
 | history: strange-but-true | 0 (+1 TT only) | – | testing (Red Flag TT 697) |
 | history: inventions (weird first versions) | 2 | – | testing (traffic light 1,134, Christmas lights 1,181 YT; first flight TT only 939) |
-| history: how people really lived | 0 (+1 TT only) | – | testing (knocker-upper TT 1,227) |
+| history: how people really lived | 0 (+1 TT only) | – | testing (knocker-upper TT 1,231) |
+| history: famous mistakes & what changed | 0 (+1 TT only, new 12-13) | – | testing (Vasa warship 12-13, TT only) |
 
 | Angle (the hook's stakes) | Judged | Median YT views |
 |---|---|---|
@@ -194,6 +208,9 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 | beanie-beat (3rd) | 3 (ship horizon, traffic light, DDT) | – | 2026-12-12 A |
 | pastel-ghost | 1 (desert ice house) | – | 2026-12-12 B (first use) |
 | ah-music (3rd) | 3 (Viking horns, Christmas lights, ninja myth) | – | 2026-12-12 C |
+| purple-visualizer (4th) | 4 (+ lead tinsel) | – | 2026-12-13 A |
+| dark-fantasy (4th) | 4 (+ Vasa warship) | – | 2026-12-13 B |
+| want-to-love (2nd) | 2 (flat-Earth myth, cake myth) | – | 2026-12-13 C |
 
 ## Learnings so far (rewrite as data grows; keep it short)
 - 2026-12-03: Data still thin (about 3 days). The strongest signal is the **angle**, not the category: danger hooks
@@ -217,6 +234,8 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
   Batch: pirate-treasure myth (exploit), first Christmas card 1843 (explore strange-but-true + Christmas trend), doctors in cigarette ads (controversial, top category). YouTube only fits 16:00 and 20:20 today (12-10 posts at 12:30 and 20:07); B (lowest score) TikTok only. One-time publish tasks still blocked in scheduled runs -> posts went into Buffer with fixed times (fallback d).
 - 2026-12-12: Pyramid builders (1,290 YT) and Christmas lights (1,181 YT) are now judged: history YouTube views stay around 1,100–1,300 unless the hook is a big myth or scandal (asbestos 2,120, leaded petrol 2,209, flat-Earth 3,187). Controversial history is the top history category on YouTube (median 1,663), myths 2nd (1,352). TikTok: arsenic wallpaper reached 3,244 after one day (controversial again), while Christmas card (score 71) is weakest so far (634 TT, 8.6 s watch) → the score keeps predicting the weakest video.
   Batch: DDT "good for me" (controversial, exploit), Persian desert ice house (explore ancient engineering), ninjas didn't wear black (myth, exploit). YouTube only fits 16:15 and 20:35 today (12-11 posts at 16:00 and 20:20). One-time publish tasks still blocked in scheduled runs → posts went into Buffer with fixed times (fallback d), drafts removed.
+- 2026-12-13: Vomitorium (1,373 YT) and alien-pyramids reply (1,159) now judged: myths median 1,332 YT, controversial still top (1,674). Doctor ads reached 1,570 YT after ~1.5 days (best recent controversial). TikTok stays split: arsenic wallpaper 3,246 / asbestos 3,988 vs. recent 16:00 posts (Christmas card 694, desert ice house 454) → controversial + myths keep winning, testing categories at 16:00 stay low. Ninja TikTok still shows 10 views (not refreshed).
+  Batch: lead tinsel (controversial + Christmas trend), Vasa warship (explore: new category "famous mistakes"), "let them eat cake" myth. First batch with the 2f verdict card, loop bridge ending and 2g checklist. YouTube only fits 16:25 and 20:45 (12-12 posts at 16:15 and 20:35). One-time publish tasks still blocked in scheduled runs → posts went into Buffer with fixed times (fallback d), drafts removed.
 
 ## Metricool posts (free plan: 20 published per calendar month; 2 kept in reserve)
 | Date | Video | Network | Reason (third / reset / fallback) | Used this month |
