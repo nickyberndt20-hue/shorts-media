@@ -310,6 +310,34 @@ instead of every sentence feeling like a hard reset, which keeps people watching
 - Check one still inside a J window (e.g. `st(i) + 0.15`): old shot + new sentence's caption, nothing that belongs to the new shot yet.
 - Log "J-cuts: yes" in performance.md; after 6 judged videos compare TikTok average watch time with the 6 before and note it in Learnings.
 
+### 2i. BRAND: "THEY LIED TO YOU" (owner choice, 2026-12-14) — every video; wins over 1d/1g/2c/2f/2g where they disagree
+FactMotion's personal brand (no avatar, no face): the channel is the one that exposes what you were lied to about.
+Tone: cheeky, disbelieving, on the viewer's side against "them". Built into the template (`assets/brand/brand.py`, called by overlay.py + audio.py).
+**A. Topics — every video needs a real "lie"**
+- Only topics where someone really spread the false or hidden thing: companies/ads/authorities hiding a danger (controversial history, 1f)
+  or a popular myth that books, school, films or old propaganda spread (myths, 1c). These are also our two best categories (performance.md).
+- Other history categories only if they have such an angle ("You were taught the Romans used X — they didn't"). No lie angle → pick another topic.
+- Accuracy (1c/1g.9) stays: "lied" must be true. Say WHO lied in sentence 2 or 3 ("Car makers knew.", "Victorian writers made it up.").
+  Never invent a cover-up, never call an honest past mistake a lie, no current politics, no group blamed.
+**B. Script frame (11–13 sentences stays)**
+- **Sentence 0 = "They lied to you about <topic>."** — fixed wording, ≤ 8 words; <topic> concrete and visual ("leaded petrol", "Christmas snow",
+  "Viking helmets"). The word after "about" is when the censor bar rips. For myths, "Movies lied to you about …" / "School lied to you about …" is allowed.
+- **Sentence 1 = the brutal concrete claim** (takes over the 2f.A hook role: most shocking detail, 3 candidates, logged alt hooks).
+- Sentence 2 opens the loop / says who lied. Then the normal chain (1f/1d), verdict (2f.B) as second-to-last sentence.
+- **Last sentence = "Now you know. They hoped you wouldn't."** — fixed wording (replaces the 2f.C bridge sentence; the bar sliding back over the
+  stamp + last shot = first shot is the loop, so the replay starts on the bar again). Cut on "wouldn't" + 0.4 s so the bar lands.
+**C. Visuals + sound (automatic)**
+- In the video's `overlay.py` set `BRAND_TOPIC = '<TOPIC>'` (caps, max ~14 chars, may be shorter than the spoken topic). The bar sits at y ≈ 520:
+  no BIG pill or anchored label in sentence 0, until sentence 1 starts, or in the last sentence. Captions, memes and the first meme at ≤ 0.2 s (2f.A) stay.
+- `VERDICT` duration now ends where the last sentence starts: `sc.st(len(sc.SENTS)-1) - <start>` (the card must be gone for the stamp).
+- audio.py adds the sound logo at 0.0 s, the rip, the stamp and the bar swoosh; keep the voice on top (check rms as in 3.4a).
+- Check stills: 0.0 s (bar), the rip word + 0.1 s (topic pill), "Now" + 0.1 s (stamp), last frame (bar). The last frame must match frame 0.
+**D. Text + logging**
+- YouTube title: use the "They lied to you about X" pattern or keep 2d titles, but every title must hint at the lie. Description starts
+  "FactMotion — They lied to you about <topic>." (replaces "FactMotion History:"), ends with the verdict question; TikTok text the same.
+- Hashtags: replace the topic tag with `#theyliedtoyou` every 2nd video (log which). Log "Brand: TLTY" in performance.md; after 6 judged brand videos
+  compare YouTube views, TikTok watch time and new subscribers per week with the 6 before and note it in Learnings. Never drop the brand on your own.
+
 ## 2d. Title test (owner request, 2026-12-03)
 Every title (YouTube + TikTok, max 70 chars) uses one of these styles; log it in a "Title style" column in performance.md:
 - **question** — "Why doesn't this tower fall over?"

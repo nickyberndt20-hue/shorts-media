@@ -58,6 +58,10 @@ def L(text, t0, t1, anchor, dot, off=(140, -120), screen=None):
 G = (80, 200, 110); Rr = (235, 80, 70); B = (90, 150, 255); Y = (255, 196, 60); WH = (230, 230, 230)
 wt = sc.wt
 st, en = sc.st, sc.en
+# Brand "THEY LIED TO YOU" (owner choice 2026-12-14, PIPELINE.md 2i): censor-bar opener + "NOW YOU KNOW." closer.
+# BRAND_TOPIC = what the bar reveals on the word after "about" in sentence 0 (max ~14 chars, e.g. 'LEADED PETROL'). None = brand off.
+import sys as _sys; _sys.path.insert(0, '/home/claude/shorts-media/assets/brand'); import brand
+BRAND_TOPIC = 'SKYSCRAPERS'
 def BIG(text, t0, t1, dot, y=520): d = L(text, t0, t1, None, dot, screen=(540, y)); d['big'] = True; return d
 LABELS = [
     BIG('THE SECRET?', 0.25, wt(0, 'reason')-0.05, Y),
@@ -175,5 +179,6 @@ def compose(frame, t, r):
     img = Image.fromarray(f).convert('RGBA')
     draw_arrows(img, t, r)
     draw_labels(img, t, r)
+    if BRAND_TOPIC: brand.draw(img, t, sc, BRAND_TOPIC)
     draw_caption(img, t)
     return np.asarray(img.convert('RGB'))

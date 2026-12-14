@@ -96,6 +96,7 @@ V = getattr(sc, 'vis', lambda x: x)   # J-cuts: hits + glitch scratch land with 
 for (ti, s_) in sc.IMPACTS:
     if abs(ti - sc.T_BALL - 0.2) > 0.05: add(V(ti), boom(s_), 0.8)
 for ti in sc.GLITCH: add(V(ti), scratch(), 1.0)
+if ov.BRAND_TOPIC: ov.brand.sfx(add, SR, sc)   # brand sound logo, rip, stamp (PIPELINE.md 2i)
 ctrl = np.arange(0, DUR, 1/100)
 wd = np.array([1.0 if sc.shot_of(x)[1] in ('sway', 'stiffer', 'notreally', 'heavy', 'calm', 'wild') else 0.35 for x in ctrl]); wd = np.convolve(wd, np.ones(30)/30, 'same')
 gust = 0.6 + 0.4*np.sin(2*np.pi*0.3*t)
