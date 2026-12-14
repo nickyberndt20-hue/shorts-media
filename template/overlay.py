@@ -61,6 +61,8 @@ st, en = sc.st, sc.en
 # Brand "THEY LIED TO YOU" (owner choice 2026-12-14, PIPELINE.md 2i): censor-bar opener + "NOW YOU KNOW." closer.
 # BRAND_TOPIC = what the bar reveals on the word after "about" in sentence 0 (max ~14 chars, e.g. 'LEADED PETROL'). None = brand off.
 import sys as _sys; _sys.path.insert(0, '/home/claude/shorts-media/assets/brand'); import brand
+_sys.path.insert(0, '/home/claude/shorts-media/assets/memes'); import gags
+import memeplan; GAGS = getattr(memeplan, 'GAGS', [])   # comedy gags (PIPELINE.md 2e)
 BRAND_TOPIC = 'SKYSCRAPERS'
 def BIG(text, t0, t1, dot, y=520): d = L(text, t0, t1, None, dot, screen=(540, y)); d['big'] = True; return d
 LABELS = [
@@ -176,9 +178,11 @@ def compose(frame, t, r):
         u = sc.ss(sc.st(8), sc.wt(8, 'insane'), t)
         ff = ff*(1 - 0.35*u*(1-VIG[..., 0:1]*0 ) * (1.0 - 0.0)) if False else ff*(1 - 0.3*u) + 0
     f = ff.clip(0, 255).astype(np.uint8)
+    if GAGS: f = gags.zoom(f, t, GAGS)
     img = Image.fromarray(f).convert('RGBA')
     draw_arrows(img, t, r)
     draw_labels(img, t, r)
+    if GAGS: gags.draw(img, t, GAGS, r.project, sc.anchors(t))
     if BRAND_TOPIC: brand.draw(img, t, sc, BRAND_TOPIC)
     draw_caption(img, t)
     return np.asarray(img.convert('RGB'))

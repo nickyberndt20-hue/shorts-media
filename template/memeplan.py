@@ -7,3 +7,6 @@ wt = sc.wt
 # (start, duration, left face, right face[, (left label, right label)]) — usually (wt(<verdict sentence>, 0), 2.2, 'chad', 'soy_shock')
 VERDICT = None
 MEMES = []   # e.g. [(wt(1, 2), 'brainlet'), (wt(5, 0), 'feels'), (wt(9, 0), 'soy_shock', 0.8, 'center'), (wt(10, 0), 'chad')]
+# Comedy gags (owner request 2026-12-14, PIPELINE.md 2e + assets/memes/gags.py): 3-4 per video, between the memes.
+#   (t, 'circle', '<anchor>' or (x, y)) red circle + arrow · (t, 'zoom', (x, y)) dramatic snap zoom · (t, 'text', 'BRUH' / '💀' / '😭' / '🤡')
+GAGS = []   # e.g. [(wt(3, 'tiny'), 'circle', 'ball'), (wt(7, 'bro'), 'text', 'BRUH'), (wt(9, 'right'), 'zoom', (540, 900))]

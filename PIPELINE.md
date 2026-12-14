@@ -214,17 +214,21 @@ No rule guarantees a viral video; these raise the odds. Keep measuring (1a) and 
 
 ### 2e. Meme comedy — make every video more entertaining (owner request, 2026-12-10) — wins over 2b where stricter
 The memes (3.7b) are the channel's comedy engine. Every video:
-- **5–7 memes**, spread over the whole video (first one inside the first 3 s, e.g. `npc`/`brainlet` on the myth or `stare` on the weird hook fact).
-- **Exactly 1 big 'center' punch** (`(t, face, 0.8, 'center')`) on the biggest moment — usually "Wait… right?" (`soy_shock`) or the scandal reveal (`soy_cry`/`insane`).
+- **8–10 memes** (raised 2026-12-14, owner wants more memes + funny stuff), spread over the whole video (first one inside the first 3 s, e.g. `npc`/`brainlet` on the myth or `stare` on the weird hook fact).
+- **1–2 big 'center' punches** (`(t, face, 0.8, 'center')`, at least 6 s apart) on the biggest moments — usually "Wait… right?" (`soy_shock`) or the scandal reveal (`soy_cry`/`insane`).
   Right before it, leave a **0.35 s comedic pause** (silence in the voice: split the sentence in tts.py or add a gap) so the punch lands.
 - **One meme-speak joke line** in the script, short and clean, still true: "Bro really thought paint was safe.", "Victorians be like: more green!",
-  "POV: you're a doctor in 1890.", "Nah, they doubled down." Max 1 per video, never mocking real victims or any group.
+  "POV: you're a doctor in 1890.", "Nah, they doubled down." **2 per video** (2026-12-14), never mocking real victims or any group.
 - **Pills may use meme words** for 1–2 beats: "BRO WHAT", "NAH", "IT GOT WORSE", "THEY KNEW" (still max 3 words, plain words).
 - **Sync the 3D figures with the meme**: when a meme pops, the figure on screen reacts too (head snap, jaw drop / shrug, quick lean back) — a 0.3 s exaggerated move.
-- **Contrast is the joke**: serious narration → absurd meme reaction → straight back to the facts. Never two memes within 1.5 s.
+- **Contrast is the joke**: serious narration → absurd meme reaction → straight back to the facts. Never two memes (or meme + gag) within 1.2 s.
+- **Comedy gags (2026-12-14): 3–4 per video** in `GAGS` in memeplan.py (`assets/memes/gags.py`, sounds added automatically), mixed with the memes:
+  `(t, 'circle', '<anchor>')` red circle + arrow on the silly detail ("look at this tiny thing") · `(t, 'zoom', (x, y))` dramatic snap zoom on the
+  "Wait… right?" or the absurd object · `(t, 'text', 'BRUH')` meme text / emoji sticker (`'BRUH'`, `'💀'`, `'😭'`, `'🤡'`, `'BRO???'`, `'NOT AGAIN'`).
+  Use each kind at least once. No gag in sentence 0 or the last sentence (brand bar, 2i), not over the verdict card, never on tragedy beats.
 - **Never** put a meme on (or within 1.5 s of) a sentence about deaths, injuries, sick children, victims, war or disasters — those beats stay serious.
   Put the meme on the reaction AFTER ("And nobody stopped it?" → `angry`), not on the tragedy itself.
-- Rate "Comedy" in the 4b score notes (does a stranger smile at least twice?) and log "Memes: n" in performance.md, so we can see if more memes = more views.
+- Rate "Comedy" in the 4b score notes (does a stranger smile at least 3 times?) and log "Memes: n" in performance.md, so we can see if more memes = more views.
 
 ### 2f. Brutal hook + Wojak verdict + loop ending (owner request, 2026-12-12) — every video, wins over 1d/1g/2b/2c/2e where they disagree
 The format and the 3D/Wojak-meme look stay exactly as they are; this only sharpens the first second and the last seconds.
@@ -337,6 +341,15 @@ Tone: cheeky, disbelieving, on the viewer's side against "them". Built into the 
   "FactMotion — They lied to you about <topic>." (replaces "FactMotion History:"), ends with the verdict question; TikTok text the same.
 - Hashtags: replace the topic tag with `#theyliedtoyou` every 2nd video (log which). Log "Brand: TLTY" in performance.md; after 6 judged brand videos
   compare YouTube views, TikTok watch time and new subscribers per week with the 6 before and note it in Learnings. Never drop the brand on your own.
+
+### 2j. LOW-POLY PS3 LOOK (owner request, 2026-12-14) — every video
+The 3D style is now low-poly "PS3 game": chunky faceted shapes, hard warm key light, glossy shine, rim light, bloom, punchy contrast,
+warm highlights / cool shadows and light grain. It is switched on globally in `template/gl3d.py` (`LOWPOLY = True`): every sphere, cylinder,
+cone and tube is built with few segments (`LP_ROUND`, `LP_RING`, `LP_TUBE`), the shader uses flat facet normals and `ps3_grade()` runs on every frame.
+- Always copy the current `template/gl3d.py` (never an older video's). Build the scene as before; don't add extra segments to "smooth" things.
+- Model with fewer, bigger shapes (a figure = box body + 7-sided head; a barrel = 8-sided cylinder): the facets ARE the style.
+- Keep colours a bit stronger than before (the grade desaturates ~15 %). If a still looks washed out or a facet burns white, lower that item's `spec`.
+- Log "Look: lowpoly-ps3" in performance.md; after 6 judged videos compare with the 6 before and note it in Learnings.
 
 ## 2d. Title test (owner request, 2026-12-03)
 Every title (YouTube + TikTok, max 70 chars) uses one of these styles; log it in a "Title style" column in performance.md:

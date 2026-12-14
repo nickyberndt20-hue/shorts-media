@@ -36,9 +36,16 @@ def M(*ms):
     for m in ms: r = r @ m
     return r
 
+# ---------------- LOW-POLY PS3 LOOK (owner request 2026-12-14, PIPELINE.md 2j) ----------------
+# True = every mesh is built with few segments + flat-shaded facets, PS3-era lighting (hard key light, rim light, shine)
+# and a post grade (bloom, punchy contrast, warm highlights / teal shadows, light grain). False = the old smooth look.
+LOWPOLY = True
+LP_ROUND, LP_RING, LP_TUBE = 7, 10, 6      # segments for spheres (rings / around), cylinders + cones, tubes
+def _lp(n, cap): return min(n, cap) if LOWPOLY else n
 # ---------------- meshes (pos, normal) ----------------
 def _sp(x, e): return np.sign(x)*np.abs(x)**e
 def superellipsoid(e1=0.3, e2=0.3, nu=40, nv=64):
+    nu = _lp(nu, LP_ROUND if e1 > 0.6 else 6); nv = _lp(nv, LP_RING if e2 > 0.6 else 12)
     us = np.linspace(-np.pi/2, np.pi/2, nu+1); vs = np.linspace(-np.pi, np.pi, nv+1)
     U, V = np.meshgrid(us, vs, indexing='ij')
     cu, su, cv, sv = np.cos(U), np.sin(U), np.cos(V), np.sin(V)
@@ -73,6 +80,7 @@ def box_open_top():  # unit box y in [0,1], x,z in [-.5,.5], no top
         keep.append(b[i:i+6])
     b = np.vstack(keep); b[:,1] += 0.5; return b
 def cylinder(n=48, caps=True):
+    n = _lp(n, LP_RING)
     a = np.linspace(0, 2*np.pi, n+1)
     V = []
     for i in range(n):
@@ -87,6 +95,7 @@ def cylinder(n=48, caps=True):
     return np.array(V, 'f4')
 def sphere(nu=24, nv=36): return superellipsoid(1, 1, nu, nv)
 def cone(n=48):  # apex at y=0, rim radius 1 at y=1 (inverted bowl), normals face inward/up
+    n = _lp(n, LP_RING)
     a = np.linspace(0, 2*np.pi, n+1); V = []
     for i in range(n):
         a0, a1 = a[i], a[i+1]
@@ -96,7 +105,10 @@ def cone(n=48):  # apex at y=0, rim radius 1 at y=1 (inverted bowl), normals fac
             V.append([r*math.cos(ang), y, r*math.sin(ang), *nn])
     return np.array(V, 'f4')
 def tube(path, r, n=20, closed=False):
-    path = np.asarray(path, float); m = len(path)
+    n = _lp(n, LP_TUBE)
+    path = np.asarray(path, float)
+    if LOWPOLY and len(path) > 16 and not closed: path = np.vstack([path[:-1:2], path[-1:]])   # chunkier bends
+    m = len(path)
     if closed: path = np.vstack([path, path[:1]]); m += 1
     tang = np.gradient(path, axis=0)
     if closed: tang[0] = tang[-1] = path[1]-path[-2]
@@ -145,7 +157,7 @@ in vec3 v_icol;
 #endif
 uniform vec3 u_col; uniform float u_alpha; uniform int u_mat; uniform float u_spec; uniform float u_shin;
 uniform vec3 u_eye; uniform vec3 u_ldir; uniform sampler2DShadow u_shadow; uniform vec3 u_bg;
-uniform float u_emis; uniform float u_fres; uniform vec2 u_fog;
+uniform float u_emis; uniform float u_fres; uniform vec2 u_fog; uniform int u_flat;
 uniform float u_cutx; uniform vec3 u_win; uniform float u_heat; uniform float u_press; uniform float u_frost;
 float hsh(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
 float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
@@ -180,6 +192,7 @@ void main(){
   if(v_wp.x > u_cutx) discard;
   vec3 n = normalize(v_n);
   vec3 v = normalize(u_eye - v_wp);
+  if(u_flat==1){ vec3 fn = normalize(cross(dFdx(v_wp), dFdy(v_wp))); if(dot(fn, n) < 0.0) fn = -fn; n = fn; }   // faceted low-poly
   if(u_mat==4){ vec3 dir=normalize(v_wp-u_eye); float h=clamp(dir.y*1.4+0.25,0.0,1.0);
     vec3 sk = mix(vec3(0.86,0.91,0.97), vec3(0.36,0.60,0.92), h); f = vec4(pow(sk,vec3(1.0/1.15)),1.0); return; }
   if(!gl_FrontFacing) n = -n;
@@ -230,6 +243,12 @@ void main(){
   vec3 h = normalize(L+v);
   float sp = pow(max(dot(n,h),0.0), u_shin)*u_spec;
   vec3 c = col*(amb + vec3(1.0,0.98,0.95)*0.50*diff*sh) + sp*sh*vec3(1.0);
+  if(u_flat==1){   // PS3-era lighting: darker cool ambient, hard warm key, glossy shine, rim light
+    amb = mix(vec3(0.30,0.33,0.40), vec3(0.50,0.55,0.62), hemi);
+    float sp3 = pow(max(dot(n,h),0.0), max(u_shin, 24.0))*(u_spec*1.1 + 0.05);
+    float rim = pow(1.0-max(dot(n,v),0.0), 2.5)*0.35*(0.4+0.6*hemi);
+    c = col*(amb + vec3(1.0,0.93,0.80)*0.75*diff*sh) + sp3*sh*vec3(1.0,0.97,0.9) + rim*vec3(0.75,0.85,1.0);
+  }
   c = mix(c, col, u_emis);
   float fr = pow(1.0-max(dot(n,v),0.0), 3.0);
   float a = clamp(u_alpha + extraA, 0.0, 1.0);
@@ -312,6 +331,7 @@ class Renderer:
         for p in (s.prog, s.iprog):
             p['u_vp'].write(VP.T.tobytes()); p['u_lvp'].write(LVP.T.tobytes()); p['u_eye'].value = tuple(eye)
             p['u_ldir'].value = tuple(ldir); p['u_shadow'].value = 0; p['u_bg'].value = tuple(bg); p['u_fog'].value = fog
+            p['u_flat'].value = 1 if LOWPOLY else 0
         def draw(it, prog=None):
             p = s.prog
             m = it['model'].astype('f4')
@@ -342,9 +362,40 @@ class Renderer:
         c.disable(moderngl.CULL_FACE); s.msfbo.depth_mask = True
         c.copy_framebuffer(s.fbo, s.msfbo)
         img = np.frombuffer(s.fbo.read(components=3), np.uint8).reshape(s.H, s.W, 3)[::-1]
-        return img
+        return ps3_grade(img) if LOWPOLY else img
     def project(s, p):
         v = s.VP @ np.array([*p, 1.0])
         if v[3] <= 0: return None
         n = v[:3]/v[3]
         return ((n[0]*0.5+0.5)*s.W, (1-(n[1]*0.5+0.5))*s.H)
+
+
+# ---------------- PS3 post grade (uint8 + OpenCV, cheap per frame) ----------------
+import cv2
+def _grade_lut():
+    x = np.arange(256)/255.0
+    s_ = 1/(1+np.exp(-(x-0.5)*7.0)); s_ = (s_-s_[0])/(s_[-1]-s_[0])                 # S-curve (punchy contrast)
+    y = (0.55*s_ + 0.45*x)**1.12
+    r = np.clip(y*1.04 + 0.01, 0, 1); g = np.clip(y*1.00, 0, 1); b = np.clip(y*0.93 + 0.05*(1-x), 0, 1)   # warm highs, teal-ish lows
+    return np.stack([(c*255).astype(np.uint8) for c in (r, g, b)], -1).reshape(256, 1, 3)
+_LUT = _grade_lut()
+_GRAIN = None
+def ps3_grade(img):
+    global _GRAIN
+    h, w = img.shape[:2]
+    im = cv2.LUT(np.ascontiguousarray(img), _LUT)
+    # slight desaturation (PS3 games were rarely fully saturated)
+    grey = cv2.cvtColor(cv2.cvtColor(im, cv2.COLOR_RGB2GRAY), cv2.COLOR_GRAY2RGB)
+    im = cv2.addWeighted(im, 0.85, grey, 0.15, 0)
+    # bloom: bright parts, blurred at quarter size, added back
+    q = cv2.resize(im, (w//4, h//4), interpolation=cv2.INTER_AREA)
+    br = cv2.subtract(q, (205, 205, 205, 0))
+    br = cv2.GaussianBlur(br, (0, 0), 12)
+    br = cv2.resize(br, (w, h), interpolation=cv2.INTER_LINEAR)
+    im = cv2.add(im, cv2.multiply(br, (1.6, 1.6, 1.6, 0)))
+    # light static grain (same pattern rolled each frame -> cheap)
+    if _GRAIN is None or _GRAIN.shape[:2] != (h, w):
+        _GRAIN = (np.random.default_rng(5).normal(0, 5, (h, w, 1)) + 128).clip(0, 255).astype(np.uint8).repeat(3, 2)
+    gr = np.roll(_GRAIN, (np.random.randint(0, h), np.random.randint(0, w)), (0, 1))
+    im = cv2.addWeighted(im, 1.0, gr, 0.35, -128*0.35)
+    return im

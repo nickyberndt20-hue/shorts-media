@@ -131,6 +131,9 @@ for m in MEMES:
 import memeplan                                                      # Wojak verdict card (PIPELINE.md 2f): two booms, left face then right face
 if getattr(memeplan, 'VERDICT', None):
     add(memeplan.VERDICT[0], meme_boom(True), 1.0); add(memeplan.VERDICT[0] + 0.3, meme_boom(False), 0.9)
+gags_ = getattr(memeplan, 'GAGS', [])                               # comedy gag sounds (PIPELINE.md 2e)
+if gags_:
+    import sys; sys.path.insert(0, '/home/claude/shorts-media/assets/memes'); import gags; gags.sfx(add, SR, gags_, meme_boom)
 mix =voice*1.0 + music*0.50 + sfx*0.30   # music raised 0.30 -> 0.50 (owner request 2026-12-03)
 print('rms voice', np.sqrt(np.mean(voice**2)), 'music', np.sqrt(np.mean((music*0.50)**2)), 'sfx', np.sqrt(np.mean((sfx*0.30)**2)))
 stt = np.stack([mix, mix], 1)
