@@ -27,11 +27,11 @@ import numpy as np, cv2
 HERE = os.path.dirname(os.path.abspath(__file__))
 FPS = 30
 W, H = 1080, 1920
-BOX = 330                                  # max size of a face on screen
-CW = CH = 560                              # overlay canvas (room for pop/shake)
-POS = {'left': (-10, 1230), 'top': (-10, 170), 'center': (190, 560), 'right': (530, 1230), 'topright': (530, 170)}   # top-left of canvas in the 1080x1920 frame
-SCALE = {'left': 1.0, 'top': 1.0, 'center': 1.75, 'right': 1.0, 'topright': 1.0}                  # 'center' = big punch in the middle
-CANVAS = {'left': 560, 'top': 560, 'center': 700, 'right': 560, 'topright': 560}
+BOX = 430                                  # max size of a face on screen (bigger since 2026-12-14: wojaks more in the foreground)
+CW = CH = 640                              # overlay canvas (room for pop/shake)
+POS = {'left': (-40, 1300), 'top': (-40, 150), 'center': (160, 520), 'right': (480, 1300), 'topright': (480, 150)}   # top-left of canvas in the 1080x1920 frame
+SCALE = {'left': 1.0, 'top': 1.0, 'center': 1.45, 'right': 1.0, 'topright': 1.0}                  # 'center' = big punch in the middle
+CANVAS = {'left': 640, 'top': 640, 'center': 760, 'right': 640, 'topright': 640}
 LIB = json.load(open(os.path.join(HERE, 'lib', 'lib.json'))) if os.path.exists(os.path.join(HERE, 'lib', 'lib.json')) else {}
 NAMES = list(LIB) + ['soy_shock', 'soy_cry', 'chad', 'brainlet', 'bigbrain', 'feels', 'doomer', 'bloomer', 'smug', 'angry', 'lion',
          'dog', 'chains', 'thinking', 'cool', 'insane', 'npc', 'cope', 'smirk', 'stare', 'scheme']
@@ -43,7 +43,7 @@ def sticker(name, k=1.0, label=None):
     im = cv2.imread(f, cv2.IMREAD_UNCHANGED)
     if im.shape[2] == 3: im = cv2.cvtColor(im, cv2.COLOR_BGR2BGRA)
     ys, xs = np.nonzero(im[:, :, 3] > 20); im = im[ys.min():ys.max()+1, xs.min():xs.max()+1]   # tight crop
-    h, w = im.shape[:2]; s = min(BOX * 0.9 * k / np.sqrt(w * h), 420 * k / max(w, h)); im = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
+    h, w = im.shape[:2]; s = min(BOX * 0.9 * k / np.sqrt(w * h), 520 * k / max(w, h)); im = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
     b = 10; im = cv2.copyMakeBorder(im, b, b, b, b, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))
     a = im[:, :, 3]
     edge = cv2.GaussianBlur(cv2.dilate(a, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (15, 15))), (3, 3), 0)
@@ -72,7 +72,7 @@ def _tag(st, text):
 def make(events, dur, out='memes.mov'):
     ev = []
     for e in events:
-        t0, name = e[0], e[1]; d = e[2] if len(e) > 2 else 1.3; pos = e[3] if len(e) > 3 else 'left'
+        t0, name = e[0], e[1]; d = e[2] if len(e) > 2 else 1.9; pos = e[3] if len(e) > 3 else 'left'
         if name not in NAMES: sys.exit(f'unknown meme {name}; use one of {NAMES}')
         if pos == 'center' and len(e) < 3: d = 0.8
         lab = e[4] if len(e) > 4 else None
@@ -89,22 +89,27 @@ def make(events, dur, out='memes.mov'):
             for t0, t1, st, ps in ev:
                 if ps != pos or not (t0 <= t < t1): continue
                 k = t - t0; left = t1 - t
-                if k < 0.12: sc = 0.2 + 0.95 * (1 - (1 - k / 0.12) ** 3)          # pop up to 115 %
-                elif k < 0.2: sc = 1.15 - 0.15 * (k - 0.12) / 0.08                # settle to 100 %
-                else: sc = 1.0 + 0.02 * np.sin(k * 9)
-                if left < 0.12: sc *= max(0.05, left / 0.12)
-                ang = (14 * np.exp(-k * 6) * np.sin(k * 40)) + 3 * np.sin(k * 3)   # snap-wobble, then slight sway
-                sh = 10 * np.exp(-k * 8) * np.sin(k * 55)                          # little impact shake
+                big = pos == 'center'
+                # calmer motion (owner 2026-12-14: more foreground, not annoying): quick soft pop, gentle breathing, slide-out
+                if k < 0.14: sc = 0.55 + 0.51 * (1 - (1 - k / 0.14) ** 3)         # pop up to 106 %
+                elif k < 0.3: sc = 1.06 - 0.06 * (k - 0.14) / 0.16               # settle to 100 %
+                else: sc = 1.0 + 0.012 * np.sin(k * 4.5)                          # slow breathing
+                fade = min(1.0, k / 0.08, left / 0.18)
+                drop = 0.0 if left >= 0.18 else (1 - left / 0.18) ** 2 * 90       # slides down on exit
+                if pos in ('top', 'topright'): drop = -drop
+                ang = (6 if big else 4) * np.exp(-k * 7) * np.sin(k * 30) + 1.5 * np.sin(k * 2.2)
+                sh = (10 * np.exp(-k * 8) * np.sin(k * 55)) if big else 0.0      # shake only for the big centre punch
                 h, w = st.shape[:2]
                 M = cv2.getRotationMatrix2D((w / 2, h / 2), ang, sc)
-                M[0, 2] += CW / 2 - w / 2 + sh; M[1, 2] += CH / 2 - h / 2
+                M[0, 2] += CW / 2 - w / 2 + sh; M[1, 2] += CH / 2 - h / 2 + drop
                 frame = np.zeros((CH, CW, 4), np.uint8)
                 shadow = cv2.warpAffine(cv2.GaussianBlur(st[:, :, 3], (0, 0), 8), M + np.array([[0, 0, 7], [0, 0, 11]]), (CW, CH))
-                frame[:, :, 3] = (shadow * 0.45).astype(np.uint8)
+                frame[:, :, 3] = (shadow * 0.55).astype(np.uint8)
                 c = cv2.warpAffine(st, M, (CW, CH))
                 a = c[:, :, 3:4].astype(np.float32) / 255
                 frame[:, :, :3] = (c[:, :, :3] * a).astype(np.uint8)
                 frame[:, :, 3] = np.maximum(frame[:, :, 3], c[:, :, 3])
+                if fade < 1: frame = (frame.astype(np.float32) * fade).astype(np.uint8)
             p.stdin.write(frame.tobytes())
         p.stdin.close(); p.wait()
         if p.returncode: sys.exit('meme render failed')
