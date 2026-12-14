@@ -222,8 +222,11 @@ The memes (3.7b) are the channel's comedy engine. Every video:
 - **Pills may use meme words** for 1–2 beats: "BRO WHAT", "NAH", "IT GOT WORSE", "THEY KNEW" (still max 3 words, plain words).
 - **Sync the 3D figures with the meme**: when a meme pops, the figure on screen reacts too (head snap, jaw drop / shrug, quick lean back) — a 0.3 s exaggerated move.
 - **Contrast is the joke**: serious narration → absurd meme reaction → straight back to the facts. Never two memes (or meme + gag) within 1.2 s.
-- **Wojak story cast (owner upload 2026-12-14):** ~120 extra wojaks in `assets/memes/lib/` (names + what each fits: `lib/lib.json`;
-  rage_*, soy_*, chad_*, brainlet_*, wj_*, cry_*, big_*, npc_*, grug*, boomer*, zoomer*, craig*, alien, cat, dog2, buff, astronaut).
+- **Wojak story cast (owner uploads 2026-12-14):** ~640 extra wojaks (owner: use ALL of them, pick freely from the whole library) in `assets/memes/lib/` (names + what each fits: `lib/lib.json`;
+  hand-named: rage_*, soy_*, chad_*, brainlet_*, wj_*, cry_*, big_*, npc_*, grug*, boomer*, zoomer*, craig*, hist_*, alien, cat, dog2, buff, astronaut;
+  auto-named by folder: doomer_*, mask_*, fem_*, char_*, tpl_* (templates), fant_* (fantasy characters), wj_supernat_*, wj_wojaks_* (with backgrounds)).
+  Search lib.json for a fitting face (`grep -i pirate assets/memes/lib/lib.json`) and vary faces between videos — don't always use the same 20.
+  Faces marked "respectful character" in lib.json only represent people of that region/era, never as the joke.
   Every video uses **at least 4 library faces** and casts **2–3 story characters**: a wojak that plays a person/group in the story, shown with a
   name tag when they first appear — 5th item: `(t, 'wj_doctor', 2.4, 'right', '1890 DOCTOR')`, `(t, 'rage_boardroom', 2.4, 'right', 'THE COMPANY')`,
   `(t, 'grug_chad', 2.4, 'left', 'ROMAN BUILDER')`, `(t, 'soy_tv', 2.0, 'right', 'CUSTOMERS')`. Tags: generic roles, max 14 characters, no real
