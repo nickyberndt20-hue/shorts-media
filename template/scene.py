@@ -25,6 +25,36 @@ H = 60.0; SEG = 2.0; NSEG = int(H/SEG)
 BALL_Y, BALL_R = 52.5, 2.4; CEIL_Y = 58.6; DECK_Y = 48.6
 NAMES = ['hook', 'sway', 'seasick', 'stiffer', 'notreally', 'heavy', 'wild', 'ball', 'fight', 'dangerous', 'absorbers', 'calm', 'taipei', 'end']
 SHOT_T = [0.0] + [st(i) - 0.08 for i in range(1, len(NAMES))] + [DUR]
+
+# --- J-cuts (owner request 2026-12-14, PIPELINE.md 2h) ---------------------------------------------
+# The voice of the next sentence starts BEFORE the picture cuts to its shot, so every cut feels "pulled"
+# by the story instead of a hard reset. Only cuts at sentence starts move; mid-sentence cuts stay as they are.
+JCUT = 0.28            # how long the next sentence's audio leads the picture (s); 0 = J-cuts off
+JCUT_HARD = ('nope', 'wait', 'exactly', 'bro', 'nah')   # sentences starting with a punch word keep a hard cut ON the word
+JCUT_SKIP = set()      # extra sentence indices that should keep a hard cut
+JCUT_MIN_SHOT = 0.45   # never make a shot shorter than this
+def apply_jcuts(names, times):
+    """times = shot start times + [DUR] (sorted). Returns (new times, J windows [(voice start, picture cut)])."""
+    times = list(times); win = []
+    if JCUT <= 0: return times, win
+    for k in range(1, len(names)):
+        t = times[k]
+        i = next((i for i in range(1, len(SENTS)) if abs(t - st(i)) < 0.15), None)
+        if i is None or i in JCUT_SKIP: continue
+        first = next((w['w'] for w in WORDS if w['s'] == i), '').strip(".,?!:'\"…").lower()
+        if first in JCUT_HARD: continue
+        new = min(st(i) + JCUT, times[k+1] - JCUT_MIN_SHOT)
+        if new <= t + 0.05: continue
+        win.append((t, new)); times[k] = new
+    return times, win
+SHOT_T, JWIN = apply_jcuts(NAMES, SHOT_T)
+def vis(t):
+    """Map a word time to the moment its picture is on screen (inside a J window -> the cut). Use for things
+    that belong to the NEW shot: anchored labels, impacts/shake, flashes. Captions + SFX stay on the voice."""
+    for a, b in JWIN:
+        if a <= t < b: return b
+    return t
+
 def shot_of(t):
     k = 0
     for i in range(len(NAMES)):
@@ -295,7 +325,7 @@ def camera(t):
     f *= 1 + 0.14*(1 - ease((t - a)/0.28))
     sh = 0.0; kick = 0.0
     for (ti, s_) in IMPACTS:
-        d = t - ti
+        d = t - vis(ti)   # J-cut: shake hits when the new shot is on screen
         if 0 <= d < 0.45: sh = max(sh, 0.12*s_*(1 - d/0.45)); kick = max(kick, 0.07*s_*math.exp(-d*9))
     f *= 1 - kick
     scale = 1.0 if n not in ('sway', 'stiffer', 'heavy', 'calm', 'wild', 'notreally') else 4.0

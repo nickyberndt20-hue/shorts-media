@@ -296,6 +296,20 @@ Bartsch & Hartmann 2015), humour (McGraw & Warren benign violation), film pacing
 Meaning beat · Shot-length plan (short/long pattern). Log "2g: yes" in performance.md; after 6 judged 2g videos compare TikTok average watch time and
 YouTube views with the last 6 pre-2g videos and write the result in Learnings (keep only what our own numbers support).
 
+### 2h. J-cuts (owner request, 2026-12-14) — every video; adds to 2c/2f/2g
+The voice of the next sentence starts ~0.28 s BEFORE the picture cuts to its shot (J-cut). The story pulls the viewer over the cut
+instead of every sentence feeling like a hard reset, which keeps people watching. Built into `template/scene.py`:
+- After building `SHOT_T` (incl. any mid-sentence EXTRA cuts), ALWAYS run `SHOT_T, JWIN = apply_jcuts(NAMES, SHOT_T)` and keep `vis()`.
+  Copy the whole J-cut block from the template if you start from an older video. `JCUT = 0.28` (0.2–0.35 is fine; 0 = off).
+- Only cuts at sentence starts move; mid-sentence cuts stay on their word. Shot 0 (hook, 0.0 s) is never moved.
+- **Hard cuts stay** on punch sentences ("Nope.", "Wait.", "Exactly.", "Bro…", "Nah" — `JCUT_HARD`): the cut lands ON the word as a pattern
+  interrupt. Add more sentence indices to `JCUT_SKIP` if a beat needs a hard cut (e.g. the scandal reveal or the 'center' meme punch).
+- Captions, pills on screen (`BIG`), memes and pops stay on the voice. Things that belong to the NEW shot use `vis(t)` automatically in the
+  template: anchored labels `L(...)`, IMPACTS shake/flash + boom SFX, GLITCH + scratch SFX; the whoosh follows the picture cut.
+  If you time a 3D event (object appears, figure reacts) to the first word of a J-cut sentence, wrap the time in `vis()`.
+- Check one still inside a J window (e.g. `st(i) + 0.15`): old shot + new sentence's caption, nothing that belongs to the new shot yet.
+- Log "J-cuts: yes" in performance.md; after 6 judged videos compare TikTok average watch time with the 6 before and note it in Learnings.
+
 ## 2d. Title test (owner request, 2026-12-03)
 Every title (YouTube + TikTok, max 70 chars) uses one of these styles; log it in a "Title style" column in performance.md:
 - **question** — "Why doesn't this tower fall over?"
@@ -310,7 +324,7 @@ The title must still be honest (1c) and match the video's hook.
 mkdir -p videos/<YYYY-MM-DD>_<HHMM>_<slug> && cp template/*.py videos/<...>/ && cd videos/<...>
 ```
 1. `tts.py`: replace the `S = [...]` list with the script, run `python3 tts.py` → `voice.wav`, `timing.json` (prints sentence times).
-2. `scene.py`: rewrite for the new topic. Keep the framework from the template (`wt()`, `NAMES` one shot per sentence, `SHOT_T`, `shot_of`, `camera()` with punch-in + impact shake, `IMPACTS`, `GLITCH`, `SHADOW`, `scene_items`, `particles`, `arrows`, `anchors`).
+2. `scene.py`: rewrite for the new topic. Keep the framework from the template (`wt()`, `NAMES` one shot per sentence, `SHOT_T` + `apply_jcuts`/`vis` (2h), `shot_of`, `camera()` with punch-in + impact shake, `IMPACTS`, `GLITCH`, `SHADOW`, `scene_items`, `particles`, `arrows`, `anchors`).
    Look at `template/scene.py` (skyscraper) and `examples/rail/scene.py` (rail) for patterns. Materials in `gl3d.py`:
    `mat=1` tiles, `2` hull panel with heatmap, `3` frosted glass, `4` sky dome, `5` gravel, `6` glass facade windows; `alpha<1` = transparent (use `order`).
 3. `overlay.py`: rewrite the `LABELS` list (anchored pills `L(...)` and big centre pills `BIG(...)` timed to words via `wt(sentence, word)`).

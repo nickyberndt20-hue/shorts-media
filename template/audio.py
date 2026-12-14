@@ -92,9 +92,10 @@ def groan(d=1.2):
 for s_ in sc.SHOTS[1:]: add(s_['t0'] - 0.18, whoosh(), 0.6)
 for lb in ov.LABELS:
     if 'CLACK' not in lb['text']: add(lb['t0'], pop(), 0.9 if lb.get('big') else 0.6)
+V = getattr(sc, 'vis', lambda x: x)   # J-cuts: hits + glitch scratch land with the picture, voice leads
 for (ti, s_) in sc.IMPACTS:
-    if abs(ti - sc.T_BALL - 0.2) > 0.05: add(ti, boom(s_), 0.8)
-for ti in sc.GLITCH: add(ti, scratch(), 1.0)
+    if abs(ti - sc.T_BALL - 0.2) > 0.05: add(V(ti), boom(s_), 0.8)
+for ti in sc.GLITCH: add(V(ti), scratch(), 1.0)
 ctrl = np.arange(0, DUR, 1/100)
 wd = np.array([1.0 if sc.shot_of(x)[1] in ('sway', 'stiffer', 'notreally', 'heavy', 'calm', 'wild') else 0.35 for x in ctrl]); wd = np.convolve(wd, np.ones(30)/30, 'same')
 gust = 0.6 + 0.4*np.sin(2*np.pi*0.3*t)

@@ -106,9 +106,11 @@ def pill(img, x, y, text, dot, a, s_, big=False):
 def draw_labels(img, t, r):
     anc = sc.anchors(t)
     d = ImageDraw.Draw(img)
+    V = getattr(sc, 'vis', lambda x: x)
     for lb in LABELS:
-        if not (lb['t0'] <= t < lb['t1']): continue
-        age = t-lb['t0']; rem = lb['t1']-t
+        t0 = lb['t0'] if lb['screen'] else V(lb['t0'])   # J-cut: anchored labels wait for their shot
+        if not (t0 <= t < lb['t1']): continue
+        age = t-t0; rem = lb['t1']-t
         a = min(1, age/0.12, rem/0.15)
         u = min(1, age/0.28)
         s_ = 1 + 0.18*math.sin(u*math.pi)*(1-u) if u < 1 else 1
@@ -155,11 +157,12 @@ def draw_arrows(img, t, r):
 
 def compose(frame, t, r):
     ff = frame.astype('f4')*VIG
+    V = getattr(sc, 'vis', lambda x: x)   # J-cuts: flashes/glitches land on the new shot
     for (ti, s_) in sc.IMPACTS:
-        d = t - ti
+        d = t - V(ti)
         if 0 <= d < 0.14 and s_ >= 0.8: ff = ff + (255 - ff)*0.55*s_*(1 - d/0.14)
     for ti in sc.GLITCH:
-        d = t - ti
+        d = t - V(ti)
         if 0 <= d < 0.28:
             k = int(22*(1 - d/0.28)) + 2
             ff[:, :, 0] = np.roll(ff[:, :, 0], k, axis=1); ff[:, :, 2] = np.roll(ff[:, :, 2], -k, axis=1)
