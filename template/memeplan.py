@@ -11,3 +11,6 @@ MEMES = []   # e.g. [(wt(1, 2), 'brainlet'), (wt(5, 0), 'feels'), (wt(9, 0), 'so
 # Comedy gags (owner request 2026-12-14, PIPELINE.md 2e + assets/memes/gags.py): 3-4 per video, between the memes.
 #   (t, 'circle', '<anchor>' or (x, y)) red circle + arrow · (t, 'zoom', (x, y)) dramatic snap zoom · (t, 'text', 'BRUH' / '💀' / '😭' / '🤡')
 GAGS = []   # e.g. [(wt(3, 'tiny'), 'circle', 'ball'), (wt(7, 'bro'), 'text', 'BRUH'), (wt(9, 'right'), 'zoom', (540, 900))]
+# Real historical images (PIPELINE.md 2k): public-domain photos / old ads only, sources in sources.md
+#   (t, duration, 'media/<file>.jpg', '1898 AD'[, (x, y)])
+PHOTOS = []

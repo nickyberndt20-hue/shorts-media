@@ -131,6 +131,8 @@ for m in MEMES:
 import memeplan                                                      # Wojak verdict card (PIPELINE.md 2f): two booms, left face then right face
 if getattr(memeplan, 'VERDICT', None):
     add(memeplan.VERDICT[0], meme_boom(True), 1.0); add(memeplan.VERDICT[0] + 0.3, meme_boom(False), 0.9)
+if getattr(memeplan, 'PHOTOS', []):                                # real historical images (PIPELINE.md 2k)
+    import sys; sys.path.insert(0, '/home/claude/shorts-media/assets/archive'); import archive; archive.sfx(add, SR, memeplan.PHOTOS)
 gags_ = getattr(memeplan, 'GAGS', [])                               # comedy gag sounds (PIPELINE.md 2e)
 if gags_:
     import sys; sys.path.insert(0, '/home/claude/shorts-media/assets/memes'); import gags; gags.sfx(add, SR, gags_, meme_boom)

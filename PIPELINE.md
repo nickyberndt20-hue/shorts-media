@@ -368,6 +368,24 @@ cone and tube is built with few segments (`LP_ROUND`, `LP_RING`, `LP_TUBE`), the
 - Keep colours a bit stronger than before (the grade desaturates ~15 %). If a still looks washed out or a facet burns white, lower that item's `spec`.
 - Log "Look: lowpoly-ps3" in performance.md; after 6 judged videos compare with the 6 before and note it in Learnings.
 
+### 2k. REAL HISTORICAL IMAGES (owner request, 2026-12-14) — history videos, 1–3 per video
+Real photos, old ads, posters, newspaper pages and paintings make history Shorts more believable ("documents show…"). Built in:
+`assets/archive/archive.py` drops the image in like a printed archive photo (paper border, tilt, slow zoom, year tag, paper-slap sound).
+- In memeplan.py: `PHOTOS = [(wt(4, 'bayer'), 1.8, 'media/heroin_ad_1900.jpg', '1900 AD')]` (optional 5th item = centre (x, y), default (540, 800)).
+  1–3 per video, 1.4–2.2 s each, on the beat where the "proof" lands (the old ad, the real product, the newspaper headline, the real place).
+- **Licence — only public domain:** Wikimedia Commons files marked "Public domain" / PD-old / PD-US-expired, Library of Congress items marked
+  "No known restrictions", or anything published before 1929. No stock photos, no "free" images from random sites, no CC-BY-SA unless the
+  description credits it exactly. Save the image as `media/<name>.jpg` and write `sources.md` in the video folder (file, source page URL, licence).
+  YouTube description + TikTok text add one line: "Images: <source>, public domain."
+- **Content:** objects, ads, packaging, documents, buildings, maps, period photos of everyday life. Historical people only in old (pre-1929)
+  public-domain photos, never living people, never victims, injuries, corpses, war atrocities or medical horror — those beats stay without images.
+  Real brand names/logos are fine here ONLY when they are part of the historical document the story is about (e.g. a 1900 Heroin ad).
+- Finding images: web search (e.g. `site:commons.wikimedia.org "<topic>" 1900 advertisement`), open the file page, check the licence box, then
+  download the original file into media/ (send a normal User-Agent; if a site refuses or rate-limits, try once more after the wait, then skip
+  images for this video and say so in the report — never take an image whose licence you could not confirm).
+- Layout: while a photo is on screen, no BIG pill or anchored label (the photo covers y ≈ 350–1250); memes stay in the corners.
+- Check one still per photo (readable, not stretched). Log "Photos: n" in performance.md and compare after 6 judged videos.
+
 ## 2d. Title test (owner request, 2026-12-03)
 Every title (YouTube + TikTok, max 70 chars) uses one of these styles; log it in a "Title style" column in performance.md:
 - **question** — "Why doesn't this tower fall over?"

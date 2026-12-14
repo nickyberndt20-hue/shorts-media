@@ -63,6 +63,8 @@ st, en = sc.st, sc.en
 import sys as _sys; _sys.path.insert(0, '/home/claude/shorts-media/assets/brand'); import brand
 _sys.path.insert(0, '/home/claude/shorts-media/assets/memes'); import gags
 import memeplan; GAGS = getattr(memeplan, 'GAGS', [])   # comedy gags (PIPELINE.md 2e)
+_sys.path.insert(0, '/home/claude/shorts-media/assets/archive'); import archive
+PHOTOS = getattr(memeplan, 'PHOTOS', [])   # real historical images (PIPELINE.md 2k)
 BRAND_TOPIC = 'SKYSCRAPERS'
 def BIG(text, t0, t1, dot, y=520): d = L(text, t0, t1, None, dot, screen=(540, y)); d['big'] = True; return d
 LABELS = [
@@ -182,6 +184,7 @@ def compose(frame, t, r):
     img = Image.fromarray(f).convert('RGBA')
     draw_arrows(img, t, r)
     draw_labels(img, t, r)
+    if PHOTOS: archive.draw(img, t, PHOTOS)
     if GAGS: gags.draw(img, t, GAGS, r.project, sc.anchors(t))
     if BRAND_TOPIC: brand.draw(img, t, sc, BRAND_TOPIC)
     draw_caption(img, t)
