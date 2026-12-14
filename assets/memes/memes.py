@@ -72,7 +72,7 @@ def _tag(st, text):
 def make(events, dur, out='memes.mov'):
     ev = []
     for e in events:
-        t0, name = e[0], e[1]; d = e[2] if len(e) > 2 else 1.9; pos = e[3] if len(e) > 3 else 'left'
+        t0, name = e[0], e[1]; d = e[2] if len(e) > 2 else 1.6; pos = e[3] if len(e) > 3 else 'left'
         if name not in NAMES: sys.exit(f'unknown meme {name}; use one of {NAMES}')
         if pos == 'center' and len(e) < 3: d = 0.8
         lab = e[4] if len(e) > 4 else None
@@ -90,15 +90,15 @@ def make(events, dur, out='memes.mov'):
                 if ps != pos or not (t0 <= t < t1): continue
                 k = t - t0; left = t1 - t
                 big = pos == 'center'
-                # calmer motion (owner 2026-12-14: more foreground, not annoying): quick soft pop, gentle breathing, slide-out
-                if k < 0.14: sc = 0.55 + 0.51 * (1 - (1 - k / 0.14) ** 3)         # pop up to 106 %
-                elif k < 0.3: sc = 1.06 - 0.06 * (k - 0.14) / 0.16               # settle to 100 %
-                else: sc = 1.0 + 0.012 * np.sin(k * 4.5)                          # slow breathing
+                # punchy pop again (owner 2026-12-14: "they weren't annoying"), keeps the bigger size + slide-out
+                if k < 0.12: sc = 0.2 + 0.95 * (1 - (1 - k / 0.12) ** 3)          # pop up to 115 %
+                elif k < 0.2: sc = 1.15 - 0.15 * (k - 0.12) / 0.08                # settle to 100 %
+                else: sc = 1.0 + 0.02 * np.sin(k * 9)
                 fade = min(1.0, k / 0.08, left / 0.18)
                 drop = 0.0 if left >= 0.18 else (1 - left / 0.18) ** 2 * 90       # slides down on exit
                 if pos in ('top', 'topright'): drop = -drop
-                ang = (6 if big else 4) * np.exp(-k * 7) * np.sin(k * 30) + 1.5 * np.sin(k * 2.2)
-                sh = (10 * np.exp(-k * 8) * np.sin(k * 55)) if big else 0.0      # shake only for the big centre punch
+                ang = 14 * np.exp(-k * 6) * np.sin(k * 40) + 3 * np.sin(k * 3)       # snap-wobble, then slight sway
+                sh = 10 * np.exp(-k * 8) * np.sin(k * 55)                          # little impact shake
                 h, w = st.shape[:2]
                 M = cv2.getRotationMatrix2D((w / 2, h / 2), ang, sc)
                 M[0, 2] += CW / 2 - w / 2 + sh; M[1, 2] += CH / 2 - h / 2 + drop

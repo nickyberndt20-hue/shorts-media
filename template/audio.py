@@ -124,7 +124,7 @@ def meme_boom(big=False):
     return (body + click)*(1.3 if big else 1.0)
 for m in MEMES:
     big = len(m) > 3 and m[3] == 'center'
-    add(m[0], meme_boom(big), 1.0 if big else 0.5)   # softer boom for normal memes (not annoying)
+    add(m[0], meme_boom(big), 1.0)
     if big:                                                          # comedic beat: music drops out under the punch
         dip = np.ones(N); a, b = int((m[0]-0.05)*SR), int((m[0] + (m[2] if len(m) > 2 else 0.8))*SR)
         dip[max(0, a):min(N, b)] = 0.15; music = music*np.convolve(dip, np.ones(800)/800, 'same')

@@ -214,16 +214,15 @@ No rule guarantees a viral video; these raise the odds. Keep measuring (1a) and 
 
 ### 2e. Meme comedy — make every video more entertaining (owner request, 2026-12-10) — wins over 2b where stricter
 The memes (3.7b) are the channel's comedy engine. Every video:
-- **7–9 memes** (2026-12-14: owner wants the wojaks MORE IN THE FOREGROUND but NOT ANNOYING — they are now bigger, stay ~1.9 s, pop in calmly,
-  slide out, and the boom is softer except for the centre punch), spread over the whole video. **Never two memes on screen at once**
-  (except the 0.8 s centre punch over a story character), **alternate left/right**, story characters 2.0–2.8 s (first one inside the first 3 s, e.g. `npc`/`brainlet` on the myth or `stare` on the weird hook fact).
+- **8–10 memes** (2026-12-14: owner wants the wojaks big and in the foreground; the punchy pop + full boom stay — "they weren't annoying"),
+  spread over the whole video, ~1.6 s each, alternate left/right, story characters 2.0–2.8 s (first one inside the first 3 s, e.g. `npc`/`brainlet` on the myth or `stare` on the weird hook fact).
 - **1–2 big 'center' punches** (`(t, face, 0.8, 'center')`, at least 6 s apart) on the biggest moments — usually "Wait… right?" (`soy_shock`) or the scandal reveal (`soy_cry`/`insane`).
   Right before it, leave a **0.35 s comedic pause** (silence in the voice: split the sentence in tts.py or add a gap) so the punch lands.
 - **One meme-speak joke line** in the script, short and clean, still true: "Bro really thought paint was safe.", "Victorians be like: more green!",
   "POV: you're a doctor in 1890.", "Nah, they doubled down." **2 per video** (2026-12-14), never mocking real victims or any group.
 - **Pills may use meme words** for 1–2 beats: "BRO WHAT", "NAH", "IT GOT WORSE", "THEY KNEW" (still max 3 words, plain words).
 - **Sync the 3D figures with the meme**: when a meme pops, the figure on screen reacts too (head snap, jaw drop / shrug, quick lean back) — a 0.3 s exaggerated move.
-- **Contrast is the joke**: serious narration → absurd meme reaction → straight back to the facts. Never two memes (or meme + gag) start within 1.5 s.
+- **Contrast is the joke**: serious narration → absurd meme reaction → straight back to the facts. Never two memes (or meme + gag) start within 1.2 s.
 - **Wojak story cast (owner uploads 2026-12-14):** ~640 extra wojaks (owner: use ALL of them, pick freely from the whole library) in `assets/memes/lib/` (names + what each fits: `lib/lib.json`;
   hand-named: rage_*, soy_*, chad_*, brainlet_*, wj_*, cry_*, big_*, npc_*, grug*, boomer*, zoomer*, craig*, hist_*, alien, cat, dog2, buff, astronaut;
   auto-named by folder: doomer_*, mask_*, fem_*, char_*, tpl_* (templates), fant_* (fantasy characters), wj_supernat_*, wj_wojaks_* (with backgrounds)).
