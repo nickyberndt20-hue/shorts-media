@@ -2,7 +2,7 @@
 printed photo — white paper border, slight tilt, slow zoom (Ken Burns), year tag, "thud" sound.
 
 Use in the video's memeplan.py:
-    PHOTOS = [(t, dur, 'media/<file>.jpg', '1898 AD', (x, y))]   # (x, y) optional centre, default (540, 760)
+    PHOTOS = [(t, dur, 'media/<file>.jpg', '1898 AD', (x, y))]   # (x, y) optional centre, default (540, 690)
 Files live in the video folder (media/ is git-ignored); list every file + its source page + licence in sources.md
 in the video folder and in the YouTube description ("Images: Wikimedia Commons / Library of Congress, public domain").
 overlay.py draws them (draw(img, t, PHOTOS)); audio.py adds the sound (sfx(add, SR, PHOTOS)).
@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 W, H = 1080, 1920
 F_TAG = ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf', 46)
-MAXW, MAXH = 820, 860
+MAXW, MAXH = 800, 820
 _CACHE = {}
 
 
@@ -44,7 +44,7 @@ def _tag(text):
 def draw(img, t, photos):
     for i, ph in enumerate(photos):
         t0, dur, path, tag = ph[:4]
-        cx, cy = ph[4] if len(ph) > 4 else (540, 800)
+        cx, cy = ph[4] if len(ph) > 4 else (540, 690)
         if not (t0 <= t < t0 + dur) or not os.path.exists(path): continue
         age, left = t - t0, t0 + dur - t
         card = _card(path)
@@ -62,7 +62,7 @@ def draw(img, t, photos):
         if tag and age > 0.12:
             tg = _tag(tag)
             if a < 1: tg.putalpha(tg.split()[3].point(lambda v: int(v * a)))
-            img.alpha_composite(tg, (int(cx - lay.width / 2 + 30), int(y + lay.height / 2 - tg.height - 10)))
+            img.alpha_composite(tg, (int(cx - lay.width / 2 + 20), int(y - lay.height / 2 - tg.height // 2)))   # tag on the top edge, clear of captions
 
 
 def sfx(add, SR, photos):
