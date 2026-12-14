@@ -230,7 +230,10 @@ The memes (3.7b) are the channel's comedy engine. Every video:
   people's names, no brand names. When the same character comes back, use their face again with a fitting reaction from the same family
   (e.g. the company: `rage_boardroom` → `rage_ceo_cry` when caught) — story characters are the exception to "no face twice".
   New positions: `'right'` (bottom-right) and `'topright'`; keep the subject and labels out of that area while it is on screen.
-  Old-time people → `grug*` (stone age/ancient), `chad_roman`, `big_athens`, `wj_doctor`, `boomer*` (1950s), `craig` (workers);
+  Old-time people → `hist_*` characters (2nd owner upload): `hist_spartan`, `hist_king` (ancient), `hist_knight`, `hist_knight_armor`,
+  `hist_guard`, `hist_soldier`, `hist_monk`, `hist_farmer` (medieval), `hist_renaissance` (1500s), `hist_pirate`, `hist_pirate2`, `hist_1700s`,
+  `hist_aristocrat` (rich/nobles/factory owners), `hist_oldman`, `hist_cowboy` (1800s); plus `grug*` (stone age), `chad_roman`, `big_athens`,
+  `wj_doctor`, `boomer*` (1950s), `craig` (workers); reactions `wj_toldyou`, `wj_sweat`, `wj_happysad`, `wj_punch`;
   myth believers → `npc_*`, `brainlet_*`, `soy_*`; investigations → `wj_detective`. Count them in the 8–10 memes.
 - **Comedy gags (2026-12-14): 3–4 per video** in `GAGS` in memeplan.py (`assets/memes/gags.py`, sounds added automatically), mixed with the memes:
   `(t, 'circle', '<anchor>')` red circle + arrow on the silly detail ("look at this tiny thing") · `(t, 'zoom', (x, y))` dramatic snap zoom on the
