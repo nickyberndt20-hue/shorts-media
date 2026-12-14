@@ -14,10 +14,14 @@ Faces (assets/memes/<name>.png) and what they are for:
   cope       – people pretending it's fine ("it's totally safe!")            smirk     – "they knew…" knowing look, little sneaky detail
   stare      – weird unsettling fact, "wait, what?"                          scheme    – the evil plan / company plotting
 
+Library (owner upload 2026-12-14): ~120 more wojaks in lib/ — names + what each fits in lib/lib.json
+(rage_*, soy_*, chad_*, brainlet_*, wj_*, cry_*, big_*, npc_*, grug*, boomer*, zoomer*, craig*, alien, cat, dog2, buff, astronaut).
+Story characters: a 5th item = name tag under the face, e.g. (t, 'wj_doctor', 2.4, 'right', '1890 DOCTOR') — the wojak plays a person in the story.
+
 Usage in finalize.py:  MEMES = [(wt(3, 0), 'feels'), (wt(7, 0), 'soy_shock'), (wt(8, 0), 'chad')]
   each entry: (start_time, name) or (start_time, name, duration, pos) with pos 'left' (default, bottom-left) or 'top' (top-left).
 """
-import os, sys, subprocess
+import os, sys, subprocess, json
 import numpy as np, cv2
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -25,15 +29,19 @@ FPS = 30
 W, H = 1080, 1920
 BOX = 330                                  # max size of a face on screen
 CW = CH = 560                              # overlay canvas (room for pop/shake)
-POS = {'left': (-10, 1230), 'top': (-10, 170), 'center': (190, 560)}   # top-left of canvas in the 1080x1920 frame
-SCALE = {'left': 1.0, 'top': 1.0, 'center': 1.75}                  # 'center' = big punch in the middle
-CANVAS = {'left': 560, 'top': 560, 'center': 700}
-NAMES = ['soy_shock', 'soy_cry', 'chad', 'brainlet', 'bigbrain', 'feels', 'doomer', 'bloomer', 'smug', 'angry', 'lion',
+POS = {'left': (-10, 1230), 'top': (-10, 170), 'center': (190, 560), 'right': (530, 1230), 'topright': (530, 170)}   # top-left of canvas in the 1080x1920 frame
+SCALE = {'left': 1.0, 'top': 1.0, 'center': 1.75, 'right': 1.0, 'topright': 1.0}                  # 'center' = big punch in the middle
+CANVAS = {'left': 560, 'top': 560, 'center': 700, 'right': 560, 'topright': 560}
+LIB = json.load(open(os.path.join(HERE, 'lib', 'lib.json'))) if os.path.exists(os.path.join(HERE, 'lib', 'lib.json')) else {}
+NAMES = list(LIB) + ['soy_shock', 'soy_cry', 'chad', 'brainlet', 'bigbrain', 'feels', 'doomer', 'bloomer', 'smug', 'angry', 'lion',
          'dog', 'chains', 'thinking', 'cool', 'insane', 'npc', 'cope', 'smirk', 'stare', 'scheme']
 
 
-def sticker(name, k=1.0):
-    im = cv2.imread(os.path.join(HERE, name + '.png'), cv2.IMREAD_UNCHANGED)
+def sticker(name, k=1.0, label=None):
+    f = os.path.join(HERE, name + '.png')
+    if not os.path.exists(f): f = os.path.join(HERE, 'lib', name + '.png')
+    im = cv2.imread(f, cv2.IMREAD_UNCHANGED)
+    if im.shape[2] == 3: im = cv2.cvtColor(im, cv2.COLOR_BGR2BGRA)
     ys, xs = np.nonzero(im[:, :, 3] > 20); im = im[ys.min():ys.max()+1, xs.min():xs.max()+1]   # tight crop
     h, w = im.shape[:2]; s = min(BOX * 0.9 * k / np.sqrt(w * h), 420 * k / max(w, h)); im = cv2.resize(im, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
     b = 10; im = cv2.copyMakeBorder(im, b, b, b, b, cv2.BORDER_CONSTANT, value=(0, 0, 0, 0))
@@ -42,7 +50,23 @@ def sticker(name, k=1.0):
     out = np.zeros_like(im); out[:, :, :3] = 255; out[:, :, 3] = edge           # white sticker border
     af = a[:, :, None].astype(np.float32) / 255
     out[:, :, :3] = (im[:, :, :3] * af + 255 * (1 - af)).astype(np.uint8)
+    if label: out = _tag(out, label)
     return out
+
+
+def _tag(st, text):
+    """Story-character name tag (red pill, white text) under the face."""
+    from PIL import Image, ImageDraw, ImageFont
+    F = ImageFont.truetype('/usr/share/fonts/truetype/google-fonts/ofl/anton/Anton-Regular.ttf', 44)
+    bb = F.getbbox(text.upper()); tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    pw, ph = tw + 40, th + 26
+    W_ = max(st.shape[1], pw + 8); H_ = st.shape[0] + ph - 18
+    can = Image.new('RGBA', (W_, H_), (0, 0, 0, 0))
+    can.alpha_composite(Image.fromarray(cv2.cvtColor(st, cv2.COLOR_BGRA2RGBA)), ((W_ - st.shape[1]) // 2, 0))
+    d = ImageDraw.Draw(can); x0 = (W_ - pw) // 2; y0 = H_ - ph
+    d.rounded_rectangle((x0, y0, x0 + pw, y0 + ph), 12, fill=(214, 28, 36, 255), outline=(255, 255, 255, 255), width=4)
+    d.text((x0 + 20 - bb[0], y0 + 13 - bb[1]), text.upper(), font=F, fill=(255, 255, 255, 255))
+    return cv2.cvtColor(np.asarray(can), cv2.COLOR_RGBA2BGRA)
 
 
 def make(events, dur, out='memes.mov'):
@@ -51,7 +75,8 @@ def make(events, dur, out='memes.mov'):
         t0, name = e[0], e[1]; d = e[2] if len(e) > 2 else 1.3; pos = e[3] if len(e) > 3 else 'left'
         if name not in NAMES: sys.exit(f'unknown meme {name}; use one of {NAMES}')
         if pos == 'center' and len(e) < 3: d = 0.8
-        ev.append((t0, t0 + d, sticker(name, SCALE[pos]), pos))
+        lab = e[4] if len(e) > 4 else None
+        ev.append((t0, t0 + d, sticker(name, SCALE[pos], lab), pos))
     n = int(round(dur * FPS)) + 2
     layers = {}
     for pos in {e[3] for e in ev} or {'left'}:

@@ -222,6 +222,16 @@ The memes (3.7b) are the channel's comedy engine. Every video:
 - **Pills may use meme words** for 1–2 beats: "BRO WHAT", "NAH", "IT GOT WORSE", "THEY KNEW" (still max 3 words, plain words).
 - **Sync the 3D figures with the meme**: when a meme pops, the figure on screen reacts too (head snap, jaw drop / shrug, quick lean back) — a 0.3 s exaggerated move.
 - **Contrast is the joke**: serious narration → absurd meme reaction → straight back to the facts. Never two memes (or meme + gag) within 1.2 s.
+- **Wojak story cast (owner upload 2026-12-14):** ~120 extra wojaks in `assets/memes/lib/` (names + what each fits: `lib/lib.json`;
+  rage_*, soy_*, chad_*, brainlet_*, wj_*, cry_*, big_*, npc_*, grug*, boomer*, zoomer*, craig*, alien, cat, dog2, buff, astronaut).
+  Every video uses **at least 4 library faces** and casts **2–3 story characters**: a wojak that plays a person/group in the story, shown with a
+  name tag when they first appear — 5th item: `(t, 'wj_doctor', 2.4, 'right', '1890 DOCTOR')`, `(t, 'rage_boardroom', 2.4, 'right', 'THE COMPANY')`,
+  `(t, 'grug_chad', 2.4, 'left', 'ROMAN BUILDER')`, `(t, 'soy_tv', 2.0, 'right', 'CUSTOMERS')`. Tags: generic roles, max 14 characters, no real
+  people's names, no brand names. When the same character comes back, use their face again with a fitting reaction from the same family
+  (e.g. the company: `rage_boardroom` → `rage_ceo_cry` when caught) — story characters are the exception to "no face twice".
+  New positions: `'right'` (bottom-right) and `'topright'`; keep the subject and labels out of that area while it is on screen.
+  Old-time people → `grug*` (stone age/ancient), `chad_roman`, `big_athens`, `wj_doctor`, `boomer*` (1950s), `craig` (workers);
+  myth believers → `npc_*`, `brainlet_*`, `soy_*`; investigations → `wj_detective`. Count them in the 8–10 memes.
 - **Comedy gags (2026-12-14): 3–4 per video** in `GAGS` in memeplan.py (`assets/memes/gags.py`, sounds added automatically), mixed with the memes:
   `(t, 'circle', '<anchor>')` red circle + arrow on the silly detail ("look at this tiny thing") · `(t, 'zoom', (x, y))` dramatic snap zoom on the
   "Wait… right?" or the absurd object · `(t, 'text', 'BRUH')` meme text / emoji sticker (`'BRUH'`, `'💀'`, `'😭'`, `'🤡'`, `'BRO???'`, `'NOT AGAIN'`).

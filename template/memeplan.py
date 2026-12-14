@@ -1,6 +1,7 @@
 """Meme plan for this video (owner request 2026-12-10) — used by audio.py (meme SFX) and finalize.py (overlay).
 Faces + which beat they fit: /home/claude/shorts-media/assets/memes/memes.py. Rules: PIPELINE.md 2e + 3.7b.
-Entry: (time, face) or (time, face, duration, pos); pos 'left' (default, bottom-left), 'top', or 'center' (big punch, max 1 per video)."""
+Entry: (time, face) or (time, face, duration, pos[, name tag]); pos 'left' (default), 'right', 'top', 'topright' or 'center' (big punch, max 2).
+Faces: the 21 classics + ~120 library wojaks (assets/memes/lib/lib.json). Story character: (t, 'wj_doctor', 2.4, 'right', '1890 DOCTOR')."""
 import scene as sc
 wt = sc.wt
 # Signature ending (owner request 2026-12-12, PIPELINE.md 2f): Wojak verdict card on the "Chad move or soyjak move?" sentence.
