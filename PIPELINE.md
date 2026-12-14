@@ -381,8 +381,11 @@ Real photos, old ads, posters, newspaper pages and paintings make history Shorts
   public-domain photos, never living people, never victims, injuries, corpses, war atrocities or medical horror — those beats stay without images.
   Real brand names/logos are fine here ONLY when they are part of the historical document the story is about (e.g. a 1900 Heroin ad).
 - Finding images: web search (e.g. `site:commons.wikimedia.org "<topic>" 1900 advertisement`), open the file page, check the licence box, then
-  download the original file into media/ (send a normal User-Agent; if a site refuses or rate-limits, try once more after the wait, then skip
-  images for this video and say so in the report — never take an image whose licence you could not confirm).
+  download into media/. Tested 2026-12-14: the Commons API works with a plain User-Agent (`-A "FactMotionShorts/1.0 (educational history shorts)"`)
+  but often answers 429 first — wait the Retry-After (~35 s) and retry once. Download via the thumbnail server
+  (`https://thumb.wikimedia.org/wikipedia/commons/thumb/<a>/<ab>/<File>/960px-<File>`, URL from `prop=imageinfo&iiurlwidth=960`),
+  upload.wikimedia.org originals are usually rate-limited. If it still fails, skip images for this video and say so in the report —
+  never take an image whose licence you could not confirm. Reference: videos/example_2026-12-14_tlty (sources.md + PHOTOS).
 - Layout: while a photo is on screen, no BIG pill or anchored label (the photo covers y ≈ 260–1120); memes stay in the corners.
 - Check one still per photo (readable, not stretched). Log "Photos: n" in performance.md and compare after 6 judged videos.
 
