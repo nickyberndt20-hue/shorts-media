@@ -47,16 +47,19 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-10 A (TT 10:00, YT 20:05) | Vomitorium myth [history] | history myths fact-checked | everyone gets this wrong | 25.3 | 1373 | 1199 | 15.0 | 22 | yes |
 | 2026-12-10 B (TT 16:00, no YT) | First flight shorter than a jumbo jet [history, trend] | inventions (weird first versions) | shocking-specific fact | 29.8 | – (no YT) | 940 | 11.8 | – | yes (TT only) |
 | 2026-12-10 C (TT 18:00, no YT) | Arsenic green wallpaper [history] | controversial history | shocking-specific fact | 29.3 | – (no YT) | 3246 | 14.2 | – | yes (TT only) |
-| 2026-12-11 A (TT 10:00, YT 16:00) | Pirates never buried treasure [history] | history myths fact-checked | everyone gets this wrong | 31.4 | 1225 | 714 | 14.0 | 18 | no (judged 12-13 16:00) |
-| 2026-12-11 B (TT 16:00, no YT) | First Christmas card scandal 1843 [history, trend] | strange-but-true history | shocking-specific fact | 30.8 | – (no YT) | 694 | 8.7 | – | no (judged 12-13 16:00) |
-| 2026-12-11 C (TT 18:00, YT 20:20) | Doctors in cigarette ads [history] | controversial history | shocking-specific fact | 31.0 | 1570 | 702 | 12.6 | 32 | no (judged 12-13 20:20) |
+| 2026-12-11 A (TT 10:00, YT 16:00) | Pirates never buried treasure [history] | history myths fact-checked | everyone gets this wrong | 31.4 | 1240 | 720 | 13.9 | 18 | yes |
+| 2026-12-11 B (TT 16:00, no YT) | First Christmas card scandal 1843 [history, trend] | strange-but-true history | shocking-specific fact | 30.8 | – (no YT) | 695 | 8.7 | – | yes (TT only) |
+| 2026-12-11 C (TT 18:00, YT 20:20) | Doctors in cigarette ads [history] | controversial history | shocking-specific fact | 31.0 | 1660 | 707 | 12.5 | 33 | yes |
 
-| 2026-12-12 A (TT 09:00 test hour, YT 16:15) | DDT "good for me" bug poison [history] | controversial history | shocking-specific fact | 32.0 | 985 | 610 | 15.9 | 18 | no (new) |
-| 2026-12-12 B (TT 16:00, no YT) | Persian desert ice house (yakhchal) [history] | ancient engineering | they had no X, so they did Y | 29.2 | – (no YT) | 454 | 11.0 | – | no (new) |
-| 2026-12-12 C (TT 18:00, YT 20:35) | Ninjas didn't wear black [history] | history myths fact-checked | everyone gets this wrong | 29.8 | 768 | 10 (not refreshed) | – | 21 | no (new) |
-| 2026-12-13 A (TT 10:00, YT 16:25) | Lead tinsel on grandma's tree [history, trend] | controversial history | shocking-specific fact | 31.6 | – | – | – | – | no (new) |
-| 2026-12-13 B (TT 16:00, no YT) | Vasa warship sank in minutes [history] | famous mistakes & what changed (new) | this should not have worked | 29.0 | – (no YT) | – | – | – | no (new) |
-| 2026-12-13 C (TT 18:00, YT 20:45) | Marie Antoinette never said "eat cake" [history] | history myths fact-checked | everyone gets this wrong | 31.3 | – | – | – | – | no (new) |
+| 2026-12-12 A (TT 09:00 test hour, YT 16:15) | DDT "good for me" bug poison [history] | controversial history | shocking-specific fact | 32.0 | 1081 | 631 | 15.8 | 18 | no (judged 12-14 16:15) |
+| 2026-12-12 B (TT 16:00, no YT) | Persian desert ice house (yakhchal) [history] | ancient engineering | they had no X, so they did Y | 29.2 | – (no YT) | 773 | 12.2 | – | no (judged 12-14 16:00) |
+| 2026-12-12 C (TT 18:00, YT 20:35) | Ninjas didn't wear black [history] | history myths fact-checked | everyone gets this wrong | 29.8 | 1193 | 54 + 53 (posted twice) | 9.9 | 20 | no (judged 12-14 20:35) |
+| 2026-12-13 A (TT 10:00, YT 16:25) | Lead tinsel on grandma's tree [history, trend] | controversial history | shocking-specific fact | 31.6 | 0 (not refreshed) | 22 | 16.1 | – | no (new) |
+| 2026-12-13 B (TT 16:00, no YT) | Vasa warship sank in minutes [history] | famous mistakes & what changed (new) | this should not have worked | 29.0 | – (no YT) | 8 (not refreshed) | 13.4 | – | no (new) |
+| 2026-12-13 C (TT 18:00, YT 20:45) | Marie Antoinette never said "eat cake" [history] | history myths fact-checked | everyone gets this wrong | 31.3 | 1146 | 0 (not refreshed) | – | 18 | no (new) |
+| 2026-12-14 A (TT 10:00, YT 16:30) | Boston Tea Party: tea got cheaper [history, trend] | history myths fact-checked | everyone gets this wrong | 31.2 | – | – | – | – | no (new) |
+| 2026-12-14 B (TT 16:00, no YT) | Romans washed clothes in pee [history] | how people really lived | they had no X, so they did Y | 28.0 | – (no YT) | – | – | – | no (new) |
+| 2026-12-14 C (TT 18:00, YT 20:50) | Heroin sold as cough medicine [history] | controversial history | shocking-specific fact | 28.3 | – | – | – | – | no (new) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
@@ -144,6 +147,16 @@ Comedy (2e): meme-speak lines "Bro wallpapered the nursery with bug spray." / "B
 2g plans — A: emotion outrage-at-the-past, character the kid by the tree + grandma, half-clue "it was the upgrade", twist "someone stopped it fast… right? Nope, sold until 1972", meaning "now it's plastic". B: emotion tension, character the 30 sailors in the test, half-clue "they had tested it first", twist "fixed it before sailing… right? Nope, nobody dared tell the king", meaning "engineers still study it as a warning". C: emotion "unfair!", character the 9-year-old girl in Austria, half-clue "when it was written she was a kid", twist "revolutionaries used it… right? Nope, not in their pamphlets", meaning "it wasn't even cake, it was brioche". 2g: yes for all three.
 Comedy (2e): "Bro decorated with heavy metal for the vibes." / "Bro basically put a castle on a canoe." / "POV: blamed for a quote from fourth grade."; 0.35 s pause before each center punch; no meme on the sinking sentence.
 
+## Batch 2026-12-14 — history day 10 (PIPELINE 1f/1g/2f/2g/4b)
+
+| Video | Genre | Format | Title style | Hook type | End type | Length band | Trend | Music | Memes | Hashtags YT / TT | Hook | Curio | Categ | Visual | Pace | Score | YouTube |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A Boston Tea Party | history | fact-or-fake | statement | everyone gets this wrong | verdict (2f) + loop bridge | normal (31.2 s) | yes (anniversary 16 Dec 1773) | minecraft-beat | 7 (insane top, cool, bloomer, soy_shock center, smug, scheme, lion) + verdict | #shorts #history #historyfacts #bostonteaparty #factmotion / #learnontiktok #historytok #historyfacts #bostonteaparty #factmotion | 9 | 8 | 8 | 7 | 8 | 81 | yes, 16:30 (morning blocked by 24 h limit: YT 12-13 16:25 + 20:45) |
+| B Roman pee laundry | history | fix-chain (history chain) | number | they had no X, so they did Y | verdict (2f) + loop bridge | normal (28.0 s) | no | sax | 7 (stare top, bigbrain, feels, insane, soy_shock center, chad, bloomer) + verdict | – / #learnontiktok #historytok #history #ancientrome #factmotion | 9 | 8 | 5 | 7 | 8 | 75 | **skipped (lowest score: testing category) – slot B TikTok only** |
+| C Heroin cough medicine | history | fix-chain (history chain) | question | shocking-specific fact | verdict (2f) + loop bridge | normal (28.3 s) | no | red-visualizer | 7 (smirk top, scheme, lion, feels, soy_shock center, doomer, chains) + verdict | #shorts #history #historyfacts #medicalhistory #factmotion / #learnontiktok #historytok #historyfacts #medicalhistory #factmotion | 8 | 8 | 10 | 7 | 8 | 82 | yes, 20:50 (≥ 24 h 3 min after 12-13 20:45) |
+2g plans — A: emotion "unfair!"/disbelief, character the Boston merchant-smuggler, half-clue "follow the smugglers", twist "cheaper tea made everyone happy… right? Nope, the tax was hiding in the price", meaning "it was about who taxes you". B: emotion disgust-awe, character the laundry worker stomping barefoot, half-clue "and the emperor taxed it", twist "nobody would tax pee… right? Nope, Vespasian did", meaning "France named its street urinals after him". C: emotion outrage-at-the-past, character the coughing patients + testers, half-clue "the name was a sales pitch", twist "sold as safer than morphine… right? Nope, the body turns it into morphine", meaning "Bayer quit in 1913, US law bans it today". 2g: yes for all three.
+Comedy (2e): "Bro saw a discount and chose chaos." / "Bro's whole job was a pee dance." / "Bro really named a drug after a vibe."; 0.35 s pause before each center punch; no meme on illness beats.
+
 ## Category scores (recompute every run from judged videos)
 
 Score = median YT views of judged videos in that category. Fewer than 3 judged videos = "testing".
@@ -157,12 +170,12 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 | aviation | 1 | – | testing |
 | trains | 1 | – | testing |
 | myths & conspiracies | 2 (+1 TT only) | – | testing (Moon flag 23,828 YT; ship horizon 1,111; bulb cartel TT only 698) |
-| history: controversial | 4 (+2 TT only) | 1674 | ok, top history category (X-ray 1,105, radium 1,218, asbestos 2,130, leaded petrol 2,206 YT; TT 3,596 / 1,769 / 3,988 / 952; TT only: sugar 697, arsenic 3,246) |
-| history: myths fact-checked | 6 (+1 TT only) | 1332 | ok, 2nd (Vikings 1,414, flat-Earth myth 3,187, sigma vs beta 1,083, pyramid builders 1,291, alien pyramids 1,159, vomitorium 1,373 YT; Napoleon TT only 3,008) |
+| history: controversial | 5 (+2 TT only) | 1660 | ok, top history category (X-ray 1,105, radium 1,218, doctor ads 1,660, asbestos 2,140, leaded petrol 2,206 YT; TT only: sugar 697, arsenic 3,248) |
+| history: myths fact-checked | 7 (+1 TT only) | 1290 | ok, 2nd (Vikings 1,414, flat-Earth myth 3,187, sigma vs beta 1,087, pyramid builders 1,290, alien pyramids 1,159, vomitorium 1,401, pirates 1,240 YT; Napoleon TT only 3,008) |
 | history: ancient engineering | 0 (+1 TT only) | – | testing (Roman concrete TT 3,919; desert ice house 12-12 TT only) |
-| history: strange-but-true | 0 (+1 TT only) | – | testing (Red Flag TT 697) |
+| history: strange-but-true | 0 (+2 TT only) | – | testing (Red Flag TT 705, Christmas card TT 695) |
 | history: inventions (weird first versions) | 2 | – | testing (traffic light 1,134, Christmas lights 1,181 YT; first flight TT only 939) |
-| history: how people really lived | 0 (+1 TT only) | – | testing (knocker-upper TT 1,231) |
+| history: how people really lived | 0 (+1 TT only, +1 new 12-14) | – | testing (knocker-upper TT 1,231; Roman pee laundry 12-14 TT only) |
 | history: famous mistakes & what changed | 0 (+1 TT only, new 12-13) | – | testing (Vasa warship 12-13, TT only) |
 
 | Angle (the hook's stakes) | Judged | Median YT views |
@@ -209,6 +222,9 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 | pastel-ghost | 1 (desert ice house) | – | 2026-12-12 B (first use) |
 | ah-music (3rd) | 3 (Viking horns, Christmas lights, ninja myth) | – | 2026-12-12 C |
 | purple-visualizer (4th) | 4 (+ lead tinsel) | – | 2026-12-13 A |
+| minecraft-beat (2nd) | 2 (pirate treasure, Boston Tea Party) | – | 2026-12-14 A |
+| sax (3rd) | 3 (bulb cartel, knocker-upper, Roman pee laundry) | – | 2026-12-14 B |
+| red-visualizer (4th) | 4 (+ heroin cough medicine) | – | 2026-12-14 C |
 | dark-fantasy (4th) | 4 (+ Vasa warship) | – | 2026-12-13 B |
 | want-to-love (2nd) | 2 (flat-Earth myth, cake myth) | – | 2026-12-13 C |
 
@@ -236,6 +252,8 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
   Batch: DDT "good for me" (controversial, exploit), Persian desert ice house (explore ancient engineering), ninjas didn't wear black (myth, exploit). YouTube only fits 16:15 and 20:35 today (12-11 posts at 16:00 and 20:20). One-time publish tasks still blocked in scheduled runs → posts went into Buffer with fixed times (fallback d), drafts removed.
 - 2026-12-13: Vomitorium (1,373 YT) and alien-pyramids reply (1,159) now judged: myths median 1,332 YT, controversial still top (1,674). Doctor ads reached 1,570 YT after ~1.5 days (best recent controversial). TikTok stays split: arsenic wallpaper 3,246 / asbestos 3,988 vs. recent 16:00 posts (Christmas card 694, desert ice house 454) → controversial + myths keep winning, testing categories at 16:00 stay low. Ninja TikTok still shows 10 views (not refreshed).
   Batch: lead tinsel (controversial + Christmas trend), Vasa warship (explore: new category "famous mistakes"), "let them eat cake" myth. First batch with the 2f verdict card, loop bridge ending and 2g checklist. YouTube only fits 16:25 and 20:45 (12-12 posts at 16:15 and 20:35). One-time publish tasks still blocked in scheduled runs → posts went into Buffer with fixed times (fallback d), drafts removed.
+- 2026-12-14: Judged now: pirates 1,240 YT, doctor ads 1,660 YT (controversial median 1,660, myths 1,290). Recent YT posts settle at ~1,100–1,200 within a day (DDT 1,081, ninja 1,193, cake 1,146); TikTok stays weak for testing categories/16:00 (desert ice 773) and 12-13 TT numbers are not refreshed yet (tinsel 22, Vasa 8, cake 0). Metricool Monday check: YT best 16:00 (then 15, 14, 10), TT best 18:00 / 10:00 / 12:00 — no change.
+  Batch: Boston Tea Party myth (exploit + trend: 16 Dec anniversary), Roman pee laundry (explore: how people really lived), heroin cough medicine (controversial, top category). YouTube only fits 16:30 and 20:50 (12-13 posts at 16:25 and 20:45). One-time publish tasks still blocked in scheduled runs → posts went into Buffer with fixed times (fallback d), drafts removed.
 
 ## Weekly reports
 
