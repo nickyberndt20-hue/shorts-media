@@ -39,13 +39,18 @@ S = [
  "And in one tower in Taipei, you can actually go and see it.",
  "So next time you're up high, there might be a giant ball swinging right above you.",
 ]
+# Years/numbers Kokoro reads badly -> spoken form (captions keep the digits), e.g. {'1870s': 'eighteen seventies', '1938': 'nineteen thirty-eight'}
+SPOKEN = {}
+def say(x):
+    for k, v in SPOKEN.items(): x = x.replace(k, v)
+    return x
 GAP = 0.06
 SR = 22050
 out = []; words = []; sents = []; t = 0.25
 out.append(np.zeros(int(SR*0.25), np.int16))
 for i, s in enumerate(S):
     fn = f"./s{i}.wav"
-    synth(s, fn)
+    synth(say(s), fn)
     w = wave.open(fn); a = np.frombuffer(w.readframes(w.getnframes()), np.int16); w.close()
     # trim lead/trail silence
     env = np.abs(a.astype(float))
@@ -73,7 +78,7 @@ for i, s in enumerate(S):
         L = [len(c) for c in clauses]; tot = sum(L); acc = 0; ranges = []
         for l in L: ranges.append((dur*acc/tot, dur*(acc+l)/tot)); acc += l
     for c, (r0, r1) in zip(clauses, ranges):
-        ws = c.split(); wl = [len(re.sub(r"[^\wäöüß]", "", x))+1.5 for x in ws]; tot = sum(wl); acc = 0
+        ws = c.split(); wl = [len(re.sub(r"[^\wäöüß]", "", say(x)))+1.5 for x in ws]; tot = sum(wl); acc = 0
         for x, l in zip(ws, wl):
             words.append(dict(w=x, s=i, t0=t + r0 + (r1-r0)*acc/tot, t1=t + r0 + (r1-r0)*(acc+l)/tot)); acc += l
     sents.append(dict(i=i, t0=t, t1=t+dur, text=s))
