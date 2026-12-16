@@ -1,0 +1,10 @@
+def creak(d=0.8):
+    n = int(d*SR); u = np.arange(n)/SR; f = 180 + 90*np.sin(2*np.pi*1.3*u) + 40*np.sin(2*np.pi*23*u)
+    return 0.4*np.sign(np.sin(2*np.pi*np.cumsum(f)/SR))*np.sin(np.pi*u/d)**2*(0.6 + 0.4*np.sin(2*np.pi*31*u))
+add(0.35, creak(0.9), 0.8); add(1.4, clank(), 1.0); add(wt(1, 'isn'), clank(), 1.2); add(wt(1, 'isn') + 0.03, thud(), 1.0)
+for k in range(5): add(wt(2, 'museums') + k*0.2, tick(), 1.8)
+add(wt(3, 'step'), creak(0.6), 0.8); add(sc.T_SHUT, thud(), 1.5); add(sc.T_SHUT + 0.01, clank(), 1.4); add(sc.T_SHUT + 0.05, splat(), 1.3); add(wt(3, 'fact'), ding(1320), 0.7)
+add(wt(4, '1793'), page(), 1.0); add(wt(4, 'probably'), boing(), 0.7); add(wt(5, '1515'), page(), 0.9); add(wt(5, 'zero'), buzzer()[:int(0.3*SR)], 0.5)
+for k in range(9): add(wt(6, 'not') + 0.2 + k*0.43, clank(), 0.7)
+add(wt(8, 'furniture'), boing(), 0.9); add(wt(8, 'bro'), ding(880), 0.4); add(wt(9, 'toured'), cheer(1.4), 0.9); add(wt(9, 'america'), fanfare(), 0.8)
+add(wt(10, 'real') - 0.1, creak(0.8), 0.8); add(wt(12, 'nope'), thud(), 0.8); add(sc.T_FAKE, buzzer()[:int(0.4*SR)], 0.8); add(sc.T_FAKE, thud(), 1.3); add(wt(13, 'look'), cheer(0.9), 0.5)
