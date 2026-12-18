@@ -19,7 +19,7 @@ Library (owner upload 2026-12-14): ~120 more wojaks in lib/ — names + what eac
 Story characters: a 5th item = name tag under the face, e.g. (t, 'wj_doctor', 2.4, 'right', '1890 DOCTOR') — the wojak plays a person in the story.
 
 Usage in finalize.py:  MEMES = [(wt(3, 0), 'feels'), (wt(7, 0), 'soy_shock'), (wt(8, 0), 'chad')]
-  each entry: (start_time, name) or (start_time, name, duration, pos) with pos 'left' (default, bottom-left) or 'top' (top-left).
+  each entry: (start_time, name) or (start_time, name, duration, pos) with pos 'left' (default, left side above the captions) or 'top' (top-left).
 """
 import os, sys, subprocess, json
 import numpy as np, cv2
@@ -29,9 +29,14 @@ FPS = 30
 W, H = 1080, 1920
 BOX = 430                                  # max size of a face on screen (bigger since 2026-12-14: wojaks more in the foreground)
 CW = CH = 640                              # overlay canvas (room for pop/shake)
-POS = {'left': (-40, 1300), 'top': (-40, 150), 'center': (160, 520), 'right': (480, 1300), 'topright': (480, 150)}   # top-left of canvas in the 1080x1920 frame
+# TikTok safe zone (owner request 2026-12-19): TikTok covers the bottom (~y > 1440: name, description) and the right edge (~x > 930: buttons).
+# 'left'/'right' therefore stand directly ABOVE the captions: bottom edge y = SAFE_BOTTOM, between x = SAFE_L and SAFE_R. Never move them lower.
+SAFE_BOTTOM, SAFE_L, SAFE_R = 1185, 50, 910
+PAD, PAD_B = 110, 60                       # free canvas around the face for pop/shake (sides, bottom)
+POS = {'left': (SAFE_L - PAD, SAFE_BOTTOM + PAD_B - 760), 'top': (-40, 150), 'center': (160, 520),
+       'right': (SAFE_R + PAD - 760, SAFE_BOTTOM + PAD_B - 760), 'topright': (480, 150)}   # top-left of canvas in the 1080x1920 frame
 SCALE = {'left': 1.0, 'top': 1.0, 'center': 1.45, 'right': 1.0, 'topright': 1.0}                  # 'center' = big punch in the middle
-CANVAS = {'left': 640, 'top': 640, 'center': 760, 'right': 640, 'topright': 640}
+CANVAS = {'left': 760, 'top': 640, 'center': 760, 'right': 760, 'topright': 640}
 LIB = json.load(open(os.path.join(HERE, 'lib', 'lib.json'))) if os.path.exists(os.path.join(HERE, 'lib', 'lib.json')) else {}
 NAMES = list(LIB) + ['soy_shock', 'soy_cry', 'chad', 'brainlet', 'bigbrain', 'feels', 'doomer', 'bloomer', 'smug', 'angry', 'lion',
          'dog', 'chains', 'thinking', 'cool', 'insane', 'npc', 'cope', 'smirk', 'stare', 'scheme']
@@ -95,13 +100,16 @@ def make(events, dur, out='memes.mov'):
                 elif k < 0.2: sc = 1.15 - 0.15 * (k - 0.12) / 0.08                # settle to 100 %
                 else: sc = 1.0 + 0.02 * np.sin(k * 9)
                 fade = min(1.0, k / 0.08, left / 0.18)
-                drop = 0.0 if left >= 0.18 else (1 - left / 0.18) ** 2 * 90       # slides down on exit
+                drop = 0.0 if left >= 0.18 else (1 - left / 0.18) ** 2 * (30 if pos in ('left', 'right') else 90)   # slides down on exit (short: captions are right below)
                 if pos in ('top', 'topright'): drop = -drop
                 ang = 14 * np.exp(-k * 6) * np.sin(k * 40) + 3 * np.sin(k * 3)       # snap-wobble, then slight sway
                 sh = 10 * np.exp(-k * 8) * np.sin(k * 55)                          # little impact shake
                 h, w = st.shape[:2]
                 M = cv2.getRotationMatrix2D((w / 2, h / 2), ang, sc)
-                M[0, 2] += CW / 2 - w / 2 + sh; M[1, 2] += CH / 2 - h / 2 + drop
+                x0, y0 = CW / 2 - w / 2, CH / 2 - h / 2
+                if pos in ('left', 'right'):                                       # anchored to the safe-zone corner, whatever the face size
+                    x0 = PAD if pos == 'left' else CW - PAD - w; y0 = CH - PAD_B - h
+                M[0, 2] += x0 + sh; M[1, 2] += y0 + drop
                 frame = np.zeros((CH, CW, 4), np.uint8)
                 shadow = cv2.warpAffine(cv2.GaussianBlur(st[:, :, 3], (0, 0), 8), M + np.array([[0, 0, 7], [0, 0, 11]]), (CW, CH))
                 frame[:, :, 3] = (shadow * 0.55).astype(np.uint8)

@@ -261,7 +261,7 @@ The memes (3.7b) are the channel's comedy engine. Every video:
   `(t, 'grug_chad', 2.4, 'left', 'ROMAN BUILDER')`, `(t, 'soy_tv', 2.0, 'right', 'CUSTOMERS')`. Tags: generic roles, max 14 characters, no real
   people's names, no brand names. When the same character comes back, use their face again with a fitting reaction from the same family
   (e.g. the company: `rage_boardroom` → `rage_ceo_cry` when caught) — story characters are the exception to "no face twice".
-  New positions: `'right'` (bottom-right) and `'topright'`; keep the subject and labels out of that area while it is on screen.
+  New positions: `'right'` (right side above the captions) and `'topright'`; keep the subject and labels out of that area while it is on screen.
   Old-time people → `hist_*` characters (2nd owner upload): `hist_spartan`, `hist_king` (ancient), `hist_knight`, `hist_knight_armor`,
   `hist_guard`, `hist_soldier`, `hist_monk`, `hist_farmer` (medieval), `hist_renaissance` (1500s), `hist_pirate`, `hist_pirate2`, `hist_1700s`,
   `hist_aristocrat` (rich/nobles/factory owners), `hist_oldman`, `hist_cowboy` (1800s); plus `grug*` (stone age), `chad_roman`, `big_athens`,
@@ -414,7 +414,7 @@ Real photos, old ads, posters, newspaper pages and paintings make history Shorts
   (`https://thumb.wikimedia.org/wikipedia/commons/thumb/<a>/<ab>/<File>/960px-<File>`, URL from `prop=imageinfo&iiurlwidth=960`),
   upload.wikimedia.org originals are usually rate-limited. If it still fails, skip images for this video and say so in the report —
   never take an image whose licence you could not confirm. Reference: videos/example_2026-12-14_tlty (sources.md + PHOTOS).
-- Layout: while a photo is on screen, no BIG pill or anchored label (the photo covers y ≈ 260–1120); memes stay in the corners.
+- Layout: while a photo is on screen, no BIG pill or anchored label (the photo covers y ≈ 260–1120), and no `left`/`right` meme (they now sit at the same height); put the meme right before or after the photo.
 - Check one still per photo (readable, not stretched). Log "Photos: n" in performance.md and compare after 6 judged videos.
 
 ## 2d. Title test (owner request, 2026-12-03)
@@ -449,12 +449,15 @@ mkdir -p videos/<YYYY-MM-DD>_<HHMM>_<slug> && cp template/*.py videos/<...>/ && 
 6. Full render (run in background, poll the log; ~15–25 min): `nohup python3 render.py all > render.log 2>&1 &`
 7. Owner avatar: switched OFF by the owner (2026-12-10). Keep `AVATAR = False` in finalize.py; only turn it on again if the owner asks.
 7b. **Reaction memes = channel trademark (owner request, 2026-12-10). Every Short gets them.** Meme faces (owner-supplied, `assets/memes/*.png`) pop in
-   bottom-left for ~1.3 s at key beats. Fill `MEMES = [(wt(sentence, word), '<face>'), ...]` in the video's `memeplan.py` (finalize.py + audio.py read it; list of faces and what each
+   on the left side directly above the captions for ~1.3 s at key beats. Fill `MEMES = [(wt(sentence, word), '<face>'), ...]` in the video's `memeplan.py` (finalize.py + audio.py read it; list of faces and what each
    beat they fit in `assets/memes/memes.py`). Rules: 5–7 memes per video (see 2e), always on the strongest beats — "Problem solved? Not even close." → `feels`,
    "Wait… right?" → `soy_shock`, "Nope." → `chad`, the myth/bad old idea → `brainlet`, scandal reveal → `soy_cry` or `angry`, dark turn → `doomer`,
    happy payoff → `bloomer`, sneaky company → `smug`, genius old trick → `bigbrain`, right after a bold/confident line → `lion` ("How bro felt after saying that"); more faces (dog, chains, thinking, cool, insane, npc, cope, smirk, stare, scheme) are described in memes.py — use the whole set, not only the same 5. No face twice in one video; vary the order between videos.
-   Pass `pos='top'` (4th item, e.g. `(t, 'chad', 1.3, 'top')`) only if the subject is in the bottom-left. Keep labels and the subject out of the
-   bottom-left area (x < 520, y 1230–1790) while a meme is on screen. audio.py adds the meme boom SFX automatically (and drops the music under the 'center' punch).
+   Pass `pos='top'` (4th item, e.g. `(t, 'chad', 1.3, 'top')`) only if the subject's face is on both sides. Keep labels and the subject's face out of the
+   meme area while a meme is on screen: `left` = x 50–500, `right` = x 460–910, both y 740–1185 (tall faces / name tags up to y 600).
+   **TikTok safe zone (owner request 2026-12-19):** TikTok covers the bottom (y > 1440) and the right edge (x > 930) with its own text and buttons, so
+   memes there were invisible. memes.py now places them above the captions; never move memes, tags, labels or anything important lower or further
+   right, and pick the side (`left`/`right`) where the main subject is NOT. audio.py adds the meme boom SFX automatically (and drops the music under the 'center' punch).
    In sigma-vs-beta videos use `brainlet`/`soy_cry` for Beta and `chad` for Sigma. Log "Memes: yes" in performance.md.
 7c. **Wojak verdict card + 0.0 s hook meme (2f):** fill `VERDICT` in memeplan.py and start MEMES with a face at ≤ 0.2 s. Check one still on the verdict sentence (card readable, nothing else in the centre).
 8. `python3 audio.py` then `python3 finalize.py` → `final.mp4` + `contact_sheet.jpg`. finalize exits non-zero if checks fail. Look at the contact sheet.
