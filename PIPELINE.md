@@ -18,6 +18,34 @@ Delete lock files older than 14 days together with the old media (step 5).
 ## 0b. One-off requests from the owner (do them, then delete the entry in the same commit as the topic log)
 - (none open)
 
+## 0c. TWO-WEEK TEST 2026-12-19 to 2027-01-01 (owner decision, 2026-12-18) — wins over EVERY other section where they disagree
+Why: views fell. YouTube median: physics-era videos ~1,720 (17 videos) vs. history ~1,230 (20 videos); the only 10k+ pipeline hits were Moon flag and
+elevator cable. TikTok: 10 of 21 videos with >= 12.5 s average watch time passed 3,000 views, only 1 of 18 below that. Rules changed on 12-10, 12-12
+and 12-14, so nobody could tell what works.
+1. **2 videos per day, slots A and C. No slot B.**
+   - **One physics / "what happens if" video:** elevators, planes, bridges, space, cars, electricity, home. Category rules 1a.4; `categoryId: "28"`
+     and the physics hashtags from 4a.
+   - **One history video:** myth or controversial history (1f rules); `categoryId: "27"` and history hashtags.
+   - Alternate by date: even day of month = physics in A, history in C; odd day = history in A, physics in C.
+2. **Both use the brand (2i).** For physics the lie is a belief that films, school or the internet really spread
+   ("Movies lied to you about falling elevators."). The "lied" must be true (1c); no real lie angle = pick another topic.
+3. **Familiar things only:** the viewer must already know the object or story before the video starts (diamonds, elevators, the Moon landing, Napoleon).
+   No niche topics (Stonehenge theories, Tea Act, desert ice houses). No explore categories and no guess-first format during the test.
+4. **Length 20-24 s, 8-10 sentences** including the fixed first sentence, the verdict and the fixed last sentence. Cut a whole beat, do not speed up
+   the voice. One problem, one twist. Anything over 25 s must be shortened before rendering. 1-2 archive photos instead of 1-3.
+5. **Posting:** both videos go to TikTok (A 10:00, C 18:00). **YouTube gets exactly 1 video per day, the one with the higher score (4b), at about 18:10**,
+   via Buffer. Buffer accepts only 1 YouTube post per day. Metricool only if Buffer refuses that one post with an error. No 2nd/3rd YouTube post.
+   - First list the YouTube channel's scheduled/sent posts for that day: if one exists, do not add another.
+     2026-12-19 is already taken (mouthwash, 18:15), so that day's videos are TikTok only.
+   - Never publish the old YouTube drafts (lead paint, iron maiden) on your own.
+   - No posting-time tests (1b) during the test.
+6. **Comment replies:** when the owner puts a viewer comment in 0b, it replaces that day's history video ("Replying to ..." style, TikTok and YouTube as normal).
+   These did well: 6,055 and 3,980 TikTok views, third one 753. Runs cannot read comments themselves; never invent one.
+7. **FREEZE:** look, voice, memes, brand, hook and ending rules stay as they are. Do not add, drop or tune style rules, formats or score weights
+   until the test is evaluated.
+   After 2027-01-01 keep following 0c until the owner decides.
+8. **Logging:** mark every row "Test: 12-19" plus genre (physics/history) and exact length. Evaluation: see "Two-week test" in performance.md.
+
 ## 0. Setup (fresh session)
 ```
 cd /home/claude/shorts-media   # repo clone (git pull first)
@@ -111,7 +139,7 @@ Rules (explore vs. exploit, same idea as 1a):
 
 ## 1f. HISTORY FOCUS (owner request, 2026-12-04) — wins over 1a/1e/1 where they disagree
 The owner thinks history Shorts fit the channel better and have more demand than engineering/physics. From now on:
-- **All 3 daily videos are history** (owner confirmed 2026-12-04: "alles Geschichte"). Engineering/physics only as a history angle
+- **(Paused 2026-12-19 to 2027-01-01, see 0c: 1 physics + 1 history per day.)** All 3 daily videos are history (owner confirmed 2026-12-04: "alles Geschichte"). Engineering/physics only as a history angle
   (how old builders solved a problem). Backup runs follow the same rule. Explore/exploit (1a) now runs between the history categories below.
 - History categories (track them in performance.md like the others, explore/exploit inside history per 1a):
   ancient engineering (pyramids, Roman roads/aqueducts, Great Wall) · inventions that changed everything (and the weird first versions) ·
@@ -198,7 +226,7 @@ No rule guarantees a viral video; these raise the odds. Keep measuring (1a) and 
 - End with a loop line or a simple question that invites comments ("Would you have trusted those doors?").
 
 ### 2c. Built for short attention spans (owner request, 2026-12-02) — overrides 2/2b where stricter
-- **Length: 25–32 s, 11–13 sentences, max ~9 words each.** Cut setup sentences ruthlessly; if a sentence only explains, merge or drop it.
+- **Length: 25–32 s, 11–13 sentences, max ~9 words each (0c test: 20–24 s, 8–10 sentences).** Cut setup sentences ruthlessly; if a sentence only explains, merge or drop it.
 - **First frame = the most dramatic moment** (the failure at full size: chimney mid-wobble, ship tilting, track kinked), already moving,
   with the first caption word on screen at 0.0 s. Sentence 1 ≤ 8 words. No establishing shot, no calm start.
 - **Open loop in the first 4 s:** sentence 2 teases the payoff ("The fix looks totally useless.", "And the fix is even weirder.")
@@ -340,7 +368,7 @@ Tone: cheeky, disbelieving, on the viewer's side against "them". Built into the 
 - Other history categories only if they have such an angle ("You were taught the Romans used X — they didn't"). No lie angle → pick another topic.
 - Accuracy (1c/1g.9) stays: "lied" must be true. Say WHO lied in sentence 2 or 3 ("Car makers knew.", "Victorian writers made it up.").
   Never invent a cover-up, never call an honest past mistake a lie, no current politics, no group blamed.
-**B. Script frame (11–13 sentences stays)**
+**B. Script frame (11–13 sentences; 0c test: 8–10)**
 - **Sentence 0 = "They lied to you about <topic>."** — fixed wording, ≤ 8 words; <topic> concrete and visual ("leaded petrol", "Christmas snow",
   "Viking helmets"). The word after "about" is when the censor bar rips. For myths, "Movies lied to you about …" / "School lied to you about …" is allowed.
 - **Sentence 1 = the brutal concrete claim** (takes over the 2f.A hook role: most shocking detail, 3 candidates, logged alt hooks).
@@ -467,7 +495,7 @@ Buffer Free has no monthly post cap (only max 10 scheduled posts per channel at 
   to (planned time + 24 h 10 min). If that already holds 2, skip YouTube for this video and say so. Do NOT use Metricool for regular YouTube posts;
   its 20 free posts/month are kept only as an emergency fallback when Buffer refuses a post (error), not for the daily limit.
   Note in performance.md which slot skipped YouTube that day, so the weekly report can re-check which slot is weakest.
-- **Always 2 YouTube posts per day (owner request, 2026-12-12) — wins over the skip rule above.** Two posts a day under a rolling 24 h limit leave no slack,
+- **(Paused during the 0c test: 1 YouTube post per day.)** **Always 2 YouTube posts per day (owner request, 2026-12-12) — wins over the skip rule above.** Two posts a day under a rolling 24 h limit leave no slack,
   so the times creep ~15 min later every day (16:00 → 16:15 → …) until the evening post no longer fits. Fix:
   1. Safety margin is **3 min** (not 10): planned time ≥ (time of the YouTube post two posts back, use its `sentAt` if sent) + 24 h 3 min.
   2. **Reset with Metricool:** if the 24 h check would block the second YouTube post of the day, or push it after 21:30, do NOT skip YouTube:
@@ -475,7 +503,7 @@ Buffer Free has no monthly post cap (only max 10 scheduled posts per channel at 
      Metricool posts don't count against Buffer's limit, so the next day both Buffer YouTube posts can go back to the best times (16:00 / ~19:00–20:00).
      First check Metricool `getScheduledPosts` for this month: if 18 or more posts were already used, skip YouTube for that video instead and say so.
   3. Log in performance.md when a Metricool reset was used. The report must say "YouTube today: 2" (or why not).
-- **3rd YouTube Short via Metricool on as many days as possible (owner request, 2026-12-12).** The batch's lowest-scored video (until now TikTok only)
+- **(Paused during the 0c test.)** **3rd YouTube Short via Metricool on as many days as possible (owner request, 2026-12-12).** The batch's lowest-scored video (until now TikTok only)
   also goes to YouTube via Metricool on days the free budget allows; other days stay at 2. Metricool Free publishes only 20 posts per calendar month.
   1. Budget: track every Metricool post in the "Metricool posts" table in performance.md (date, video, reason: third / reset / fallback).
      **Keep 2 posts per month in reserve** for resets and emergencies → up to 18 third posts per month.
@@ -506,7 +534,7 @@ After all videos of the batch are finalized, rate each one honestly from its fin
    the character or the single twist, or if the emotion is low-arousal (sad/calm).
 3. **Category track record** — median YouTube views of this category/angle in performance.md (top category = 10, testing/unknown = 5, weak = 2).
 4. **Visual drama** — big failures, clear motion every ~1 s, readable labels, nothing static (judge the contact sheet).
-5. **Pacing & loop** — 25–32 s, no slow sentence, last line loops into the first, ends with a comment question.
+5. **Pacing & loop** — 25–32 s (0c test: 20–24 s), no slow sentence, last line loops into the first, ends with a comment question.
 Score = weighted sum: Hook ×3, Curiosity ×2, Category ×2, Visual ×2, Pacing ×1 (max 100). Ties: the lower Category score loses.
 Write every video's score and the five sub-scores in performance.md (column "Score"), so the weekly report can check whether the score predicts views;
 if it doesn't after 3+ weeks, adjust the weights here and note why.

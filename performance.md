@@ -337,6 +337,14 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 
 ## Weekly reports
 
+### Two-week test 2026-12-19 to 2027-01-01 (rules: PIPELINE 0c)
+Every weekly report in this time adds a short test section. The report on 2027-01-03 is the evaluation (only videos at least 48 h old):
+median views per platform for physics vs. history, TikTok average watch time and watched share (seconds / length), likes per view.
+Baseline: YouTube median 1,230 (history 12-05 to 12-16); TikTok median 1,220 (12-04 to 12-10), 700 (12-11 to 12-14), 955 (12-15 and 12-16).
+Caution: YouTube now gets 1 video per day instead of 2, so compare per video, not daily totals; small sample, name it as a tendency.
+Recommend what to keep; the owner decides. Until then the report does not change any pipeline rules.
+Schedule change 2026-12-18 (owner): YouTube diamonds moved from draft to 12-18 18:10, mouthwash moved to 12-19 18:15.
+
 ### Wochenbericht 2026-12-13 (06.12.–13.12., Buffer metrics as of 13.12. ~16:20 UTC, Metricool YT evolution)
 - Posts: YT 15, TT 26 (41 total). Views: YT 20,554 (prev. week 71,867, −71 %; prev. week had Moon flag + elevator brake), TT 40,306 (prev. 27,137, +49 %), total 60,860 (prev. 99,004, −39 %). Likes 904 (prev. 984), comments 53 (prev. 58). TT avg watch 13.7 s (prev. 13.1).
 - Top: radiation reply TT 6,009; asbestos snow TT 4,164 / YT 2,130; Sigma vs Beta TT 3,498; Christmas lights TT 3,434; flat-Earth myth YT 3,209; leaded petrol YT 2,210.
