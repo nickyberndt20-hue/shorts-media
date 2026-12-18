@@ -51,24 +51,27 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-11 B (TT 16:00, no YT) | First Christmas card scandal 1843 [history, trend] | strange-but-true history | shocking-specific fact | 30.8 | – (no YT) | 697 | 8.6 | – | yes (TT only) |
 | 2026-12-11 C (TT 18:00, YT 20:20) | Doctors in cigarette ads [history] | controversial history | shocking-specific fact | 31.0 | 1684 | 708 | 12.6 | 33 | yes |
 
-| 2026-12-12 A (TT 09:00 test hour, YT 16:15) | DDT "good for me" bug poison [history] | controversial history | shocking-specific fact | 32.0 | 1102 | 634 | 15.7 | 18 | yes |
-| 2026-12-12 B (TT 16:00, no YT) | Persian desert ice house (yakhchal) [history] | ancient engineering | they had no X, so they did Y | 29.2 | – (no YT) | 781 | 12.2 | – | yes (TT only) |
-| 2026-12-12 C (TT 18:00, YT 20:35) | Ninjas didn't wear black [history] | history myths fact-checked | everyone gets this wrong | 29.8 | 1219 | 57 + 53 (posted twice) | 9.9 | 20 | yes |
-| 2026-12-13 A (TT 10:00, YT 16:25) | Lead tinsel on grandma's tree [history, trend] | controversial history | shocking-specific fact | 31.6 | 6 | 26 | 13.4 | 1 | yes (YT 3 / TT 25: never took off or not refreshed) |
+| 2026-12-12 A (TT 09:00 test hour, YT 16:15) | DDT "good for me" bug poison [history] | controversial history | shocking-specific fact | 32.0 | 1104 | 635 | 15.7 | 18 | yes |
+| 2026-12-12 B (TT 16:00, no YT) | Persian desert ice house (yakhchal) [history] | ancient engineering | they had no X, so they did Y | 29.2 | – (no YT) | 784 | 12.2 | – | yes (TT only) |
+| 2026-12-12 C (TT 18:00, YT 20:35) | Ninjas didn't wear black [history] | history myths fact-checked | everyone gets this wrong | 29.8 | 1220 | 57 + 53 (posted twice) | 9.9 | 20 | yes |
+| 2026-12-13 A (TT 10:00, YT 16:25) | Lead tinsel on grandma's tree [history, trend] | controversial history | shocking-specific fact | 31.6 | 7 | 26 | 13.4 | 1 | yes (YT 3 / TT 25: never took off or not refreshed) |
 | 2026-12-13 B (TT 16:00, no YT) | Vasa warship sank in minutes [history] | famous mistakes & what changed (new) | this should not have worked | 29.0 | – (no YT) | 17 | 6.3 | – | yes (TT only; 16 views: never took off or not refreshed) |
-| 2026-12-13 C (TT 18:00, YT 20:45) | Marie Antoinette never said "eat cake" [history] | history myths fact-checked | everyone gets this wrong | 31.3 | 1211 | 1034 | 11.6 | 18 | yes |
-| 2026-12-14 A (TT 10:00, YT 16:30) | Boston Tea Party: tea got cheaper [history, trend] | history myths fact-checked | everyone gets this wrong | 31.2 | 1096 | 691 | 10.1 | 18 | yes |
-| 2026-12-14 B (TT 16:00, no YT) | Romans washed clothes in pee [history] | how people really lived | they had no X, so they did Y | 28.0 | – (no YT) | 986 | 12.1 | – | yes (TT only) |
-| 2026-12-14 C (TT 18:00, YT 20:50) | Heroin sold as cough medicine [history] | controversial history | shocking-specific fact | 28.3 | 1150 | 737 | 9.7 | 38 | yes |
-| 2026-12-15 A (TT 10:00, YT 16:35) | Santa red suit / war-propaganda Santa [history, trend] | history myths fact-checked | shocking-specific fact | 32.8 | 0 (sent 12-16 12:49, not refreshed) | 1778 | 16.9 | – | no (new; first try failed in Buffer, sent 12-16 12:49) |
-| 2026-12-15 B (TT 16:00, no YT) | Carrots = WW2 propaganda [history] | strange-but-true history | everyone gets this wrong | 33.3 | – (no YT) | 1211 | 14.5 | – | no (new) |
-| 2026-12-15 C (TT 18:00, YT draft only) | Lead paint coloring book [history] | controversial history | shocking-specific fact | 34.2 | – | 381 | 13.5 | – | no (new) |
-| 2026-12-16 A (TT 10:00, YT draft only) | Diamonds aren't rare [history] | controversial history | shocking-specific fact | 33.3 | – | 499 | 16.8 | – | no (new) |
-| 2026-12-16 B (TT 15:00 test hour, no YT) | Who built Stonehenge [history, trend] | ancient engineering | everyone gets this wrong | 34.1 | – (no YT) | – | – | – | no (new) |
-| 2026-12-16 C (TT 18:00, YT draft only) | Iron maiden is a fake [history] | history myths fact-checked | everyone gets this wrong | 34.0 | – | – | – | – | no (new) |
-| 2026-12-17 A (TT 10:00, YT 10:00) | Bacon breakfast was an ad trick [history] | controversial history | shocking-specific fact | 35.7 | – | – | – | – | no (new) |
-| 2026-12-17 B (TT 16:00, no YT) | Space pen myth: NASA used pencils too [history] | inventions (weird first versions) | everyone gets this wrong | 35.0 | – (no YT) | – | – | – | no (new) |
-| 2026-12-17 C (TT 18:00, YT 18:00 via Metricool) | 1938 alien radio panic was newspaper hype [history] | history myths fact-checked | everyone gets this wrong | 36.7 | – | – | – | – | no (new) |
+| 2026-12-13 C (TT 18:00, YT 20:45) | Marie Antoinette never said "eat cake" [history] | history myths fact-checked | everyone gets this wrong | 31.3 | 1212 | 1039 | 11.5 | 18 | yes |
+| 2026-12-14 A (TT 10:00, YT 16:30) | Boston Tea Party: tea got cheaper [history, trend] | history myths fact-checked | everyone gets this wrong | 31.2 | 1097 | 691 | 10.1 | 18 | yes |
+| 2026-12-14 B (TT 16:00, no YT) | Romans washed clothes in pee [history] | how people really lived | they had no X, so they did Y | 28.0 | – (no YT) | 991 | 12.1 | – | yes (TT only) |
+| 2026-12-14 C (TT 18:00, YT 20:50) | Heroin sold as cough medicine [history] | controversial history | shocking-specific fact | 28.3 | 1171 | 737 | 9.7 | 39 | yes |
+| 2026-12-15 A (TT 10:00, YT 16:35) | Santa red suit / war-propaganda Santa [history, trend] | history myths fact-checked | shocking-specific fact | 32.8 | 1365 (after ~41 h) | 1800 | 16.8 | 25 | yes (TT); YT next run |
+| 2026-12-15 B (TT 16:00, no YT) | Carrots = WW2 propaganda [history] | strange-but-true history | everyone gets this wrong | 33.3 | – (no YT) | 1250 | 14.4 | – | yes (TT only) |
+| 2026-12-15 C (TT 18:00, YT draft only) | Lead paint coloring book [history] | controversial history | shocking-specific fact | 34.2 | – | 434 | 13.5 | – | yes (TT only) |
+| 2026-12-16 A (TT 10:00, YT draft only) | Diamonds aren't rare [history] | controversial history | shocking-specific fact | 33.3 | – | 4061 | 18.6 | – | no (new) |
+| 2026-12-16 B (TT 15:00 test hour, no YT) | Who built Stonehenge [history, trend] | ancient engineering | everyone gets this wrong | 34.1 | – (no YT) | 298 | 12.1 | – | no (new) |
+| 2026-12-16 C (TT 18:00, YT draft only) | Iron maiden is a fake [history] | history myths fact-checked | everyone gets this wrong | 34.0 | – | 631 | 15.0 | – | no (new) |
+| 2026-12-17 A (TT 10:00, YT 10:00) | Bacon breakfast was an ad trick [history] | controversial history | shocking-specific fact | 35.7 | 0 (sent 21:54, not refreshed) | 225 | 14.5 | – | no (new) |
+| 2026-12-17 B (TT 16:00, no YT) | Space pen myth: NASA used pencils too [history] | inventions (weird first versions) | everyone gets this wrong | 35.0 | – (no YT) | 0 (not refreshed) | – | – | no (new) |
+| 2026-12-17 C (TT 18:00, YT 18:00 via Metricool) | 1938 alien radio panic was newspaper hype [history] | history myths fact-checked | everyone gets this wrong | 36.7 | 0 (not refreshed) | 0 (not refreshed) | – | – | no (new) |
+| 2026-12-18 A (TT 10:00, YT 21:58 via Metricool) | Santa hotline: one kid, normal phone [history, trend] | history myths fact-checked | everyone gets this wrong | 31.6 | – | – | – | – | no (new) |
+| 2026-12-18 B (TT 16:00, no YT) | Medieval people drank water [history] | how people really lived | everyone gets this wrong | 32.1 | – (no YT) | – | – | – | no (new) |
+| 2026-12-18 C (TT 18:00, YT 18:10) | Mouthwash ads: fear and fake cold claims [history] | controversial history | shocking-specific fact | 33.5 | – | – | – | – | no (new) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
@@ -197,6 +200,16 @@ tts.py now has a SPOKEN map: years are read naturally ("eighteen seventies") whi
 All three: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 0 (Commons search rate-limited), B 1, C 1 (public domain, see sources.md). All run 3–5 s over the 25–32 s target (Pace scored down); next batch: max 14 sentences.
 2g plans — A: outrage-at-the-past, character the bacon company's ad man, half-clue "thousands of doctors helped", twist "doctors picked bacon… right? Nope, the ad man added it", meaning "ask who's asking". B: disbelief, character the pen maker, half-clue "NASA used pencils too", twist "NASA paid millions… right? Nope, the pen maker did", meaning "Russia bought the same pen". C: disbelief, character the family on the sofa, half-clue "who made up the panic?", twist "newspapers just reported facts… right? Nope, radio took their ad money", meaning "they made radio look dangerous".
 
+## Batch 2026-12-18 — history day 14 (brand TLTY, J-cuts, low-poly, archive images)
+
+| Video | Genre | Format | Title style | Hook type | End type | Length band | Trend | Music | Memes | Hashtags YT / TT | Hook | Curio | Categ | Visual | Pace | Score | YouTube |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A Santa hotline | history | fact-or-fake | question | everyone gets this wrong | verdict + brand closer | normal (31.6 s) | yes (Christmas) | minecraft-beat | 11 + verdict, 4 gags | #shorts #history #historyfacts #santa #factmotion / #learnontiktok #historytok #historyfacts #santa #factmotion | 9 | 8 | 8 | 8 | 8 | 83 | yes, 21:58 (Metricool fallback: Buffer refused the 2nd YouTube post) |
+| B Medieval water | history | top-3 (first test) | number | everyone gets this wrong | verdict + brand closer | normal (32.1 s) | no | pastel-ghost | 12 + verdict, 4 gags | – / #learnontiktok #historytok #history #theyliedtoyou #factmotion | 8 | 8 | 5 | 9 | 8 | 76 | **skipped (lowest score: testing category) – slot B TikTok only** |
+| C Mouthwash | history | fix-chain (history chain) | statement (brand) | shocking-specific fact | verdict + brand closer | normal (33.5 s) | no | beanie-beat | 12 + verdict, 4 gags | #shorts #history #historyfacts #theyliedtoyou #factmotion / #learnontiktok #historytok #historyfacts #mouthwash #factmotion | 9 | 9 | 10 | 9 | 7 | 90 | yes, 18:10 (Buffer) |
+All three: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 0, B 1, C 1 (public domain, see sources.md). 15 sentences each; 2–4 s shorter than 12-17.
+2g plans — A: disbelief, character the kid and the colonel, half-clue "a store ad printed the secret number", twist "he wiped it off… right? Nope, he called the press", meaning "they still do it every year". B: awe, character the townspeople at the conduit, half-clue "three things kill that myth", twist "nobody needed beer… right? Nope, they loved it", meaning "they knew good water from bad". C: outrage-at-the-past, character Edna, half-clue "sold to clean floors", twist "kills germs, so true… right? Nope, colds are viruses", meaning "a court made them say it in ads".
+
 ## Category scores (recompute every run from judged videos)
 
 Score = median YT views of judged videos in that category. Fewer than 3 judged videos = "testing".
@@ -210,12 +223,12 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 | aviation | 1 | – | testing |
 | trains | 1 | – | testing |
 | myths & conspiracies | 2 (+1 TT only) | – | testing (Moon flag 23,828 YT; ship horizon 1,111; bulb cartel TT only 698) |
-| history: controversial | 8 (+2 TT only) | 1191 | ok (heroin 1,150 now judged; lead tinsel 6 YT pulls it down, without it 1,232; asbestos 2,149, leaded petrol 2,216 lead) |
-| history: myths fact-checked | 10 (+2 TT only) | 1230 | ok (tea 1,096 now judged; flat-Earth 3,213 best) |
+| history: controversial | 8 (+3 TT only, +1 new 12-18) | 1195 | ok (leaded petrol 2,218, asbestos 2,165, doctor ads 1,695 lead; lead tinsel 7 pulls it down) |
+| history: myths fact-checked | 10 (+2 TT only, +1 new 12-18) | 1232 | ok (flat-Earth 3,213 best; Santa suit 1,365 after 41 h) |
 | history: ancient engineering | 0 (+2 TT only) | – | testing (Roman concrete TT 3,955; desert ice house TT 773) |
-| history: strange-but-true | 0 (+2 TT only, +1 new 12-15) | – | testing (Red Flag TT 707, Christmas card TT 697; carrots 12-15 TT only) |
+| history: strange-but-true | 0 (+3 TT only) | – | testing (carrots TT 1,250, Red Flag 707, Christmas card 697) |
 | history: inventions (weird first versions) | 2 (+1 TT only, +1 new 12-17) | – | testing (traffic light 1,134, Christmas lights 1,181 YT; first flight TT only 939) |
-| history: how people really lived | 0 (+2 TT only) | – | testing (knocker-upper TT 1,231; Roman pee laundry TT 986) |
+| history: how people really lived | 0 (+2 TT only, +1 new 12-18) | – | testing (knocker-upper TT 1,231; Roman pee laundry TT 991) |
 | history: famous mistakes & what changed | 0 (+1 TT only) | – | testing (Vasa warship 12-13, TT only) |
 
 | Angle (the hook's stakes) | Judged | Median YT views |
@@ -276,6 +289,9 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 | sax (4th) | 4 (+ bacon breakfast) | – | 2026-12-17 A |
 | purple-visualizer (6th) | 6 (+ space pen) | – | 2026-12-17 B |
 | red-visualizer (5th) | 5 (+ alien panic) | – | 2026-12-17 C |
+| minecraft-beat (3rd) | 3 (+ Santa hotline) | – | 2026-12-18 A |
+| pastel-ghost (2nd) | 2 (+ medieval water) | – | 2026-12-18 B |
+| beanie-beat (5th) | 5 (+ mouthwash) | – | 2026-12-18 C |
 
 ## Learnings so far (rewrite as data grows; keep it short)
 - 2026-12-03: Data still thin (about 3 days). The strongest signal is the **angle**, not the category: danger hooks
@@ -315,6 +331,10 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
   Buffer still takes only 1 YouTube post per day (same error as 12-15), so the 2nd went out via Metricool as the emergency fallback. Three older YouTube drafts (lead paint, diamonds, iron maiden) still wait for the owner.
   One-time publish tasks are still refused in scheduled runs → fixed times in Buffer (fallback d), own leftover drafts deleted. A `draftId` post gets a new ID and the old draft stays: always delete it.
 
+- 2026-12-18: Diamonds is the new TikTok hit: 4,061 views with 18.6 s watch time, the longest so far (controversial + brand). Santa suit reached 1,365 YT after 41 h, above the myth median (1,232). Guess-first is weak again (Stonehenge TT 298, 12.1 s).
+  Both 12-17 YouTube posts went out in the evening (18:05 via Metricool, bacon only at 21:54 instead of 10:00). Under "max 2 per 24 h" that leaves 18:10 and 21:58 today. Buffer again took only 1 YouTube post per day, so the 2nd went to Metricool as fallback. The late post pushes tomorrow back too: first free YouTube time on 12-19 is after 18:13.
+  One-time publish tasks are still refused in scheduled runs → fixed times in Buffer (fallback d). Lead paint, diamonds and iron maiden are still YouTube drafts waiting for the owner; diamonds is the strongest candidate.
+
 ## Weekly reports
 
 ### Wochenbericht 2026-12-13 (06.12.–13.12., Buffer metrics as of 13.12. ~16:20 UTC, Metricool YT evolution)
@@ -342,3 +362,4 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 | 2026-12-03 | Moon flag myth | YouTube | fallback | 1/20 |
 | 2026-12-01 | Tire grooves, water tower, chimney spiral (3 posts, from before Buffer) | YouTube | regular | found in planner 12-15: really 4/20 used |
 | 2026-12-17 | Alien panic (slot C) | YouTube | fallback (Buffer: max 1 YouTube post per day) | 5/20 |
+| 2026-12-18 | Santa hotline (slot A) | YouTube | fallback (Buffer: max 1 YouTube post per day) | 6/20 |
