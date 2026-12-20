@@ -397,6 +397,25 @@ Schedule change 2026-12-18 (owner): YouTube diamonds moved from draft to 12-18 1
 - Virality score: 5 of 6 lowest-scored (TT only, judged) stayed ≤ 1,231 TT → predicts flops well; highest score (vomitorium 85) only 1,373 YT / 1,200 TT → does not predict hits.
 - Tracker (YPP, thresholds checked 2026-12-13): subscribers 53 (12-06: 47, +6/week); YT views last 90 days ≈ 108,900 (Buffer; channel started 2026-11-27; counts all views, not only engaged). Uploads in 90 days: met. Stage 1 (500 subs + 3 M Shorts views): 10.6 % / 3.6 %. Stage 2 (1,000 subs + 10 M; new channels from 2027-02-01: 20 M): 5.3 % / 1.1 % (0.5 %). Current pace ~24 k YT views/week and ~6–9 subs/week → neither stage reachable without a breakout video (subs alone ≈ 50–75 weeks to 500).
 
+### Wochenbericht 2026-12-20 (Mon 14.12.–Sun 20.12., as of 17:50 CET; Buffer metrics YT 19.12. 13:42 UTC, TT 20.12. 09:25 UTC)
+- Posts: YT 8 (7 Shorts + 1 long video not from the pipeline), TT 18 (26 total); Einstein TT 18:00 and lightning YT 18:10 were still scheduled. Views: YT 8,396 (Mon–Sun before 18,207, −54 %), TT 14,495 (30,541, −53 %), total 22,891 (48,748, −53 %). Likes 311 (731), comments 12 (17). TT avg watch 13.5 s (11.6).
+- Fewer posts (26 vs. 37) and fresher numbers explain part of the drop. Median per video: TT judged 681 (prev. week 809), YT judged 1,203 (prev. 1,220).
+- Top (judged): diamonds TT 4,083; Santa suit TT 1,822 / YT 1,447. Flop: alien panic TT 258, Stonehenge TT 301, Santa hotline TT 309.
+
+| Format (this week, TT, judged) | Videos | Median TT views | Avg watch s | Note |
+|---|---|---|---|---|
+| fix-chain (history chain) | 5 | 738 | 14.1 | diamonds 4,083; the rest 435–997 |
+| fact-or-fake | 5 | 697 | 14.5 | Santa suit 1,822, space pen 1,031 |
+| guess-first | 2 | – | 13.2 | carrots 1,250, Stonehenge 301 |
+| what-if / top-3 (first tests) | 1 / 1 | – | 11.2 / 13.7 | alien panic 258, medieval water 355 |
+
+- Categories (TT): controversial 637 (4), myths 664 (5): no clear winner, single hits decide. Trend 503 (4) vs. no trend 701 (10). Titles: statement 1,260 (4), question 738 (5), number 435 (5). Hours: 10:00 697 (5), 16:00 1,014 (4), 18:00 550 (4), reverses last week's 18:00 lead. All small samples.
+- Virality score: no prediction this week. Rank correlation with views TT −0.19 (14 videos), YT −0.30 (5). Score >= 82: median 536 TT; below 82: 997 TT. TT watch time tracks views better (+0.52).
+- Two-week test (0c): no test video was 48 h old yet. Provisional TT: gladiators 112, space 47, lightning 213 views. No pipeline rules changed (freeze).
+- Problems: mouthwash YT (score 90) failed 12-19 18:15 ("daily posting limit") and is still an error in Buffer; lead paint + iron maiden still YT drafts. No YT post on 12-15. Santa suit YT went out 12-16 12:49 instead of 12-15 16:35, bacon YT 21:54 instead of 10:00, diamonds YT 12-19 10:48. No duplicates.
+- A 32-minute space video was uploaded to YouTube outside Buffer on 12-19 06:27 (4 views at the last refresh). Together with diamonds it may have used up that day's limit (not confirmed).
+- Tracker (YPP, thresholds checked 2026-12-20 via secondary sources): subscribers 55 (12-13: 53, +2/week); YT views last 90 days 120,369 (Metricool, all views, not only engaged; no data for 12-18 to 12-20). Stage 1 (500 subs + 3 uploads + 3 M): 11.0 % / met / 4.0 %. Stage 2 (1,000 subs + 10 M; new channels from 2027-02-01: 20 M): 5.5 % / 1.2 % (0.6 %). Estimate at +2 subs/week: ~220 weeks to 500, ~470 to 1,000. Views ~1,500/day (12-14 to 12-17) = ~136 k per 90 days, so the view goals are not reachable at this pace.
+
 ## Metricool posts (free plan: 20 published per calendar month; 2 kept in reserve)
 | Date | Video | Network | Reason (third / reset / fallback) | Used this month |
 |---|---|---|---|---|
