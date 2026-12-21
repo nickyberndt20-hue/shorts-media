@@ -69,12 +69,14 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-17 A (TT 10:00, YT 10:00) | Bacon breakfast was an ad trick [history] | controversial history | shocking-specific fact | 35.7 | 1147 | 535 | 17.1 | 24 | yes |
 | 2026-12-17 B (TT 16:00, no YT) | Space pen myth: NASA used pencils too [history] | inventions (weird first versions) | everyone gets this wrong | 35.0 | – (no YT) | 1028 | 18.9 | – | yes (TT only) |
 | 2026-12-17 C (TT 18:00, YT 18:00 via Metricool) | 1938 alien radio panic was newspaper hype [history] | history myths fact-checked | everyone gets this wrong | 36.7 | 1234 | 258 | 11.3 | 7 | yes |
-| 2026-12-18 A (TT 10:00, YT 21:58 via Metricool) | Santa hotline: one kid, normal phone [history, trend] | history myths fact-checked | everyone gets this wrong | 31.6 | 1090 | 306 | 12.2 | – | no (< 48 h) |
-| 2026-12-18 B (TT 16:00, no YT) | Medieval people drank water [history] | how people really lived | everyone gets this wrong | 32.1 | – (no YT) | 353 | 13.6 | – | no (< 48 h) |
-| 2026-12-18 C (TT 18:00, YT 18:10) | Mouthwash ads: fear and fake cold claims [history] | controversial history | shocking-specific fact | 33.5 | – | 640 | 13.8 | – | no (< 48 h; YT post failed in Buffer 12-19) |
-| 2026-12-19 A (TT 10:00, no YT) | Gladiators: 9 in 10 walked out alive [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.2 | – (no YT) | 93 | 10.8 | – | no (new) |
-| 2026-12-19 C (TT 18:00, no YT) | Space without a suit: no explosion, no instant ice [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 24.8 | – (no YT) | 0 | 0 | – | no (new, not refreshed) |
-| 2026-12-20 A (TT 10:00, YT 18:10) | Lightning: the metal shell saves you, not the tires [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 22.0 | – | – | – | – | no (new) |
+| 2026-12-18 A (TT 10:00, YT 21:58 via Metricool) | Santa hotline: one kid, normal phone [history, trend] | history myths fact-checked | everyone gets this wrong | 31.6 | 1127 | 309 | 12.0 | 8 | yes |
+| 2026-12-18 B (TT 16:00, no YT) | Medieval people drank water [history] | how people really lived | everyone gets this wrong | 32.1 | – (no YT) | 355 | 13.7 | – | yes (TT only) |
+| 2026-12-18 C (TT 18:00, YT 18:10) | Mouthwash ads: fear and fake cold claims [history] | controversial history | shocking-specific fact | 33.5 | – | 647 | 13.7 | – | yes (TT only; YT post failed in Buffer 12-19) |
+| 2026-12-19 A (TT 10:00, no YT) | Gladiators: 9 in 10 walked out alive [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.2 | – (no YT) | 112 | 10.3 | – | no (< 48 h) |
+| 2026-12-19 C (TT 18:00, no YT) | Space without a suit: no explosion, no instant ice [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 24.8 | – (no YT) | 47 | 12.9 | – | no (< 48 h) |
+| 2026-12-20 A (TT 10:00, YT 18:10) | Lightning: the metal shell saves you, not the tires [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 22.0 | 0 (not refreshed) | 213 | 11.2 | – | no (new) |
+| 2026-12-21 A (TT 10:00, no YT) | Wild West towns banned guns [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.4 | – (no YT) | – | – | – | no (new) |
+| 2026-12-21 C (TT 18:00, YT 18:15) | Quicksand can't pull you under [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.0 | – | – | – | – | no (new) |
 | 2026-12-20 C (TT 18:00, no YT) | Einstein never failed math [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.7 | – (no YT) | – | – | – | no (new) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
@@ -232,6 +234,16 @@ Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 1 
 Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 0, C 1 (1896 school certificate, public domain) · 11 spoken lines each ("right?" counted on its own).
 2g plans — A: awe/tension, character the family in the car, half-clue "you were told the tires save them", twist "everyone gets fried… right? Nope, the shell carries it around them", meaning "shut the windows, hands off metal". C: disbelief, character the teen student, half-clue "a newspaper column said he flunked", twist "he really failed an exam… right? Nope, languages sank him", meaning "he was two years too young".
 
+## Batch 2026-12-21 — day 3 of the two-week test (PIPELINE 0c: 1 physics + 1 history)
+
+| Video | Genre | Format | Title style | Hook type | End type | Length band | Trend | Music | Memes | Hashtags YT / TT | Hook | Curio | Categ | Visual | Pace | Score | YouTube |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A Wild West gun bans (Test: 12-19) | history | fact-or-fake | statement (brand) | everyone gets this wrong | verdict + brand closer | short (23.4 s) | no | red-visualizer | 9 + verdict, 3 gags | – / #learnontiktok #historytok #history #wildwest #factmotion | 7 | 8 | 8 | 8 | 9 | 78 | **skipped (lower score) – slot A TikTok only** |
+| C Quicksand (Test: 12-19) | physics | fact-or-fake | statement (brand) | shocking-specific fact | verdict + brand closer | short (21.0 s) | no | purple-visualizer | 8 + verdict, 3 gags | #shorts #physics #science #theyliedtoyou #factmotion / #learnontiktok #sciencetok #physics #theyliedtoyou #factmotion | 9 | 8 | 5 | 9 | 9 | 80 | yes, 18:15 (higher score; 18:15 instead of 18:10 to stay past 24 h after the 12-20 18:10:10 post) |
+Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 0 (Wikimedia Commons API answered 429 every try), C 0 · 11 spoken lines each ("right?" counted on its own).
+Posting: one-time publish tasks could not be created from this scheduled run (needs owner approval), so all three posts were scheduled in Buffer with customScheduled (fallback d) and the drafts deleted.
+2g plans — A: disbelief, character the cowboy handing in his gun, half-clue "took your gun at the door", twist "the famous gunfight proves it was wild… right? Nope, lawmen were enforcing the gun ban", meaning "under two killings a year". C: tension/awe, character the explorer, half-clue "twice as dense as you", twist "just yank your leg out… right? Nope, that takes the force to lift a car", meaning "wiggle slowly, lean back, float free".
+
 ## Category scores (recompute every run from judged videos)
 
 Score = median YT views of judged videos in that category. Fewer than 3 judged videos = "testing".
@@ -318,6 +330,8 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 | ah-music (5th) | 5 (+ space without a suit) | – | 2026-12-19 C |
 | psycho-edit (5th) | 5 (+ lightning vs. car) | – | 2026-12-20 A |
 | dragonfly-jazz (3rd) | 3 (+ Einstein and math) | – | 2026-12-20 C |
+| red-visualizer (6th) | 6 (+ Wild West) | – | 2026-12-21 A |
+| purple-visualizer (7th) | 7 (+ quicksand) | – | 2026-12-21 C |
 
 ## Learnings so far (rewrite as data grows; keep it short)
 - 2026-12-03: Data still thin (about 3 days). The strongest signal is the **angle**, not the category: danger hooks
@@ -367,6 +381,7 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 - 2026-12-20 (test day 2): First test videos are too fresh to read (gladiators 93 TT, 10.8 s; space without a suit not refreshed). YouTube: alien panic 1,234, bacon 1,147, Santa hotline 1,090, all near the usual 1,100–1,250. TikTok: space pen 1,028 (18.9 s), mouthwash 640, medieval water 353, Santa hotline 306.
   Diamonds did reach YouTube after all: sent 12-19 10:48, 1,168 views after < 1 day. Because of that, mouthwash (planned 12-19 18:15) failed with "The daily posting limit for this channel has been reached!" and still sits in Buffer as a failed post; left untouched, the owner decides.
   One-time publish tasks are still refused in scheduled runs -> all 3 posts use fixed times in Buffer (fallback d), own leftover draft deleted.
+- 2026-12-21: First test videos (20-24 s, 0c) start weak on TikTok so far: gladiators 112, space 47, lightning 213 views after 1-2 days, avg watch 10-13 s (about half the length). Too early to judge (< 48 h); evaluation stays on 2027-01-03.
 
 ## Weekly reports
 
