@@ -78,6 +78,8 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-21 A (TT 10:00, no YT) | Wild West towns banned guns [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.4 | – (no YT) | 0 (not refreshed) | – | – | no (new) |
 | 2026-12-21 C (TT 18:00, YT 18:15) | Quicksand can't pull you under [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.0 | 981 | 0 (not refreshed) | – | – | no (new) |
 | 2026-12-20 C (TT 18:00, no YT) | Einstein never failed math [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.7 | – (no YT) | 845 | 10.2 | – | no (< 48 h) |
+| 2026-12-22 A (TT 10:00, no YT) | Penny from a skyscraper can't kill you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.2 | – (no YT) | – | – | – | no (new) |
+| 2026-12-22 C (TT 18:00, YT 18:25) | Paul Revere never yelled "The British are coming" [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.7 | – | – | – | – | no (new) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
@@ -244,6 +246,16 @@ Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 0 
 Posting: one-time publish tasks could not be created from this scheduled run (needs owner approval), so all three posts were scheduled in Buffer with customScheduled (fallback d) and the drafts deleted.
 2g plans — A: disbelief, character the cowboy handing in his gun, half-clue "took your gun at the door", twist "the famous gunfight proves it was wild… right? Nope, lawmen were enforcing the gun ban", meaning "under two killings a year". C: tension/awe, character the explorer, half-clue "twice as dense as you", twist "just yank your leg out… right? Nope, that takes the force to lift a car", meaning "wiggle slowly, lean back, float free".
 
+## Batch 2026-12-22 — day 4 of the two-week test (PIPELINE 0c: 1 physics + 1 history)
+
+| Video | Genre | Format | Title style | Hook type | End type | Length band | Trend | Music | Memes | Hashtags YT / TT | Hook | Curio | Categ | Visual | Pace | Score | YouTube |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A Falling penny (Test: 12-19) | physics | fact-or-fake | statement (brand) | shocking-specific fact | verdict + brand closer | short (21.2 s) | no | minecraft-beat | 8 + verdict, 3 gags | – / #learnontiktok #sciencetok #physics #penny #factmotion | 9 | 8 | 5 | 8 | 9 | 78 | **skipped (lower score) – slot A TikTok only** |
+| C Paul Revere (Test: 12-19) | history | fact-or-fake | statement (brand) | everyone gets this wrong | verdict + brand closer | short (23.7 s) | no | beanie-beat | 8 + verdict, 3 gags | #shorts #history #historyfacts #theyliedtoyou #factmotion / #learnontiktok #historytok #historyfacts #theyliedtoyou #factmotion | 8 | 8 | 8 | 8 | 9 | 81 | yes, 18:25 (higher score; 18:25 to stay past 24 h after the 12-21 post sent 18:18:57) |
+Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 0, C 1 (Atlantic Monthly 1861 first printing, Wikimedia Commons, public domain; only the 330 px thumbnail, bigger sizes 429) · 11 spoken lines each ("right?" counted on its own).
+Posting: one-time publish tasks could not be created from this scheduled run (needs owner approval), so all three posts were scheduled in Buffer with customScheduled (fallback d); the one draft created first (penny TikTok) was deleted.
+2g plans — A: disbelief/relief, character the pedestrian looking up, half-clue "flat and super light", twist "taller building = deadlier penny… right? Nope, it stops speeding up after 50 ft", meaning "it feels like a flick". C: outrage-at-the-past (poem rewrote it), character the rider, half-clue "a famous poem got him wrong", twist "he rode all the way to Concord… right? Nope, a patrol caught him", meaning "another rider made it".
+
 ## Category scores (recompute every run from judged videos)
 
 Score = median YT views of judged videos in that category. Fewer than 3 judged videos = "testing".
@@ -256,7 +268,7 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 | ships | 1 | – | testing |
 | aviation | 1 | – | testing |
 | trains | 1 | – | testing |
-| myths & conspiracies | 2 (+1 TT only) | – | testing (Moon flag 24,037 YT; ship horizon 1,179; bulb cartel TT only 698) |
+| myths & conspiracies | 2 (+2 TT only, +3 new) | – | testing (Moon flag 24,037 YT; ship horizon 1,179; bulb cartel TT only 698) |
 | history: controversial | 10 (+4 TT only, +1 new 12-18) | 1186 | ok (leaded petrol 2,218, asbestos 2,175, doctor ads 1,704 lead; diamonds 1,168 YT after 17 h, not judged; lead tinsel 10 pulls it down) |
 | history: myths fact-checked | 12 (+3 TT only, +3 new 12-18 to 12-20) | 1239 | ok (flat-Earth 3,213 best; Santa suit 1,447; alien panic 1,234) |
 | history: ancient engineering | 0 (+2 TT only) | – | testing (Roman concrete TT 3,955; desert ice house TT 773) |
@@ -332,6 +344,8 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 | dragonfly-jazz (3rd) | 3 (+ Einstein and math) | – | 2026-12-20 C |
 | red-visualizer (6th) | 6 (+ Wild West) | – | 2026-12-21 A |
 | purple-visualizer (7th) | 7 (+ quicksand) | – | 2026-12-21 C |
+| minecraft-beat (4th) | 4 (+ falling penny) | – | 2026-12-22 A |
+| beanie-beat (6th) | 6 (+ Paul Revere) | – | 2026-12-22 C |
 
 ## Learnings so far (rewrite as data grows; keep it short)
 - 2026-12-03: Data still thin (about 3 days). The strongest signal is the **angle**, not the category: danger hooks
@@ -382,6 +396,7 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
   Diamonds did reach YouTube after all: sent 12-19 10:48, 1,168 views after < 1 day. Because of that, mouthwash (planned 12-19 18:15) failed with "The daily posting limit for this channel has been reached!" and still sits in Buffer as a failed post; left untouched, the owner decides.
   One-time publish tasks are still refused in scheduled runs -> all 3 posts use fixed times in Buffer (fallback d), own leftover draft deleted.
 - 2026-12-21: First test videos (20-24 s, 0c) start weak on TikTok so far: gladiators 112, space 47, lightning 213 views after 1-2 days, avg watch 10-13 s (about half the length). Too early to judge (< 48 h); evaluation stays on 2027-01-03.
+- 2026-12-22: Test days 1–2 judged on TikTok only: gladiators 113 views (10.4 s), space without a suit 56 (13.4 s) – both far below the TikTok median; 12-20 lightning (810, 15.4 s) and Einstein (845) look better but are < 48 h. YouTube for test videos so far ~1,000 (lightning 1,056, quicksand 981 after 11 h). Too early to judge the test.
 
 ## Weekly reports
 
