@@ -77,7 +77,7 @@
   "brightness": 1685,
   "loud": 0.494,
   "mood": "energetic",
-  "source": "TikTok saved sound, screen recording 2026-12-04: \"AH MUSIC - Originalton\" (AH\u266aMUSIC\u97f3\u4e50)"
+  "source": "TikTok saved sound, screen recording 2026-12-04: \"AH MUSIC - Originalton\" (AH♪MUSIC音乐)"
  },
  "want-to-love": {
   "file": "want-to-love.m4a",
@@ -138,5 +138,55 @@
   "loud": 0.16,
   "mood": "calm",
   "source": "Spotify screen recording via TikTok (@nxstalgia.audios): Pastel Ghost, dreamy, has sung vocals -> keep music lower under the voice, added 2026-12-10"
+ },
+ "dark-beach": {
+  "file": "dark-beach.m4a",
+  "dur": 99.1,
+  "bpm": 75,
+  "start": 25.9,
+  "brightness": 2187,
+  "loud": 0.179,
+  "mood": "calm",
+  "source": "\"If The World Hates You\" – Dark Beach, uploaded by owner 2026-12-22"
+ },
+ "simpsonwave": {
+  "file": "simpsonwave.m4a",
+  "dur": 126.6,
+  "bpm": 120,
+  "start": 86.4,
+  "brightness": 1976,
+  "loud": 0.197,
+  "mood": "calm",
+  "source": "\"Simpsonwave 1995\", uploaded by owner 2026-12-22"
+ },
+ "wiv-i-love-u": {
+  "file": "wiv-i-love-u.m4a",
+  "dur": 122.9,
+  "bpm": 120,
+  "start": 68.9,
+  "brightness": 1167,
+  "loud": 0.23,
+  "mood": "calm",
+  "source": "wiv – \"i love u.\", uploaded by owner 2026-12-22"
+ },
+ "vanished-slowed": {
+  "file": "vanished-slowed.m4a",
+  "dur": 71.8,
+  "bpm": 100,
+  "start": 32.8,
+  "brightness": 3030,
+  "loud": 0.197,
+  "mood": "calm",
+  "source": "\"Vanished\" (best part, slowed), uploaded by owner 2026-12-22"
+ },
+ "roi-miss-u": {
+  "file": "roi-miss-u.m4a",
+  "dur": 120.1,
+  "bpm": 75,
+  "start": 52.9,
+  "brightness": 1426,
+  "loud": 0.255,
+  "mood": "calm",
+  "source": "roi – \"did i tell u that i miss u\" (instrumental), uploaded by owner 2026-12-22"
  }
 }

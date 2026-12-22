@@ -24,3 +24,13 @@ Use via `bgm.load(name, DUR, SR, drop_t=...)` — see PIPELINE 3.4a. No talking 
 Tracks added 2026-12-04 come from screen recordings of the owner's TikTok sound list; tempo and mood were estimated automatically
 (no listening check), so correct them in index.json if a track feels wrong. Sound from the phone UI may be in the first/last seconds;
 `start` skips the beginning and `bgm.load` always cuts the last 5 s.
+
+Added 2026-12-22 (MP3 uploads from the owner; tempo, mood and `start` estimated automatically, no listening check):
+
+| Track | Mood | Tempo | Source |
+|---|---|---|---|
+| dark-beach | calm | ~75 | "If The World Hates You" – Dark Beach |
+| simpsonwave | calm | ~120 | "Simpsonwave 1995" |
+| wiv-i-love-u | calm | ~120 | wiv – "i love u." |
+| vanished-slowed | calm | ~100 | "Vanished" (best part, slowed) |
+| roi-miss-u | calm | ~75 | roi – "did i tell u that i miss u" (instrumental) |
