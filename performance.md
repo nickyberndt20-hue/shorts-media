@@ -63,21 +63,21 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-15 A (TT 10:00, YT 16:35) | Santa red suit / war-propaganda Santa [history, trend] | history myths fact-checked | shocking-specific fact | 32.8 | 1447 | 1819 | 16.7 | 25 | yes |
 | 2026-12-15 B (TT 16:00, no YT) | Carrots = WW2 propaganda [history] | strange-but-true history | everyone gets this wrong | 33.3 | – (no YT) | 1250 | 14.4 | – | yes (TT only) |
 | 2026-12-15 C (TT 18:00, YT draft only) | Lead paint coloring book [history] | controversial history | shocking-specific fact | 34.2 | – | 435 | 13.4 | – | yes (TT only) |
-| 2026-12-16 A (TT 10:00, YT 12-19 10:48) | Diamonds aren't rare [history] | controversial history | shocking-specific fact | 33.3 | 1168 | 4080 | 18.5 | – | yes (TT); YT no (sent 12-19 10:48) |
+| 2026-12-16 A (TT 10:00, YT 12-19 10:48) | Diamonds aren't rare [history] | controversial history | shocking-specific fact | 33.3 | 1303 | 4084 | 18.5 | – | yes |
 | 2026-12-16 B (TT 15:00 test hour, no YT) | Who built Stonehenge [history, trend] | ancient engineering | everyone gets this wrong | 34.1 | – (no YT) | 301 | 12.0 | – | yes (TT only) |
 | 2026-12-16 C (TT 18:00, YT draft only) | Iron maiden is a fake [history] | history myths fact-checked | everyone gets this wrong | 34.0 | – | 662 | 14.8 | – | yes (TT only) |
-| 2026-12-17 A (TT 10:00, YT 10:00) | Bacon breakfast was an ad trick [history] | controversial history | shocking-specific fact | 35.7 | 1147 | 535 | 17.1 | 24 | yes |
-| 2026-12-17 B (TT 16:00, no YT) | Space pen myth: NASA used pencils too [history] | inventions (weird first versions) | everyone gets this wrong | 35.0 | – (no YT) | 1028 | 18.9 | – | yes (TT only) |
-| 2026-12-17 C (TT 18:00, YT 18:00 via Metricool) | 1938 alien radio panic was newspaper hype [history] | history myths fact-checked | everyone gets this wrong | 36.7 | 1234 | 258 | 11.3 | 7 | yes |
-| 2026-12-18 A (TT 10:00, YT 21:58 via Metricool) | Santa hotline: one kid, normal phone [history, trend] | history myths fact-checked | everyone gets this wrong | 31.6 | 1127 | 309 | 12.0 | 8 | yes |
+| 2026-12-17 A (TT 10:00, YT 10:00) | Bacon breakfast was an ad trick [history] | controversial history | shocking-specific fact | 35.7 | 1154 | 536 | 17.1 | 24 | yes |
+| 2026-12-17 B (TT 16:00, no YT) | Space pen myth: NASA used pencils too [history] | inventions (weird first versions) | everyone gets this wrong | 35.0 | – (no YT) | 1032 | 19.0 | – | yes (TT only) |
+| 2026-12-17 C (TT 18:00, YT 18:00 via Metricool) | 1938 alien radio panic was newspaper hype [history] | history myths fact-checked | everyone gets this wrong | 36.7 | 1248 | 258 | 11.2 | 7 | yes |
+| 2026-12-18 A (TT 10:00, YT 21:58 via Metricool) | Santa hotline: one kid, normal phone [history, trend] | history myths fact-checked | everyone gets this wrong | 31.6 | 1148 | 312 | 11.9 | 8 | yes |
 | 2026-12-18 B (TT 16:00, no YT) | Medieval people drank water [history] | how people really lived | everyone gets this wrong | 32.1 | – (no YT) | 355 | 13.7 | – | yes (TT only) |
 | 2026-12-18 C (TT 18:00, YT 18:10) | Mouthwash ads: fear and fake cold claims [history] | controversial history | shocking-specific fact | 33.5 | – | 647 | 13.7 | – | yes (TT only; YT post failed in Buffer 12-19) |
-| 2026-12-19 A (TT 10:00, no YT) | Gladiators: 9 in 10 walked out alive [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.2 | – (no YT) | 112 | 10.3 | – | no (< 48 h) |
-| 2026-12-19 C (TT 18:00, no YT) | Space without a suit: no explosion, no instant ice [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 24.8 | – (no YT) | 47 | 12.9 | – | no (< 48 h) |
-| 2026-12-20 A (TT 10:00, YT 18:10) | Lightning: the metal shell saves you, not the tires [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 22.0 | 0 (not refreshed) | 213 | 11.2 | – | no (new) |
-| 2026-12-21 A (TT 10:00, no YT) | Wild West towns banned guns [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.4 | – (no YT) | – | – | – | no (new) |
-| 2026-12-21 C (TT 18:00, YT 18:15) | Quicksand can't pull you under [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.0 | – | – | – | – | no (new) |
-| 2026-12-20 C (TT 18:00, no YT) | Einstein never failed math [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.7 | – (no YT) | – | – | – | no (new) |
+| 2026-12-19 A (TT 10:00, no YT) | Gladiators: 9 in 10 walked out alive [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.2 | – (no YT) | 113 | 10.4 | – | yes (TT only) |
+| 2026-12-19 C (TT 18:00, no YT) | Space without a suit: no explosion, no instant ice [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 24.8 | – (no YT) | 56 | 13.4 | – | yes (TT only) |
+| 2026-12-20 A (TT 10:00, YT 18:10) | Lightning: the metal shell saves you, not the tires [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 22.0 | 1056 | 810 | 15.4 | – | no (< 48 h) |
+| 2026-12-21 A (TT 10:00, no YT) | Wild West towns banned guns [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.4 | – (no YT) | 0 (not refreshed) | – | – | no (new) |
+| 2026-12-21 C (TT 18:00, YT 18:15) | Quicksand can't pull you under [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.0 | 981 | 0 (not refreshed) | – | – | no (new) |
+| 2026-12-20 C (TT 18:00, no YT) | Einstein never failed math [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.7 | – (no YT) | 845 | 10.2 | – | no (< 48 h) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
