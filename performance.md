@@ -80,6 +80,8 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-20 C (TT 18:00, no YT) | Einstein never failed math [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.7 | – (no YT) | 898 | 10.5 | – | yes (TT only) |
 | 2026-12-22 A (TT 10:00, no YT) | Penny from a skyscraper can't kill you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.2 | – (no YT) | 0 (not refreshed) | – | – | no (new) |
 | 2026-12-22 C (TT 18:00, YT 18:25) | Paul Revere never yelled "The British are coming" [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.7 | 1135 | 0 (not refreshed) | – | 9 | no (new) |
+| 2026-12-23 A (TT 10:00, YT 18:30) | Washington's teeth were never wood [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 24.1 | – | – | – | – | no (new) |
+| 2026-12-23 C (TT 18:00, no YT) | Jumping in a falling elevator won't save you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 23.4 | – (no YT) | – | – | – | no (new) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
@@ -256,6 +258,16 @@ Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 0,
 Posting: one-time publish tasks could not be created from this scheduled run (needs owner approval), so all three posts were scheduled in Buffer with customScheduled (fallback d); the one draft created first (penny TikTok) was deleted.
 2g plans — A: disbelief/relief, character the pedestrian looking up, half-clue "flat and super light", twist "taller building = deadlier penny… right? Nope, it stops speeding up after 50 ft", meaning "it feels like a flick". C: outrage-at-the-past (poem rewrote it), character the rider, half-clue "a famous poem got him wrong", twist "he rode all the way to Concord… right? Nope, a patrol caught him", meaning "another rider made it".
 
+## Batch 2026-12-23 — day 5 of the two-week test (PIPELINE 0c: 1 physics + 1 history)
+
+| Video | Genre | Format | Title style | Hook type | End type | Length band | Trend | Music | Memes | Hashtags YT / TT | Hook | Curio | Categ | Visual | Pace | Score | YouTube |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A Washington's teeth (Test: 12-19) | history | fact-or-fake | statement (brand) | everyone gets this wrong | verdict + brand closer | short (24.1 s) | no | sax | 7 + verdict, 3 gags | #shorts #history #historyfacts #georgewashington #factmotion / #learnontiktok #historytok #historyfacts #georgewashington #factmotion | 8 | 8 | 8 | 8 | 8 | 80 | yes, 18:30 (tie, higher category score wins; 18:30 to stay past 24 h after the 12-22 post sent 18:25:12) |
+| C Falling elevator jump (Test: 12-19) | physics | fact-or-fake | statement (brand) | shocking-specific fact | verdict + brand closer | short (23.4 s) | no | dark-fantasy | 8 + verdict, 3 gags | – / #learnontiktok #sciencetok #physics #theyliedtoyou #factmotion | 9 | 8 | 5 | 9 | 9 | 80 | **skipped (tie, lower category score) – slot C TikTok only** |
+Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: 0 (Wikimedia Commons API "too busy" for A) · 11 spoken lines each ("right?" counted on its own). A has only 7 memes: no meme/gag allowed 9.8-15.4 s around the enslaved-people beat (2e).
+Posting: one-time publish tasks refused again in the scheduled run (needs owner approval) -> all three posts scheduled in Buffer with customScheduled (fallback d); the one draft created first (Washington TikTok) was deleted.
+2g plans — A: disbelief/outrage, character the president with one tooth, half-clue "one real tooth left", twist "someone just made up the wood… right? Nope, wine-stained ivory looked like wood grain", meaning "the real story is darker than wood". C: tension, character the rider, half-clue "highway speed", twist "you're doomed… right? Nope, several cables + safety brakes", meaning "elevators almost never free-fall".
+
 ## Category scores (recompute every run from judged videos)
 
 Score = median YT views of judged videos in that category. Fewer than 3 judged videos = "testing".
@@ -397,6 +409,7 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
   One-time publish tasks are still refused in scheduled runs -> all 3 posts use fixed times in Buffer (fallback d), own leftover draft deleted.
 - 2026-12-21: First test videos (20-24 s, 0c) start weak on TikTok so far: gladiators 112, space 47, lightning 213 views after 1-2 days, avg watch 10-13 s (about half the length). Too early to judge (< 48 h); evaluation stays on 2027-01-03.
 - 2026-12-22: Test days 1–2 judged on TikTok only: gladiators 113 views (10.4 s), space without a suit 56 (13.4 s) – both far below the TikTok median; 12-20 lightning (810, 15.4 s) and Einstein (845) look better but are < 48 h. YouTube for test videos so far ~1,000 (lightning 1,056, quicksand 981 after 11 h). Too early to judge the test.
+- 2026-12-23: Now judged: lightning 1,065 YT / 811 TT (15.5 s watch, best test video so far), Einstein 898 TT (10.5 s). Younger test videos: Wild West 796 TT (13.0 s), quicksand 1,043 YT / 712 TT (10.2 s), Paul Revere 1,135 YT; penny and Revere TikToks not refreshed. YouTube for test videos stays ~1,050-1,150, same as before the test.
 
 ## Weekly reports
 
