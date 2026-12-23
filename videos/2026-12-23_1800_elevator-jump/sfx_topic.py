@@ -1,0 +1,10 @@
+def creak(d=0.8):
+    n = int(d*SR); u = np.arange(n)/SR; f = 180 + 60*np.sin(u*9)
+    return 0.4*np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-u*2)
+add(0.02, groan(1.6), 0.7); add(0.05, scratch(), 0.6); add(T_WONT := sc.T_WONT, buzzer()[:int(0.3*SR)], 0.8)
+add(wt(2, 'highway'), whoosh(0.6), 1.0); add(wt(3, 'jump'), boing(), 0.6); add(wt(3, 'jogging'), pop(), 0.6)
+add(wt(4, 'ceiling'), clank(), 1.0); add(wt(4, 'floor'), thud(), 1.3); add(wt(4, 'floor'), splat(), 0.6)
+add(wt(5, 'doomed'), groan(0.8), 0.6); add(wt(6, 0) - 0.3, drumroll(0.6), 0.5)
+add(sc.T_BALL, ding(1568), 0.8); add(wt(7, 'several'), creak(0.7), 0.7)
+add(wt(8, 'snap'), clank(), 1.0); add(wt(8, 'grab'), glass(0.5), 0.5); add(wt(8, 'grab'), thud(), 1.2)
+add(wt(9, 0), page(), 0.6); add(wt(10, 0), fanfare(), 0.6)
