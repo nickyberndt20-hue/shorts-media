@@ -74,12 +74,12 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-18 C (TT 18:00, YT 18:10) | Mouthwash ads: fear and fake cold claims [history] | controversial history | shocking-specific fact | 33.5 | – | 647 | 13.7 | – | yes (TT only; YT post failed in Buffer 12-19) |
 | 2026-12-19 A (TT 10:00, no YT) | Gladiators: 9 in 10 walked out alive [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.2 | – (no YT) | 113 | 10.4 | – | yes (TT only) |
 | 2026-12-19 C (TT 18:00, no YT) | Space without a suit: no explosion, no instant ice [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 24.8 | – (no YT) | 56 | 13.4 | – | yes (TT only) |
-| 2026-12-20 A (TT 10:00, YT 18:10) | Lightning: the metal shell saves you, not the tires [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 22.0 | 1056 | 810 | 15.4 | – | no (< 48 h) |
-| 2026-12-21 A (TT 10:00, no YT) | Wild West towns banned guns [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.4 | – (no YT) | 0 (not refreshed) | – | – | no (new) |
-| 2026-12-21 C (TT 18:00, YT 18:15) | Quicksand can't pull you under [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.0 | 981 | 0 (not refreshed) | – | – | no (new) |
-| 2026-12-20 C (TT 18:00, no YT) | Einstein never failed math [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.7 | – (no YT) | 845 | 10.2 | – | no (< 48 h) |
-| 2026-12-22 A (TT 10:00, no YT) | Penny from a skyscraper can't kill you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.2 | – (no YT) | – | – | – | no (new) |
-| 2026-12-22 C (TT 18:00, YT 18:25) | Paul Revere never yelled "The British are coming" [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.7 | – | – | – | – | no (new) |
+| 2026-12-20 A (TT 10:00, YT 18:10) | Lightning: the metal shell saves you, not the tires [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 22.0 | 1065 | 811 | 15.5 | 8 | yes |
+| 2026-12-21 A (TT 10:00, no YT) | Wild West towns banned guns [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.4 | – (no YT) | 796 | 13.0 | – | no (< 48 h) |
+| 2026-12-21 C (TT 18:00, YT 18:15) | Quicksand can't pull you under [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.0 | 1043 | 712 | 10.2 | 9 | no (< 48 h) |
+| 2026-12-20 C (TT 18:00, no YT) | Einstein never failed math [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.7 | – (no YT) | 898 | 10.5 | – | yes (TT only) |
+| 2026-12-22 A (TT 10:00, no YT) | Penny from a skyscraper can't kill you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.2 | – (no YT) | 0 (not refreshed) | – | – | no (new) |
+| 2026-12-22 C (TT 18:00, YT 18:25) | Paul Revere never yelled "The British are coming" [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.7 | 1135 | 0 (not refreshed) | – | 9 | no (new) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
