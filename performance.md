@@ -63,25 +63,27 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-15 A (TT 10:00, YT 16:35) | Santa red suit / war-propaganda Santa [history, trend] | history myths fact-checked | shocking-specific fact | 32.8 | 1447 | 1819 | 16.7 | 25 | yes |
 | 2026-12-15 B (TT 16:00, no YT) | Carrots = WW2 propaganda [history] | strange-but-true history | everyone gets this wrong | 33.3 | – (no YT) | 1250 | 14.4 | – | yes (TT only) |
 | 2026-12-15 C (TT 18:00, YT draft only) | Lead paint coloring book [history] | controversial history | shocking-specific fact | 34.2 | – | 435 | 13.4 | – | yes (TT only) |
-| 2026-12-16 A (TT 10:00, YT 12-19 10:48) | Diamonds aren't rare [history] | controversial history | shocking-specific fact | 33.3 | 1303 | 4084 | 18.5 | – | yes |
+| 2026-12-16 A (TT 10:00, YT 12-19 10:48) | Diamonds aren't rare [history] | controversial history | shocking-specific fact | 33.3 | 1311 | 4084 | 18.5 | – | yes |
 | 2026-12-16 B (TT 15:00 test hour, no YT) | Who built Stonehenge [history, trend] | ancient engineering | everyone gets this wrong | 34.1 | – (no YT) | 301 | 12.0 | – | yes (TT only) |
 | 2026-12-16 C (TT 18:00, YT draft only) | Iron maiden is a fake [history] | history myths fact-checked | everyone gets this wrong | 34.0 | – | 662 | 14.8 | – | yes (TT only) |
-| 2026-12-17 A (TT 10:00, YT 10:00) | Bacon breakfast was an ad trick [history] | controversial history | shocking-specific fact | 35.7 | 1154 | 536 | 17.1 | 24 | yes |
-| 2026-12-17 B (TT 16:00, no YT) | Space pen myth: NASA used pencils too [history] | inventions (weird first versions) | everyone gets this wrong | 35.0 | – (no YT) | 1032 | 19.0 | – | yes (TT only) |
-| 2026-12-17 C (TT 18:00, YT 18:00 via Metricool) | 1938 alien radio panic was newspaper hype [history] | history myths fact-checked | everyone gets this wrong | 36.7 | 1248 | 258 | 11.2 | 7 | yes |
-| 2026-12-18 A (TT 10:00, YT 21:58 via Metricool) | Santa hotline: one kid, normal phone [history, trend] | history myths fact-checked | everyone gets this wrong | 31.6 | 1148 | 312 | 11.9 | 8 | yes |
-| 2026-12-18 B (TT 16:00, no YT) | Medieval people drank water [history] | how people really lived | everyone gets this wrong | 32.1 | – (no YT) | 355 | 13.7 | – | yes (TT only) |
-| 2026-12-18 C (TT 18:00, YT 18:10) | Mouthwash ads: fear and fake cold claims [history] | controversial history | shocking-specific fact | 33.5 | – | 647 | 13.7 | – | yes (TT only; YT post failed in Buffer 12-19) |
-| 2026-12-19 A (TT 10:00, no YT) | Gladiators: 9 in 10 walked out alive [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.2 | – (no YT) | 113 | 10.4 | – | yes (TT only) |
-| 2026-12-19 C (TT 18:00, no YT) | Space without a suit: no explosion, no instant ice [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 24.8 | – (no YT) | 56 | 13.4 | – | yes (TT only) |
-| 2026-12-20 A (TT 10:00, YT 18:10) | Lightning: the metal shell saves you, not the tires [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 22.0 | 1065 | 811 | 15.5 | 8 | yes |
-| 2026-12-21 A (TT 10:00, no YT) | Wild West towns banned guns [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.4 | – (no YT) | 796 | 13.0 | – | no (< 48 h) |
-| 2026-12-21 C (TT 18:00, YT 18:15) | Quicksand can't pull you under [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.0 | 1043 | 712 | 10.2 | 9 | no (< 48 h) |
-| 2026-12-20 C (TT 18:00, no YT) | Einstein never failed math [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.7 | – (no YT) | 898 | 10.5 | – | yes (TT only) |
-| 2026-12-22 A (TT 10:00, no YT) | Penny from a skyscraper can't kill you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.2 | – (no YT) | 0 (not refreshed) | – | – | no (new) |
-| 2026-12-22 C (TT 18:00, YT 18:25) | Paul Revere never yelled "The British are coming" [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.7 | 1135 | 0 (not refreshed) | – | 9 | no (new) |
-| 2026-12-23 A (TT 10:00, YT 18:30) | Washington's teeth were never wood [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 24.1 | – | – | – | – | no (new) |
+| 2026-12-17 A (TT 10:00, YT 10:00) | Bacon breakfast was an ad trick [history] | controversial history | shocking-specific fact | 35.7 | 1156 | 536 | 17.1 | 24 | yes |
+| 2026-12-17 B (TT 16:00, no YT) | Space pen myth: NASA used pencils too [history] | inventions (weird first versions) | everyone gets this wrong | 35.0 | – (no YT) | 1034 | 19.0 | – | yes (TT only) |
+| 2026-12-17 C (TT 18:00, YT 18:00 via Metricool) | 1938 alien radio panic was newspaper hype [history] | history myths fact-checked | everyone gets this wrong | 36.7 | 1249 | 260 | 11.1 | 7 | yes |
+| 2026-12-18 A (TT 10:00, YT 21:58 via Metricool) | Santa hotline: one kid, normal phone [history, trend] | history myths fact-checked | everyone gets this wrong | 31.6 | 1161 | 329 | 11.5 | 8 | yes |
+| 2026-12-18 B (TT 16:00, no YT) | Medieval people drank water [history] | how people really lived | everyone gets this wrong | 32.1 | – (no YT) | 358 | 13.6 | – | yes (TT only) |
+| 2026-12-18 C (TT 18:00, YT 18:10) | Mouthwash ads: fear and fake cold claims [history] | controversial history | shocking-specific fact | 33.5 | – | 650 | 13.6 | – | yes (TT only; YT post failed in Buffer 12-19) |
+| 2026-12-19 A (TT 10:00, no YT) | Gladiators: 9 in 10 walked out alive [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.2 | – (no YT) | 116 | 10.1 | – | yes (TT only) |
+| 2026-12-19 C (TT 18:00, no YT) | Space without a suit: no explosion, no instant ice [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 24.8 | – (no YT) | 58 | 12.5 | – | yes (TT only) |
+| 2026-12-20 A (TT 10:00, YT 18:10) | Lightning: the metal shell saves you, not the tires [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 22.0 | 1070 | 814 | 15.4 | 8 | yes |
+| 2026-12-21 A (TT 10:00, no YT) | Wild West towns banned guns [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.4 | – (no YT) | 802 | 12.9 | – | yes (TT only) |
+| 2026-12-21 C (TT 18:00, YT 18:15) | Quicksand can't pull you under [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.0 | 1045 | 765 | 10.3 | 9 | yes |
+| 2026-12-20 C (TT 18:00, no YT) | Einstein never failed math [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.7 | – (no YT) | 901 | 10.5 | – | yes (TT only) |
+| 2026-12-22 A (TT 10:00, no YT) | Penny from a skyscraper can't kill you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.2 | – (no YT) | 1474 | 13.4 | – | no (< 48 h) |
+| 2026-12-22 C (TT 18:00, YT 18:25) | Paul Revere never yelled "The British are coming" [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.7 | 1470 | 720 | 8.7 | 9 | no (< 48 h) |
+| 2026-12-23 A (TT 10:00, YT 18:30) | Washington's teeth were never wood [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 24.1 | 1 (not refreshed) | 0 (not refreshed) | – | – | no (new) |
 | 2026-12-23 C (TT 18:00, no YT) | Jumping in a falling elevator won't save you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 23.4 | – (no YT) | – | – | – | no (new) |
+| 2026-12-24 A (TT 10:00, no YT) | Plane doors can't be opened at cruising height [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 22.4 | – (no YT) | – | – | – | no (new) |
+| 2026-12-24 C (TT 18:00, YT 18:40) | Newton's apple never hit his head [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.1 | – | – | – | – | no (new) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
@@ -267,6 +269,17 @@ Posting: one-time publish tasks could not be created from this scheduled run (ne
 Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: 0 (Wikimedia Commons API "too busy" for A) · 11 spoken lines each ("right?" counted on its own). A has only 7 memes: no meme/gag allowed 9.8-15.4 s around the enslaved-people beat (2e).
 Posting: one-time publish tasks refused again in the scheduled run (needs owner approval) -> all three posts scheduled in Buffer with customScheduled (fallback d); the one draft created first (Washington TikTok) was deleted.
 2g plans — A: disbelief/outrage, character the president with one tooth, half-clue "one real tooth left", twist "someone just made up the wood… right? Nope, wine-stained ivory looked like wood grain", meaning "the real story is darker than wood". C: tension, character the rider, half-clue "highway speed", twist "you're doomed… right? Nope, several cables + safety brakes", meaning "elevators almost never free-fall".
+
+## Batch 2026-12-24 — day 6 of the two-week test (PIPELINE 0c: 1 physics + 1 history)
+
+| Video | Genre | Format | Title style | Hook type | End type | Length band | Trend | Music | Memes | Hashtags YT / TT | Hook | Curio | Categ | Visual | Pace | Score | YouTube |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A Plane doors (Test: 12-19) | physics | fact-or-fake | statement (brand) | everyone gets this wrong | verdict + brand closer | short (22.4 s) | no | ah-music | 8 + verdict, 3 gags | – / #learnontiktok #sciencetok #physics #airplane #factmotion | 9 | 8 | 5 | 8 | 9 | 78 | **skipped (lower score) – slot A TikTok only** |
+| C Newton's apple (Test: 12-19) | history | fact-or-fake | statement (brand) | everyone gets this wrong | verdict + brand closer | short (23.1 s) | yes (Newton born 25 Dec 1642, old calendar; only in the text) | pastel-ghost | 7 + verdict, 3 gags | #shorts #history #historyfacts #theyliedtoyou #factmotion / #learnontiktok #historytok #historyfacts #theyliedtoyou #factmotion | 9 | 8 | 8 | 7 | 9 | 82 | yes, 18:40 (higher score; 18:40 to stay past 24 h after the 12-23 post sent 18:31:11) |
+Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 0, C 1 (Kneller portrait 1689, Wikimedia Commons, public domain, 500 px thumbnail) · 11 spoken lines each ("right?" counted on its own). C has 7 memes: no meme/gag during the plague sentence (2e); the archive photo blocks memes 16.5-18.0 s.
+Posting: one-time publish tasks refused again in the scheduled run (needs owner approval) -> all three posts scheduled in Buffer with customScheduled (fallback d); each draft created first was deleted after the scheduled copy existed.
+2g plans — A: disbelief, character the movie hero, half-clue "the cabin air pushes it shut", twist "a super strong hero could do it… right? Nope, he'd be pulling against two elephants", meaning "doors are plugs held by the air". C: disbelief/awe, character young Newton, half-clue "Newton never said it did", twist "the apple gave him gravity on the spot… right? Nope, about twenty more years", meaning "Newton hyped his own story".
+Note: A's word timings for sentence 2 were redistributed by hand in timing.json (the aligner squeezed "one yank … out" into the last 0.25 s).
 
 ## Category scores (recompute every run from judged videos)
 
