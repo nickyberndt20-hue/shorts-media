@@ -1,0 +1,7 @@
+# Sources: Newton's apple never hit his head (2026-12-24 C)
+- History.com (Elizabeth Nix): https://www.history.com/news/did-an-apple-really-fall-on-isaac-newtons-head — "There's no evidence to suggest the fruit actually landed on his head"; plague closed the university, Newton at Woolsthorpe Manor saw an apple drop in the orchard; told William Stukeley in 1726, printed in Stukeley's "Memoirs of Sir Isaac Newton's Life" (1752); the tree still grows at Woolsthorpe.
+- OUP blog (Sarah Dry, 2014): https://blog.oup.com/2014/07/ten-myths-about-isaac-newton/ — "He never said it hit him on the head"; Newton told the story late in life (Voltaire, Stukeley) to shore up his legacy, so he was "partly responsible" for the myth; apple at Woolsthorpe 1665-7; the final leap to universal gravitation came "some twenty years later, in 1685".
+- Scientific American: https://www.scientificamerican.com/blog/observations/whats-the-real-story-with-newton-and-the-apple-see-for-yourself/ — Stukeley: "Why should that apple always descend perpendicularly to the ground, thought he to himself".
+- Newton Project (Oxford): https://newtonproject.ox.ac.uk/his-life-and-work-at-a-glance — born 25 December 1642 (old calendar) at Woolsthorpe (used only in the post text).
+## Images
+- media/newton_1689.jpg — Godfrey Kneller, portrait of Isaac Newton, 1689. Wikimedia Commons: https://commons.wikimedia.org/wiki/File:GodfreyKneller-IsaacNewton-1689.jpg — licence "Public domain" (painting from 1689), 500 px thumbnail.
