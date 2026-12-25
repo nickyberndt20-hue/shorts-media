@@ -1,0 +1,5 @@
+# Sources: microwaves don't cook from the inside out (2026-12-25 C)
+- NC State Extension, "Microwave Mythbusters": https://brunswick.ces.ncsu.edu/news/microwave-mythbusters/ — microwaves "can only penetrate food to a depth of ¾ to 1½ inches"; "Heat spreads through conduction to the other parts of the food"; stirring and standing time equalize the temperature.
+- TIME / Health.com: https://time.com/3701846/microwave-myths-facts/ — "1 to 1.5 inches, according to the USDA"; heat won't reach the center of thick food.
+- Explain That Stuff: https://explainthatstuff.com/microwaveovens.html — waves can't penetrate more than "perhaps an inch or so"; the inside is "cooked from the outside in by conduction"; fruit pie: "the inside may be boiling hot, while the outside crust is barely even warm".
+- Today I Found Out: https://www.todayifoundout.com/index.php/2010/10/microwaves-dont-cook-from-the-inside-out/ — the myth arises from dry outer layers (crust) that microwaves pass with very little absorption, so the liquid inside heats first; frozen food: center can stay frozen while the layer under the crust is very hot.
