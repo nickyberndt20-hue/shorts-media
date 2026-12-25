@@ -78,12 +78,14 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-21 A (TT 10:00, no YT) | Wild West towns banned guns [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.4 | – (no YT) | 802 | 12.9 | – | yes (TT only) |
 | 2026-12-21 C (TT 18:00, YT 18:15) | Quicksand can't pull you under [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.0 | 1045 | 765 | 10.3 | 9 | yes |
 | 2026-12-20 C (TT 18:00, no YT) | Einstein never failed math [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.7 | – (no YT) | 901 | 10.5 | – | yes (TT only) |
-| 2026-12-22 A (TT 10:00, no YT) | Penny from a skyscraper can't kill you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.2 | – (no YT) | 1474 | 13.4 | – | no (< 48 h) |
-| 2026-12-22 C (TT 18:00, YT 18:25) | Paul Revere never yelled "The British are coming" [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.7 | 1470 | 720 | 8.7 | 9 | no (< 48 h) |
-| 2026-12-23 A (TT 10:00, YT 18:30) | Washington's teeth were never wood [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 24.1 | 1 (not refreshed) | 0 (not refreshed) | – | – | no (new) |
-| 2026-12-23 C (TT 18:00, no YT) | Jumping in a falling elevator won't save you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 23.4 | – (no YT) | – | – | – | no (new) |
+| 2026-12-22 A (TT 10:00, no YT) | Penny from a skyscraper can't kill you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.2 | – (no YT) | 1483 | 13.4 | – | yes (TT only) |
+| 2026-12-22 C (TT 18:00, YT 18:25) | Paul Revere never yelled "The British are coming" [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.7 | 1470 | 724 | 8.8 | 9 | yes |
+| 2026-12-23 A (TT 10:00, YT 18:30) | Washington's teeth were never wood [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 24.1 | 1 (not refreshed) | 1024 | 15.1 | – | no (< 48 h) |
+| 2026-12-23 C (TT 18:00, no YT) | Jumping in a falling elevator won't save you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 23.4 | – (no YT) | 749 | 12.5 | – | no (< 48 h) |
 | 2026-12-24 A (TT 10:00, no YT) | Plane doors can't be opened at cruising height [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 22.4 | – (no YT) | – | – | – | no (new) |
 | 2026-12-24 C (TT 18:00, YT 18:40) | Newton's apple never hit his head [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.1 | – | – | – | – | no (new) |
+| 2026-12-25 A (TT 10:00, YT 18:45) | Edison didn't invent the light bulb [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.5 | – | – | – | – | no (new) |
+| 2026-12-25 C (TT 18:00, no YT) | Microwaves don't cook from the inside out [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.4 | – (no YT) | – | – | – | no (new) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
@@ -280,6 +282,18 @@ Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 0,
 Posting: one-time publish tasks refused again in the scheduled run (needs owner approval) -> all three posts scheduled in Buffer with customScheduled (fallback d); each draft created first was deleted after the scheduled copy existed.
 2g plans — A: disbelief, character the movie hero, half-clue "the cabin air pushes it shut", twist "a super strong hero could do it… right? Nope, he'd be pulling against two elephants", meaning "doors are plugs held by the air". C: disbelief/awe, character young Newton, half-clue "Newton never said it did", twist "the apple gave him gravity on the spot… right? Nope, about twenty more years", meaning "Newton hyped his own story".
 Note: A's word timings for sentence 2 were redistributed by hand in timing.json (the aligner squeezed "one yank … out" into the last 0.25 s).
+
+## Batch 2026-12-25 — day 7 of the two-week test (PIPELINE 0c: 1 physics + 1 history)
+
+| Video | Genre | Format | Title style | Hook type | End type | Length band | Trend | Music | Memes | Hashtags YT / TT | Hook | Curio | Categ | Visual | Pace | Score | YouTube |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A Edison light bulb (Test: 12-19) | history | fact-or-fake | statement (brand, "School lied to you") | everyone gets this wrong | verdict + brand closer | short (22.5 s) | no | minecraft-beat | 9 + verdict, 3 gags | #shorts #history #historyfacts #edison #factmotion / #learnontiktok #historytok #historyfacts #edison #factmotion | 9 | 8 | 8 | 7 | 9 | 82 | yes, 18:45 (higher score; 18:45 to stay past 24 h after the 12-24 post sent 18:40:10) |
+| C Microwave inside out (Test: 12-19) | physics | fact-or-fake | statement (brand) | everyone gets this wrong | verdict + brand closer | short (21.4 s) | no | beanie-beat | 7 + verdict, 3 gags | – / #learnontiktok #sciencetok #physics #theyliedtoyou #factmotion | 8 | 8 | 5 | 8 | 9 | 75 | **skipped (lower score) – slot C TikTok only** |
+Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: 0 (Wikimedia Commons API answered 429 on every try for A; LoC 503) · 10 spoken lines each ("right?" counted on its own).
+Posting: one-time publish tasks refused again by auto mode in the scheduled run -> all three posts scheduled in Buffer with customScheduled (fallback d); each draft created first was deleted after the scheduled copy existed.
+2g plans — A: disbelief, characters Edison + Swan, half-clue "Swan's bulb already glowed in 1878", twist "Edison just stole it… right? Nope, 1,600 filaments to make it last", meaning "Edison made it practical and sued, then partnered". C: disbelief, character the hungry guy, half-clue "only about an inch deep", twist "pie filling burns first, so it's inside out… right? Nope, the dry crust lets the waves pass", meaning "frozen dinners stay icy in the middle".
+Note: A's word timings for sentence 7 were redistributed by hand in timing.json (the aligner put the comma pause before "partners"). tts.py: added the 0.29 s pause before "right?" (as in earlier videos; template lacks it).
+Metrics 12-25 05:30: penny TT 1,483 (13.4 s) and Paul Revere YT 1,470 / TT 724 (8.8 s) now judged; Washington TT 1,024 (15.1 s, best test watch time so far), elevator jump TT 749 (12.5 s).
 
 ## Category scores (recompute every run from judged videos)
 
