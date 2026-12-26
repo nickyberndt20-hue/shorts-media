@@ -86,6 +86,8 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-24 C (TT 18:00, YT 18:40) | Newton's apple never hit his head [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.1 | 1051 | 942 | 15.8 | 15 | no (< 48 h) |
 | 2026-12-25 A (TT 10:00, YT 18:45) | Edison didn't invent the light bulb [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.5 | 0 (not refreshed) | 828 | 15.2 | – | no (< 48 h) |
 | 2026-12-25 C (TT 18:00, no YT) | Microwaves don't cook from the inside out [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.4 | – (no YT) | 689 | 11.7 | – | no (< 48 h) |
+| 2026-12-26 A (TT 10:00, no YT) | Cars almost never explode in crashes [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.7 | – (no YT) | – | – | – | no (new) |
+| 2026-12-26 C (TT 18:00, YT 18:50) | Marco Polo didn't bring pasta from China [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.8 | – | – | – | – | no (new) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
@@ -295,6 +297,17 @@ Posting: one-time publish tasks refused again by auto mode in the scheduled run 
 Note: A's word timings for sentence 7 were redistributed by hand in timing.json (the aligner put the comma pause before "partners"). tts.py: added the 0.29 s pause before "right?" (as in earlier videos; template lacks it).
 Metrics 12-25 05:30: penny TT 1,483 (13.4 s) and Paul Revere YT 1,470 / TT 724 (8.8 s) now judged; Washington TT 1,024 (15.1 s, best test watch time so far), elevator jump TT 749 (12.5 s).
 
+## Batch 2026-12-26 — day 8 of the two-week test (PIPELINE 0c: 1 physics + 1 history)
+
+| Video | Genre | Format | Title style | Hook type | End type | Length band | Trend | Music | Memes | Hashtags YT / TT | Hook | Curio | Categ | Visual | Pace | Score | YouTube |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A Car crashes (Test: 12-19) | physics | fact-or-fake | statement (brand, "Movies lied to you") | everyone gets this wrong | verdict + brand closer | short (21.7 s) | no | red-visualizer | 8 + verdict, 3 gags | – / #learnontiktok #sciencetok #physics #cars #factmotion | 9 | 8 | 5 | 8 | 9 | 78 | **skipped (lower score) – slot A TikTok only** |
+| C Marco Polo pasta (Test: 12-19) | history | fact-or-fake | statement (brand) | everyone gets this wrong | verdict + brand closer | short (23.8 s) | no | dark-beach (first use, owner upload 12-22) | 8 + verdict, 3 gags | #shorts #history #historyfacts #theyliedtoyou #factmotion / #learnontiktok #historytok #historyfacts #theyliedtoyou #factmotion | 9 | 8 | 8 | 7 | 9 | 82 | yes, 18:50 (higher score; 18:50 to stay past 24 h after the 12-25 post sent 18:45:11) |
+Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 0, C 1 (Met Open Access "Spaghetti Eaters", porcelain ca. 1760-65, public domain; Wikimedia search API answered "too busy") · 10 spoken lines each ("right?" counted on its own).
+Posting: one-time publish task refused again in the scheduled run (needs owner approval) -> all three posts scheduled in Buffer with customScheduled (fallback d); each draft created first was deleted after the scheduled copy existed.
+2g plans — A: disbelief, character the stunt fan covering his ears, half-clue "a full gas tank is the safe one", twist "a leaking tank goes boom… right? Nope, it just burns", meaning "fire, not a boom". C: outrage/disbelief, characters the Venice trader + the invented sailor "Spaghetti", half-clue "a pasta trade magazine made it up in 1929", twist "Italy had no pasta before Polo… right? Nope, Sicily made dried pasta over a century earlier", meaning "the magazine wanted you buying American pasta".
+Metrics 12-26 05:30: Washington YT still shows 2 (Buffer), TT 1,027 (15.1 s); elevator jump TT 774 (12.4 s) now judged. Newton YT 1,051 after ~12 h, TT 942 (15.8 s, best test watch time); plane door TT 789 (12.9 s); Edison TT 828 (15.2 s), YT not refreshed; microwave TT 689 (11.7 s).
+
 ## Category scores (recompute every run from judged videos)
 
 Score = median YT views of judged videos in that category. Fewer than 3 judged videos = "testing".
@@ -437,6 +450,7 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 - 2026-12-21: First test videos (20-24 s, 0c) start weak on TikTok so far: gladiators 112, space 47, lightning 213 views after 1-2 days, avg watch 10-13 s (about half the length). Too early to judge (< 48 h); evaluation stays on 2027-01-03.
 - 2026-12-22: Test days 1–2 judged on TikTok only: gladiators 113 views (10.4 s), space without a suit 56 (13.4 s) – both far below the TikTok median; 12-20 lightning (810, 15.4 s) and Einstein (845) look better but are < 48 h. YouTube for test videos so far ~1,000 (lightning 1,056, quicksand 981 after 11 h). Too early to judge the test.
 - 2026-12-23: Now judged: lightning 1,065 YT / 811 TT (15.5 s watch, best test video so far), Einstein 898 TT (10.5 s). Younger test videos: Wild West 796 TT (13.0 s), quicksand 1,043 YT / 712 TT (10.2 s), Paul Revere 1,135 YT; penny and Revere TikToks not refreshed. YouTube for test videos stays ~1,050-1,150, same as before the test.
+- 2026-12-26: Newton's apple is the best test TikTok on watch time (15.8 s of 23.1 s) and reached 1,051 YT in half a day; history TikToks in the test (Washington 15.1 s, Edison 15.2 s, Newton 15.8 s) now hold attention longer than the physics ones (elevator 12.4 s, plane door 12.9 s, microwave 11.7 s). Small sample, evaluation stays on 2027-01-03.
 
 ## Weekly reports
 
