@@ -78,16 +78,16 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-21 A (TT 10:00, no YT) | Wild West towns banned guns [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.4 | – (no YT) | 809 | 12.8 | – | yes (TT only) |
 | 2026-12-21 C (TT 18:00, YT 18:15) | Quicksand can't pull you under [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.0 | 1047 | 771 | 10.2 | 9 | yes |
 | 2026-12-20 C (TT 18:00, no YT) | Einstein never failed math [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.7 | – (no YT) | 901 | 10.5 | – | yes (TT only) |
-| 2026-12-22 A (TT 10:00, no YT) | Penny from a skyscraper can't kill you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.2 | – (no YT) | 1487 | 13.4 | – | yes (TT only) |
-| 2026-12-22 C (TT 18:00, YT 18:25) | Paul Revere never yelled "The British are coming" [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.7 | 1565 | 733 | 8.8 | 9 | yes |
-| 2026-12-23 A (TT 10:00, YT 18:30) | Washington's teeth were never wood [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 24.1 | 2 (Buffer shows 2, likely not refreshed) | 1027 | 15.1 | 0 | yes |
+| 2026-12-22 A (TT 10:00, no YT) | Penny from a skyscraper can't kill you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.2 | – (no YT) | 1489 | 13.4 | – | yes (TT only) |
+| 2026-12-22 C (TT 18:00, YT 18:25) | Paul Revere never yelled "The British are coming" [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.7 | 1612 | 735 | 8.8 | 9 | yes |
+| 2026-12-23 A (TT 10:00, YT 18:30) | Washington's teeth were never wood [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 24.1 | 3 (Buffer shows 3, likely not refreshed) | 1028 | 15.1 | 0 | yes |
 | 2026-12-23 C (TT 18:00, no YT) | Jumping in a falling elevator won't save you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 23.4 | – (no YT) | 774 | 12.4 | – | yes (TT only) |
-| 2026-12-24 A (TT 10:00, no YT) | Plane doors can't be opened at cruising height [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 22.4 | – (no YT) | 789 | 12.9 | – | no (< 48 h) |
-| 2026-12-24 C (TT 18:00, YT 18:40) | Newton's apple never hit his head [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.1 | 1051 | 942 | 15.8 | 15 | no (< 48 h) |
-| 2026-12-25 A (TT 10:00, YT 18:45) | Edison didn't invent the light bulb [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.5 | 0 (not refreshed) | 828 | 15.2 | – | no (< 48 h) |
-| 2026-12-25 C (TT 18:00, no YT) | Microwaves don't cook from the inside out [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.4 | – (no YT) | 689 | 11.7 | – | no (< 48 h) |
-| 2026-12-26 A (TT 10:00, no YT) | Cars almost never explode in crashes [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.7 | – (no YT) | – | – | – | no (new) |
-| 2026-12-26 C (TT 18:00, YT 18:50) | Marco Polo didn't bring pasta from China [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.8 | – | – | – | – | no (new) |
+| 2026-12-24 A (TT 10:00, no YT) | Plane doors can't be opened at cruising height [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 22.4 | – (no YT) | 791 | 12.9 | – | yes (TT only) |
+| 2026-12-24 C (TT 18:00, YT 18:40) | Newton's apple never hit his head [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.1 | 1059 | 945 | 15.8 | 15 | yes |
+| 2026-12-25 A (TT 10:00, YT 18:45) | Edison didn't invent the light bulb [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.5 | 1084 | 833 | 15.2 | 10 | no (< 48 h) |
+| 2026-12-25 C (TT 18:00, no YT) | Microwaves don't cook from the inside out [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.4 | – (no YT) | 720 | 11.6 | – | no (< 48 h) |
+| 2026-12-26 A (TT 10:00, no YT) | Cars almost never explode in crashes [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.7 | – (no YT) | 791 | 12.0 | – | no (< 48 h) |
+| 2026-12-26 C (TT 18:00, YT 18:50) | Marco Polo didn't bring pasta from China [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.8 | 0 (not refreshed) | 929 | 12.8 | – | no (< 48 h) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
