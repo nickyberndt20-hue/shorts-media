@@ -88,6 +88,8 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-25 C (TT 18:00, no YT) | Microwaves don't cook from the inside out [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.4 | – (no YT) | 720 | 11.6 | – | no (< 48 h) |
 | 2026-12-26 A (TT 10:00, no YT) | Cars almost never explode in crashes [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.7 | – (no YT) | 791 | 12.0 | – | no (< 48 h) |
 | 2026-12-26 C (TT 18:00, YT 18:50) | Marco Polo didn't bring pasta from China [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.8 | 0 (not refreshed) | 929 | 12.8 | – | no (< 48 h) |
+| 2026-12-27 A (TT 10:00, YT 18:55) | Nero never fiddled while Rome burned [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.2 | – | – | – | – | no (new) |
+| 2026-12-27 C (TT 18:00, no YT) | Toilets don't flush backwards in Australia [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.1 | – (no YT) | – | – | – | no (new) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
@@ -308,6 +310,17 @@ Posting: one-time publish task refused again in the scheduled run (needs owner a
 2g plans — A: disbelief, character the stunt fan covering his ears, half-clue "a full gas tank is the safe one", twist "a leaking tank goes boom… right? Nope, it just burns", meaning "fire, not a boom". C: outrage/disbelief, characters the Venice trader + the invented sailor "Spaghetti", half-clue "a pasta trade magazine made it up in 1929", twist "Italy had no pasta before Polo… right? Nope, Sicily made dried pasta over a century earlier", meaning "the magazine wanted you buying American pasta".
 Metrics 12-26 05:30: Washington YT still shows 2 (Buffer), TT 1,027 (15.1 s); elevator jump TT 774 (12.4 s) now judged. Newton YT 1,051 after ~12 h, TT 942 (15.8 s, best test watch time); plane door TT 789 (12.9 s); Edison TT 828 (15.2 s), YT not refreshed; microwave TT 689 (11.7 s).
 
+## Batch 2026-12-27 — day 9 of the two-week test (PIPELINE 0c: 1 physics + 1 history; odd day = history in A)
+
+| Video | Genre | Format | Title style | Hook type | End type | Length band | Trend | Music | Memes | Hashtags YT / TT | Hook | Curio | Categ | Visual | Pace | Score | YouTube |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A Nero's fiddle (Test: 12-19) | history | fact-or-fake | statement (brand) | everyone gets this wrong | verdict + brand closer | short (22.2 s) | no | purple-visualizer | 8 + verdict, 4 gags | #shorts #history #ancienthistory #ancientrome #factmotion / #learnontiktok #historytok #history #ancientrome #factmotion | 9 | 8 | 8 | 8 | 9 | 84 | yes, 18:55 (higher score; 18:55 to stay past 24 h after the 12-26 post sent 18:50) |
+| C Toilets in Australia (Test: 12-19) | physics | fact-or-fake | statement (brand, "TV lied to you") | everyone gets this wrong | verdict + brand closer | short (21.1 s) | no | simpsonwave (first use) | 8 + verdict, 4 gags | – / #learnontiktok #sciencetok #physics #theyliedtoyou #factmotion | 8 | 8 | 5 | 7 | 9 | 73 | **skipped (lower score) – slot C TikTok only** |
+Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 1 (Met Open Access engraving ca. 1587-89; Wikimedia API answered "too many requests"), C 0 · 10 spoken lines each ("right?" counted on its own). Trend search: nothing fitting.
+Posting: one-time publish task refused again in the scheduled run (needs owner approval) -> all three posts scheduled in Buffer with customScheduled (fallback d); each draft created first was deleted after the scheduled copy existed.
+2g plans — A: disbelief/outrage, characters the emperor + the hostile Roman writers, half-clue "35 miles away", twist "he just partied while it burned… right? Nope, he opened his gardens to the homeless", meaning "he cut grain prices so people could eat". C: disbelief, characters the Aussie plumber + TV fans, half-clue "a famous cartoon made millions believe it", twist "Earth's spin twists hurricanes, so your toilet too… right? Nope, far too small", meaning "the rim jets pick the swirl".
+Metrics 12-27 05:30: plane door TT 791 (12.9 s) and Newton YT 1,059 / TT 945 (15.8 s) now judged; Edison YT 1,084 / TT 833 (15.2 s); microwave TT 720 (11.6 s); car crashes TT 791 (12.0 s); Marco Polo TT 929 (12.8 s), YT not refreshed.
+
 ## Category scores (recompute every run from judged videos)
 
 Score = median YT views of judged videos in that category. Fewer than 3 judged videos = "testing".
@@ -451,6 +464,7 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 - 2026-12-22: Test days 1–2 judged on TikTok only: gladiators 113 views (10.4 s), space without a suit 56 (13.4 s) – both far below the TikTok median; 12-20 lightning (810, 15.4 s) and Einstein (845) look better but are < 48 h. YouTube for test videos so far ~1,000 (lightning 1,056, quicksand 981 after 11 h). Too early to judge the test.
 - 2026-12-23: Now judged: lightning 1,065 YT / 811 TT (15.5 s watch, best test video so far), Einstein 898 TT (10.5 s). Younger test videos: Wild West 796 TT (13.0 s), quicksand 1,043 YT / 712 TT (10.2 s), Paul Revere 1,135 YT; penny and Revere TikToks not refreshed. YouTube for test videos stays ~1,050-1,150, same as before the test.
 - 2026-12-26: Newton's apple is the best test TikTok on watch time (15.8 s of 23.1 s) and reached 1,051 YT in half a day; history TikToks in the test (Washington 15.1 s, Edison 15.2 s, Newton 15.8 s) now hold attention longer than the physics ones (elevator 12.4 s, plane door 12.9 s, microwave 11.7 s). Small sample, evaluation stays on 2027-01-03.
+- 2026-12-27: Test YouTube stays flat around 1,050-1,100 per video (Edison 1,084, Newton 1,059). TikTok watch time keeps splitting by genre: history 12.8-15.8 s (Marco Polo 12.8 s), physics 11.6-12.9 s (car crashes 12.0 s, microwave 11.6 s). Evaluation stays on 2027-01-03.
 
 ## Weekly reports
 
