@@ -514,6 +514,25 @@ Schedule change 2026-12-18 (owner): YouTube diamonds moved from draft to 12-18 1
 - A 32-minute space video was uploaded to YouTube outside Buffer on 12-19 06:27 (4 views at the last refresh). Together with diamonds it may have used up that day's limit (not confirmed).
 - Tracker (YPP, thresholds checked 2026-12-20 via secondary sources): subscribers 55 (12-13: 53, +2/week); YT views last 90 days 120,369 (Metricool, all views, not only engaged; no data for 12-18 to 12-20). Stage 1 (500 subs + 3 uploads + 3 M): 11.0 % / met / 4.0 %. Stage 2 (1,000 subs + 10 M; new channels from 2027-02-01: 20 M): 5.5 % / 1.2 % (0.6 %). Estimate at +2 subs/week: ~220 weeks to 500, ~470 to 1,000. Views ~1,500/day (12-14 to 12-17) = ~136 k per 90 days, so the view goals are not reachable at this pace.
 
+### Wochenbericht 2026-12-27 (Mon 21.12.–Sun 27.12., as of 17:50 CET; Buffer metrics YT 26.12. 13:14 UTC, TT 27.12. 02:33 UTC; Metricool YT views only to 24.12.)
+- Posts: YT 10 sent (6 pipeline Shorts + 4 long videos uploaded outside Buffer), TT 12 sent; Nero YT 18:55 and toilets TT 18:00 still scheduled. Views (Buffer aggregate by post date): YT 5,092 (prev. week 10,085, −50 %), TT 10,619 (16,173, −34 %), total 15,711 (26,258, −40 %). Likes 155 (337, −54 %), comments 8 (12). TT avg watch 12.75 s (12.41).
+- Per video (judged, ≥ 48 h): TT median 811 (9 videos; prev. week 681), YT median 1,054 (4; prev. 1,203). Long videos: UFO files 223, AI night shift 29, Kittinger 14, Wow signal 19 YT views.
+- Top: Paul Revere YT 1,612; penny TT 1,489; Washington TT 1,028. Flop: Washington YT 3 (Metricool channel views on 12-23 only 297 → check in YT Studio), Paul Revere TT 735 (8.8 s), quicksand TT 772 (10.2 s).
+
+| Split (this week, TT, judged) | Videos | Median TT views | Avg watch s | Note |
+|---|---|---|---|---|
+| history (all fact-or-fake, statement) | 5 | 833 | 13.5 | Washington 1,028, Newton 945 |
+| physics (all fact-or-fake, statement) | 4 | 783 | 12.2 | penny 1,489 is the only one > 800 |
+| TT 10:00 | 5 | 833 | 13.9 | same set as specific topic hashtag (#penny, #edison, ...) |
+| TT 18:00 | 4 | 774 | 12.1 | same set as generic #theyliedtoyou |
+| YT history / physics | 2 / 1 | 1,612, 1,059 / 1,049 | – | Washington YT (3) left out as likely broken |
+
+- Format/title: every pipeline video was fact-or-fake + brand statement ("They lied to you"), so no format comparison this week. Trend: only Newton (945 TT / 1,059 YT), no signal.
+- Virality score: no prediction (scores only 78–82; rank correlation with TT views −0.11, 9 videos). TT watch time tracks views well (+0.83).
+- Two-week test (0c): history slightly ahead on TT views and watch time, YT too few. Tendency only; evaluation 2027-01-03, no rules changed.
+- Problems: mouthwash YT still error (retry 12-22 19:44 again "daily posting limit"); iron maiden + lead paint still YT drafts; 12-23 long video description starts with "TITLE IDEAS" (notes pasted in). No duplicates, no missing days (1 YT + 2 TT each day).
+- Tracker (YPP, thresholds checked 2026-12-27: Google help + Tubefilter, unchanged): subscribers 61 (12-20: 55, +6/week; Metricool gained 6 / lost 3 on 21.–24.12.); YT views last 90 days 128,702 (Metricool, all views, data to 12-24). Stage 1 (500 subs + 3 uploads + 3 M): 12.2 % / met / 4.3 %. Stage 2 (1,000 subs + 10 M; new channels from 2027-02-01: 20 M): 6.1 % / 1.3 % (0.6 %). Estimate at +6 subs/week: ~73 weeks to 500, ~157 to 1,000. Views ~1,000–1,450/day → view goals not reachable at this pace.
+
 ## Metricool posts (free plan: 20 published per calendar month; 2 kept in reserve)
 | Date | Video | Network | Reason (third / reset / fallback) | Used this month |
 |---|---|---|---|---|
