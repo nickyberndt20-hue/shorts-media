@@ -1,0 +1,6 @@
+# Sources: Vikings reached America before Columbus (2026-12-28 C)
+- NBC News (2021): https://www.nbcnews.com/news/amp/rcna3383 — Norse at L'Anse aux Meadows (Newfoundland) "cut down at least three trees in the year 1021", "at least 470 years before Christopher Columbus reached the Bahamas in 1492"; wood cut with metal tools; carbon-14 spike from a cosmic-ray event (solar storm) in 993 used to count the rings; voyages told in two Icelandic sagas, Leif Erikson, Vinland.
+- University of Groningen (Kuitems et al., Nature 2021): https://www.rug.nl/research/centre-for-isotope-research/echoes/media/news/2021/europeans-in-the-americas-1000-years-ago — 1021 is the earliest known date for Europeans in the Americas before Columbus (1492); every piece had cut marks from iron blades, which the local people did not have; sagas were written down centuries later.
+- Note: Indigenous peoples lived in the Americas long before both (said in the description).
+## Images
+- media/vinland_arbo_1889.jpg — "Leif Erikson's discovery of America", reproduction of a painting by Peter Nicolai Arbo (1831-1892), c1889. Library of Congress, item 2007678141: https://www.loc.gov/pictures/item/2007678141/ — published 1889 (before 1929), public domain in the US.
