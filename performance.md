@@ -90,6 +90,8 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-26 C (TT 18:00, YT 18:50) | Marco Polo didn't bring pasta from China [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.8 | 1336 | 974 | 12.6 | 12 | yes |
 | 2026-12-27 A (TT 10:00, YT 18:55) | Nero never fiddled while Rome burned [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.2 | 182 (12 h) | 727 | 9.9 | 6 | no (< 48 h) |
 | 2026-12-27 C (TT 18:00, no YT) | Toilets don't flush backwards in Australia [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.1 | – (no YT) | 666 | 13.1 | – | no (< 48 h) |
+| 2026-12-28 A (TT 10:00, no YT) | Lightning does strike the same place twice [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.5 | – (no YT) | – | – | – | no (new) |
+| 2026-12-28 C (TT 18:00, YT 19:00) | Vikings reached America 470 years before Columbus [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.4 | – | – | – | – | no (new) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
@@ -321,6 +323,17 @@ Posting: one-time publish task refused again in the scheduled run (needs owner a
 2g plans — A: disbelief/outrage, characters the emperor + the hostile Roman writers, half-clue "35 miles away", twist "he just partied while it burned… right? Nope, he opened his gardens to the homeless", meaning "he cut grain prices so people could eat". C: disbelief, characters the Aussie plumber + TV fans, half-clue "a famous cartoon made millions believe it", twist "Earth's spin twists hurricanes, so your toilet too… right? Nope, far too small", meaning "the rim jets pick the swirl".
 Metrics 12-27 05:30: plane door TT 791 (12.9 s) and Newton YT 1,059 / TT 945 (15.8 s) now judged; Edison YT 1,084 / TT 833 (15.2 s); microwave TT 720 (11.6 s); car crashes TT 791 (12.0 s); Marco Polo TT 929 (12.8 s), YT not refreshed.
 
+## Batch 2026-12-28 — day 10 of the two-week test (PIPELINE 0c: 1 physics + 1 history; even day = physics in A)
+
+| Video | Genre | Format | Title style | Hook type | End type | Length band | Trend | Music | Memes | Hashtags YT / TT | Hook | Curio | Categ | Visual | Pace | Score | YouTube |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A Lightning strikes twice (Test: 12-19) | physics | fact-or-fake | statement (brand, "That saying lied to you") | everyone gets this wrong | verdict + brand closer | short (21.5 s) | no | ah-music | 8 + verdict, 4 gags | – / #learnontiktok #sciencetok #physics #lightning #factmotion | 8 | 8 | 5 | 8 | 9 | 75 | **skipped (lower score) – slot A TikTok only** |
+| C Vikings before Columbus (Test: 12-19) | history | fact-or-fake | statement (brand, "School lied to you") | shocking-specific fact | verdict + brand closer | short (23.4 s) | no | dark-fantasy | 8 + verdict, 4 gags | #shorts #history #historyfacts #theyliedtoyou #factmotion / #learnontiktok #historytok #historyfacts #theyliedtoyou #factmotion | 9 | 8 | 8 | 7 | 9 | 82 | yes, 19:00 (higher score; 19:00 to stay past 24 h after the 12-27 post sent 18:55:04) |
+Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 0, C 1 (LOC reproduction of P. N. Arbo painting, c1889; Wikimedia API answered "too many requests") · 10 spoken lines each ("right?" counted on its own). Trend search: Quadrantids (peak early January) – nothing fitting today.
+Posting: one-time publish task refused again in the scheduled run (needs owner approval) -> all three posts scheduled in Buffer with customScheduled (fallback d); each draft created first was deleted after the scheduled copy existed.
+2g plans — A: disbelief, characters grandpa (the saying) + the hiker, half-clue "this tower gets hit 20+ times a year", twist "a spot that just got hit is safe… right? Nope, lightning loves tall, pointy, lonely things", meaning "when thunder roars, go indoors". C: disbelief/outrage, characters the Vikings + the digger + students, half-clue "your schoolbooks gave Columbus the credit anyway", twist "just old legends… right? Nope, the wood was cut with metal blades", meaning "a solar storm dated it: 1021".
+Metrics 12-28 05:30: Edison YT 1,093 / TT 834 (15.2 s), microwave TT 721 (11.6 s), car crashes TT 797 (12.0 s), Marco Polo YT 1,336 / TT 974 (12.6 s) now judged; Nero YT 182 after ~12 h, TT 727 (9.9 s, lowest test watch time); toilets TT 666 (13.1 s).
+
 ## Category scores (recompute every run from judged videos)
 
 Score = median YT views of judged videos in that category. Fewer than 3 judged videos = "testing".
@@ -465,6 +478,7 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 - 2026-12-23: Now judged: lightning 1,065 YT / 811 TT (15.5 s watch, best test video so far), Einstein 898 TT (10.5 s). Younger test videos: Wild West 796 TT (13.0 s), quicksand 1,043 YT / 712 TT (10.2 s), Paul Revere 1,135 YT; penny and Revere TikToks not refreshed. YouTube for test videos stays ~1,050-1,150, same as before the test.
 - 2026-12-26: Newton's apple is the best test TikTok on watch time (15.8 s of 23.1 s) and reached 1,051 YT in half a day; history TikToks in the test (Washington 15.1 s, Edison 15.2 s, Newton 15.8 s) now hold attention longer than the physics ones (elevator 12.4 s, plane door 12.9 s, microwave 11.7 s). Small sample, evaluation stays on 2027-01-03.
 - 2026-12-27: Test YouTube stays flat around 1,050-1,100 per video (Edison 1,084, Newton 1,059). TikTok watch time keeps splitting by genre: history 12.8-15.8 s (Marco Polo 12.8 s), physics 11.6-12.9 s (car crashes 12.0 s, microwave 11.6 s). Evaluation stays on 2027-01-03.
+- 2026-12-28: Marco Polo is the best test YouTube video so far (1,336), history keeps the YouTube lead; but Nero's TikTok holds only 9.9 s, so watch time is no longer a clean genre split (physics toilets 13.1 s). Evaluation stays on 2027-01-03.
 
 ## Weekly reports
 
