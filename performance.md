@@ -84,12 +84,12 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-23 C (TT 18:00, no YT) | Jumping in a falling elevator won't save you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 23.4 | – (no YT) | 774 | 12.4 | – | yes (TT only) |
 | 2026-12-24 A (TT 10:00, no YT) | Plane doors can't be opened at cruising height [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 22.4 | – (no YT) | 791 | 12.9 | – | yes (TT only) |
 | 2026-12-24 C (TT 18:00, YT 18:40) | Newton's apple never hit his head [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.1 | 1059 | 945 | 15.8 | 15 | yes |
-| 2026-12-25 A (TT 10:00, YT 18:45) | Edison didn't invent the light bulb [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.5 | 1084 | 833 | 15.2 | 10 | no (< 48 h) |
-| 2026-12-25 C (TT 18:00, no YT) | Microwaves don't cook from the inside out [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.4 | – (no YT) | 720 | 11.6 | – | no (< 48 h) |
-| 2026-12-26 A (TT 10:00, no YT) | Cars almost never explode in crashes [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.7 | – (no YT) | 791 | 12.0 | – | no (< 48 h) |
-| 2026-12-26 C (TT 18:00, YT 18:50) | Marco Polo didn't bring pasta from China [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.8 | 0 (not refreshed) | 929 | 12.8 | – | no (< 48 h) |
-| 2026-12-27 A (TT 10:00, YT 18:55) | Nero never fiddled while Rome burned [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.2 | – | – | – | – | no (new) |
-| 2026-12-27 C (TT 18:00, no YT) | Toilets don't flush backwards in Australia [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.1 | – (no YT) | – | – | – | no (new) |
+| 2026-12-25 A (TT 10:00, YT 18:45) | Edison didn't invent the light bulb [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.5 | 1093 | 834 | 15.2 | 11 | yes |
+| 2026-12-25 C (TT 18:00, no YT) | Microwaves don't cook from the inside out [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.4 | – (no YT) | 721 | 11.6 | – | yes (TT only) |
+| 2026-12-26 A (TT 10:00, no YT) | Cars almost never explode in crashes [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.7 | – (no YT) | 797 | 12.0 | – | yes (TT only) |
+| 2026-12-26 C (TT 18:00, YT 18:50) | Marco Polo didn't bring pasta from China [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.8 | 1336 | 974 | 12.6 | 12 | yes |
+| 2026-12-27 A (TT 10:00, YT 18:55) | Nero never fiddled while Rome burned [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.2 | 182 (12 h) | 727 | 9.9 | 6 | no (< 48 h) |
+| 2026-12-27 C (TT 18:00, no YT) | Toilets don't flush backwards in Australia [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.1 | – (no YT) | 666 | 13.1 | – | no (< 48 h) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
