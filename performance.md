@@ -92,6 +92,8 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-27 C (TT 18:00, no YT) | Toilets don't flush backwards in Australia [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.1 | – (no YT) | 675 | 13.0 | – | no (< 48 h) |
 | 2026-12-28 A (TT 10:00, no YT) | Lightning does strike the same place twice [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.5 | – (no YT) | 721 | 10.7 | – | no (< 48 h) |
 | 2026-12-28 C (TT 18:00, YT 19:00) | Vikings reached America 470 years before Columbus [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.4 | 824 (12 h) | 728 | 11.9 | 5 | no (< 48 h) |
+| 2026-12-29 A (TT 10:00, YT 19:10 via Metricool) | Knights were never craned onto horses [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 21.7 | – | – | – | – | no (new) |
+| 2026-12-29 C (TT 18:00, no YT) | Old windows aren't melting: glass is not a slow liquid [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.8 | – (no YT) | – | – | – | no (new) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
@@ -334,6 +336,17 @@ Posting: one-time publish task refused again in the scheduled run (needs owner a
 2g plans — A: disbelief, characters grandpa (the saying) + the hiker, half-clue "this tower gets hit 20+ times a year", twist "a spot that just got hit is safe… right? Nope, lightning loves tall, pointy, lonely things", meaning "when thunder roars, go indoors". C: disbelief/outrage, characters the Vikings + the digger + students, half-clue "your schoolbooks gave Columbus the credit anyway", twist "just old legends… right? Nope, the wood was cut with metal blades", meaning "a solar storm dated it: 1021".
 Metrics 12-28 05:30: Edison YT 1,093 / TT 834 (15.2 s), microwave TT 721 (11.6 s), car crashes TT 797 (12.0 s), Marco Polo YT 1,336 / TT 974 (12.6 s) now judged; Nero YT 182 after ~12 h, TT 727 (9.9 s, lowest test watch time); toilets TT 666 (13.1 s).
 
+## Batch 2026-12-29 — day 11 of the two-week test (PIPELINE 0c: 1 physics + 1 history; odd day = history in A)
+
+| Video | Genre | Format | Title style | Hook type | End type | Length band | Trend | Music | Memes | Hashtags YT / TT | Hook | Curio | Categ | Visual | Pace | Score | YouTube |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A Knight crane (Test: 12-19) | history | fact-or-fake | statement (brand, "Movies lied to you") | everyone gets this wrong | verdict + brand closer | short (21.7 s) | no | psycho-edit | 8 + verdict, 3 gags | #shorts #history #historyfacts #knights #factmotion / #learnontiktok #historytok #history #knights #factmotion | 9 | 8 | 8 | 8 | 9 | 84 | yes, 19:10 via Metricool (higher score; Buffer refused: "maximum number of posts YouTube allows in a day (0)") |
+| C Glass not a liquid (Test: 12-19) | physics | fact-or-fake | statement (brand, "School lied to you") | everyone gets this wrong | verdict + brand closer | short (21.8 s) | no | vanished-slowed (first use) | 8 + verdict, 3 gags | – / #learnontiktok #sciencetok #physics #theyliedtoyou #factmotion | 8 | 8 | 5 | 7 | 9 | 73 | **skipped (lower score) – slot C TikTok only** |
+Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 1 (Met Open Access, Armor for Man and Horse 1548), C 0 · 10 spoken lines each ("right?" counted on its own). Trend search: nothing fitting.
+Posting: one-time publish task refused again in the scheduled run (auto mode) -> both TikToks scheduled in Buffer with customScheduled (fallback d), own drafts deleted. YouTube: Buffer refused the 19:05 and 19:10 post ("maximum ... in a day (0)") -> Metricool fallback 19:10 (7/20 this month), Buffer YouTube draft deleted.
+2g plans — A: disbelief, characters the knight + the movie makers + the armor expert, half-clue "a 1944 movie showed it, against expert advice", twist "so knights could barely move… right? Nope, they ran and mounted alone", meaning "one foot in the stirrup". C: disbelief, characters the teachers/tour guides + glass maker + builder, half-clue "the proof: panes are thicker at the bottom", twist "so glass is a slow liquid… right? Nope, it would barely move in a billion years", meaning "lumpy glass, thick side down".
+Metrics 12-29 05:30: Nero YT 1,059 / TT 727 (9.9 s), toilets TT 675 (13.0 s), lightning twice TT 721 (10.7 s), Vikings YT 824 after ~12 h / TT 728 (11.9 s); Marco Polo YT 1,393.
+
 ## Category scores (recompute every run from judged videos)
 
 Score = median YT views of judged videos in that category. Fewer than 3 judged videos = "testing".
@@ -479,6 +492,7 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 - 2026-12-26: Newton's apple is the best test TikTok on watch time (15.8 s of 23.1 s) and reached 1,051 YT in half a day; history TikToks in the test (Washington 15.1 s, Edison 15.2 s, Newton 15.8 s) now hold attention longer than the physics ones (elevator 12.4 s, plane door 12.9 s, microwave 11.7 s). Small sample, evaluation stays on 2027-01-03.
 - 2026-12-27: Test YouTube stays flat around 1,050-1,100 per video (Edison 1,084, Newton 1,059). TikTok watch time keeps splitting by genre: history 12.8-15.8 s (Marco Polo 12.8 s), physics 11.6-12.9 s (car crashes 12.0 s, microwave 11.6 s). Evaluation stays on 2027-01-03.
 - 2026-12-28: Marco Polo is the best test YouTube video so far (1,336), history keeps the YouTube lead; but Nero's TikTok holds only 9.9 s, so watch time is no longer a clean genre split (physics toilets 13.1 s). Evaluation stays on 2027-01-03.
+- 2026-12-29: Marco Polo keeps growing (1,393 YT, best test video); Nero settled at 1,059 YT, Vikings 824 after half a day. Newest TikToks sit at 675-728 views with 10-13 s watch, below the first test week. Buffer refused today's only YouTube post ("maximum ... in a day (0)") although no YouTube post was scheduled for 12-29 → Metricool fallback; check whether the owner's long YouTube uploads (via network, e.g. 12-28 15:00) now count against Buffer's daily YouTube limit.
 
 ## Weekly reports
 
@@ -554,3 +568,4 @@ Schedule change 2026-12-18 (owner): YouTube diamonds moved from draft to 12-18 1
 | 2026-12-01 | Tire grooves, water tower, chimney spiral (3 posts, from before Buffer) | YouTube | regular | found in planner 12-15: really 4/20 used |
 | 2026-12-17 | Alien panic (slot C) | YouTube | fallback (Buffer: max 1 YouTube post per day) | 5/20 |
 | 2026-12-18 | Santa hotline (slot A) | YouTube | fallback (Buffer: max 1 YouTube post per day) | 6/20 |
+| 2026-12-29 | Knight crane (slot A) | YouTube | fallback (Buffer refused: "maximum number of posts YouTube allows in a day (0)") | 7/20 |
