@@ -1,0 +1,6 @@
+# Sources: space explosions are silent (2026-12-30 A)
+- Scientific American, "Can There Be Sound in Space?": https://www.scientificamerican.com/article/is-there-any-sound-in-space/ — sound waves need a medium ("Acoustic waves travel through a medium by causing the atoms or molecules in it to successively bump into each other"); near-empty space has only a few particles per cubic centimetre, so in the usual case "no one can hear you scream".
+- HowStuffWorks, "Can humans hear in space?": https://science.howstuffworks.com/humans-hear-in-space.htm — "Sound waves can travel only through matter"; a movie-style space explosion would be silent.
+- Smithsonian Air & Space, "Ask the Astronaut: Is it quiet onboard the space station?" (2016): https://www.smithsonianmag.com/air-space-magazine/ask-astronaut-it-quiet-onboard-space-station-180958932/ — fans and coolant pumps make constant noise; "Early ISS crewmembers wore earplugs or noise-canceling headphones for hearing protection during the work day."
+- Canadian Space Agency, noise study: https://www.asc-csa.gc.ca/eng/astronauts/space-medicine/noise.asp — ISS average noise about 72 dBA from life-support and ventilation equipment; hearing protection headsets available; temporary hearing loss reported.
+No archive photos (physics video).
