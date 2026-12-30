@@ -1,0 +1,10 @@
+# Sources: Galileo's Leaning Tower drop probably never happened (2026-12-30 C)
+- Wikipedia, "Galileo's Leaning Tower of Pisa experiment": https://en.wikipedia.org/wiki/Galileo%27s_Leaning_Tower_of_Pisa_experiment — story from his pupil Vincenzo Viviani's biography, composed 1654 (published 1717), about events said to be between 1589 and 1592; "there is no account by Galileo himself of such an experiment"; "most historians consider it to have been a thought experiment rather than a physical test" (Stillman Drake disagrees).
+- Nature news (Philip Ball, 17 June 2005): https://www.nature.com/news/2005/050613/full/news050613-10.html — "Did Galileo really drop anything off the leaning tower of Pisa? Probably not."; historians long doubted it, usually a "thought experiment".
+- Physics World (Robert P. Crease, 2003): https://physicsworld.com/a/the-legend-of-the-leaning-tower/ — Viviani's biography is the only source for the Leaning Tower; most historians of science doubt it.
+- Wikipedia, "Delft tower experiment": https://en.wikipedia.org/wiki/Delft_tower_experiment — 1586, Simon Stevin and Jan Cornets de Groot, Nieuwe Kerk in Delft, two lead balls, one ten times heavier, dropped 30 ft onto a wooden platform, landed at substantively the same time; published in De Beghinselen der Weeghconst (1586).
+- Biographical Encyclopedia of Astronomers (St Andrews MacTutor PDF): https://mathshistory.st-andrews.ac.uk/BEA/stevin_bea.pdf — two lead spheres, one 10 times as heavy, dropped from a tower in Delft, fell 30 feet, reached the ground at the same time; published 1586.
+- Google Arts & Culture / Museum Plantin-Moretus: https://artsandculture.google.com/story/AwWRvW_huyeOKQ — Stevin with Johan Cornets de Groot dropped two lead balls from a church tower, one 10 times heavier, identical fall times.
+
+## Image
+- media/pisa_tower_photochrom_1890s.jpg — "[The Leaning Tower, Pisa, Italy]", Photochrom print, Detroit Publishing Co., between ca. 1890 and ca. 1900. Library of Congress, https://www.loc.gov/item/2001700921/ — Rights advisory: "No known restrictions on reproduction." (public domain, published before 1929)
