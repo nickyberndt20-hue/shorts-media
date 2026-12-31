@@ -90,12 +90,14 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-26 C (TT 18:00, YT 18:50) | Marco Polo didn't bring pasta from China [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.8 | 1393 | 978 | 12.6 | 12 | yes |
 | 2026-12-27 A (TT 10:00, YT 18:55) | Nero never fiddled while Rome burned [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.2 | 1059 | 727 | 9.9 | 9 | yes |
 | 2026-12-27 C (TT 18:00, no YT) | Toilets don't flush backwards in Australia [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.1 | – (no YT) | 675 | 13.0 | – | yes (TT only) |
-| 2026-12-28 A (TT 10:00, no YT) | Lightning does strike the same place twice [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.5 | – (no YT) | 726 | 10.8 | – | no (< 48 h) |
-| 2026-12-28 C (TT 18:00, YT 19:00) | Vikings reached America 470 years before Columbus [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.4 | 824 | 744 | 11.9 | 5 | no (< 48 h) |
-| 2026-12-29 A (TT 10:00, YT 19:10 via Metricool) | Knights were never craned onto horses [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 21.7 | 0 (not refreshed) | 659 | 13.7 | 0 | no (< 48 h) |
-| 2026-12-29 C (TT 18:00, no YT) | Old windows aren't melting: glass is not a slow liquid [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.8 | – (no YT) | 982 | 16.6 | – | no (< 48 h) |
-| 2026-12-30 A (TT 10:00, no YT) | Space explosions are silent; the space station is loud [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 23.8 | – (no YT) | – | – | – | no (new) |
-| 2026-12-30 C (TT 18:00, YT 18:10 via Metricool) | Galileo's Pisa drop probably never happened; Stevin did it in Delft 1586 [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.5 | – | – | – | – | no (new) |
+| 2026-12-28 A (TT 10:00, no YT) | Lightning does strike the same place twice [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.5 | – (no YT) | 726 | 10.8 | – | yes (TT only) |
+| 2026-12-28 C (TT 18:00, YT 19:00) | Vikings reached America 470 years before Columbus [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.4 | 847 | 744 | 11.9 | 6 | yes |
+| 2026-12-29 A (TT 10:00, YT 19:10 via Metricool) | Knights were never craned onto horses [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 21.7 | 1063 | 664 | 13.7 | 12 | no (< 48 h) |
+| 2026-12-29 C (TT 18:00, no YT) | Old windows aren't melting: glass is not a slow liquid [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.8 | – (no YT) | 1110 | 16.3 | – | no (< 48 h) |
+| 2026-12-30 A (TT 10:00, no YT) | Space explosions are silent; the space station is loud [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 23.8 | – (no YT) | 242 | 13.8 | – | no (< 48 h) |
+| 2026-12-30 C (TT 18:00, YT 18:10 via Metricool) | Galileo's Pisa drop probably never happened; Stevin did it in Delft 1586 [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.5 | – (Metricool, not in Buffer yet) | 254 | 14.4 | – | no (< 48 h) |
+| 2026-12-31 A (TT 10:00, YT 18:10 via Metricool) | No proof Betsy Ross made the first flag; Hopkinson billed for it in wine [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 20.5 | – | – | – | – | no (new) |
+| 2026-12-31 C (TT 18:00, no YT) | You can't see the Great Wall from space [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 20.8 | – (no YT) | – | – | – | no (new) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
@@ -360,6 +362,14 @@ Posting: one-time publish task refused again in the scheduled run (auto mode) ->
 2g plans — A: disbelief, characters the movie studios + the astronaut, half-clue "sci-fi movies added the booms anyway", twist "so astronauts never hear a thing… right? Nope, the station is so noisy crews got earplugs", meaning "sound needs air to ride". C: disbelief, characters his student + the Dutch engineer, half-clue "his own student told it, decades later", twist "so nobody tested it back then… right? Nope, a Dutch engineer did it in 1586", meaning "two lead balls, one ten times heavier, landed together".
 Metrics 12-30 05:30: glass TT 982 (16.6 s, best physics watch time of the test), knight TT 659 (13.7 s), Vikings YT 824 / TT 744, lightning twice TT 726; Nero (1,059 YT / 727 TT) and toilets (675 TT) now judged. Knight YouTube (Metricool) shows 0 in Buffer (not refreshed).
 
+## Batch 2026-12-31 — day 13 of the two-week test (PIPELINE 0c: 1 physics + 1 history; odd day = history in A)
+
+| Video | Genre | Format | Title style | Hook type | End type | Length band | Trend | Music | Memes | Hashtags YT / TT | Hook | Curio | Categ | Visual | Pace | Score | YouTube |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A Betsy Ross (Test: 12-19) | history | fact-or-fake | statement (brand, "School lied to you") | everyone gets this wrong | verdict + brand closer | short (20.5 s) | no | dragonfly-jazz | 8 + verdict, 3 gags | #shorts #history #historyfacts #betsyross #factmotion / #learnontiktok #historytok #historyfacts #betsyross #factmotion | 8 | 9 | 8 | 7 | 9 | 81 | yes, 18:10 via Metricool (higher score; Buffer refused: "Automatic publishing to YouTube is not available on the Free plan right now") |
+| C Great Wall from space (Test: 12-19) | physics | fact-or-fake | statement (brand, "School lied to you") | everyone gets this wrong | verdict + brand closer | short (20.8 s) | no | minecraft-beat | 9 + verdict, 3 gags | – / #learnontiktok #sciencetok #physics #theyliedtoyou #factmotion | 8 | 8 | 5 | 7 | 9 | 73 | **skipped (lower score) – slot C TikTok only** |
+Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 1 (LOC, Weisgerber 1893 painting), C 0 · 10 spoken lines each ("right?" counted on its own). Trend search skipped (0c: familiar topics only, no explore). One-time publish tasks refused again in the scheduled run → both TikToks scheduled in Buffer with fixed times (fallback d), own drafts deleted.
+
 ## Category scores (recompute every run from judged videos)
 
 Score = median YT views of judged videos in that category. Fewer than 3 judged videos = "testing".
@@ -507,6 +517,7 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 - 2026-12-28: Marco Polo is the best test YouTube video so far (1,336), history keeps the YouTube lead; but Nero's TikTok holds only 9.9 s, so watch time is no longer a clean genre split (physics toilets 13.1 s). Evaluation stays on 2027-01-03.
 - 2026-12-29: Marco Polo keeps growing (1,393 YT, best test video); Nero settled at 1,059 YT, Vikings 824 after half a day. Newest TikToks sit at 675-728 views with 10-13 s watch, below the first test week. Buffer refused today's only YouTube post ("maximum ... in a day (0)") although no YouTube post was scheduled for 12-29 → Metricool fallback; check whether the owner's long YouTube uploads (via network, e.g. 12-28 15:00) now count against Buffer's daily YouTube limit.
 - 2026-12-30: Glass is the best physics TikTok of the test on watch time (16.6 s of 21.8 s, 982 views after half a day); history and physics TikToks now overlap (Nero 9.9 s, toilets 13.0 s). Buffer now refuses YouTube posts outright on the Free plan ("Automatic publishing to YouTube is not available on the Free plan right now"), so the daily YouTube Short went to Metricool (8/20 this month); if this stays, the budget runs out in mid-January — owner decision needed.
+- 2026-12-31: Glass grew to 1,110 TikTok views with 16.3 s watch time (best physics TikTok of the test); knight crane reached 1,063 YouTube views via Metricool. The 12-30 TikToks start slowly (242 / 254 after < 1 day, 13.8-14.4 s watch). Buffer refused YouTube again ("not available on the Free plan right now"), so today's YouTube Short went to Metricool (9/20 this month); this happened 3 days in a row → owner decision needed before the Metricool budget runs out.
 
 ## Weekly reports
 
@@ -584,3 +595,4 @@ Schedule change 2026-12-18 (owner): YouTube diamonds moved from draft to 12-18 1
 | 2026-12-18 | Santa hotline (slot A) | YouTube | fallback (Buffer: max 1 YouTube post per day) | 6/20 |
 | 2026-12-29 | Knight crane (slot A) | YouTube | fallback (Buffer refused: "maximum number of posts YouTube allows in a day (0)") | 7/20 |
 | 2026-12-30 | Galileo's tower (slot C) | YouTube | fallback (Buffer refused: "Automatic publishing to YouTube is not available on the Free plan right now") | 8/20 |
+| 2026-12-31 | Betsy Ross (slot A) | YouTube | fallback (Buffer refused: same Free-plan error) | 9/20 |
