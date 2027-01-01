@@ -79,25 +79,27 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-21 C (TT 18:00, YT 18:15) | Quicksand can't pull you under [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.0 | 1047 | 771 | 10.2 | 9 | yes |
 | 2026-12-20 C (TT 18:00, no YT) | Einstein never failed math [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.7 | – (no YT) | 901 | 10.5 | – | yes (TT only) |
 | 2026-12-22 A (TT 10:00, no YT) | Penny from a skyscraper can't kill you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.2 | – (no YT) | 1489 | 13.4 | – | yes (TT only) |
-| 2026-12-22 C (TT 18:00, YT 18:25) | Paul Revere never yelled "The British are coming" [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.7 | 1612 | 735 | 8.8 | 9 | yes |
-| 2026-12-23 A (TT 10:00, YT 18:30) | Washington's teeth were never wood [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 24.1 | 3 (Buffer shows 3, likely not refreshed) | 1028 | 15.1 | 0 | yes |
-| 2026-12-23 C (TT 18:00, no YT) | Jumping in a falling elevator won't save you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 23.4 | – (no YT) | 774 | 12.4 | – | yes (TT only) |
+| 2026-12-22 C (TT 18:00, YT 18:25) | Paul Revere never yelled "The British are coming" [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.7 | 1616 | 735 | 8.8 | 9 | yes |
+| 2026-12-23 A (TT 10:00, YT 18:30) | Washington's teeth were never wood [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 24.1 | 3 (Buffer shows 3, likely not refreshed) | 1030 | 13.2 | 0 | yes |
+| 2026-12-23 C (TT 18:00, no YT) | Jumping in a falling elevator won't save you [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 23.4 | – (no YT) | 776 | 10.6 | – | yes (TT only) |
 | 2026-12-24 A (TT 10:00, no YT) | Plane doors can't be opened at cruising height [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 22.4 | – (no YT) | 791 | 12.9 | – | yes (TT only) |
-| 2026-12-24 C (TT 18:00, YT 18:40) | Newton's apple never hit his head [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.1 | 1064 | 945 | 15.8 | 15 | yes |
-| 2026-12-25 A (TT 10:00, YT 18:45) | Edison didn't invent the light bulb [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.5 | 1097 | 834 | 15.2 | 11 | yes |
-| 2026-12-25 C (TT 18:00, no YT) | Microwaves don't cook from the inside out [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.4 | – (no YT) | 722 | 11.6 | – | yes (TT only) |
+| 2026-12-24 C (TT 18:00, YT 18:40) | Newton's apple never hit his head [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.1 | 1067 | 946 | 15.8 | 15 | yes |
+| 2026-12-25 A (TT 10:00, YT 18:45) | Edison didn't invent the light bulb [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.5 | 1101 | 834 | 15.2 | 11 | yes |
+| 2026-12-25 C (TT 18:00, no YT) | Microwaves don't cook from the inside out [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.4 | – (no YT) | 723 | 11.5 | – | yes (TT only) |
 | 2026-12-26 A (TT 10:00, no YT) | Cars almost never explode in crashes [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.7 | – (no YT) | 798 | 11.9 | – | yes (TT only) |
-| 2026-12-26 C (TT 18:00, YT 18:50) | Marco Polo didn't bring pasta from China [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.8 | 1393 | 978 | 12.6 | 12 | yes |
-| 2026-12-27 A (TT 10:00, YT 18:55) | Nero never fiddled while Rome burned [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.2 | 1059 | 727 | 9.9 | 9 | yes |
-| 2026-12-27 C (TT 18:00, no YT) | Toilets don't flush backwards in Australia [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.1 | – (no YT) | 675 | 13.0 | – | yes (TT only) |
-| 2026-12-28 A (TT 10:00, no YT) | Lightning does strike the same place twice [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.5 | – (no YT) | 726 | 10.8 | – | yes (TT only) |
-| 2026-12-28 C (TT 18:00, YT 19:00) | Vikings reached America 470 years before Columbus [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.4 | 847 | 744 | 11.9 | 6 | yes |
-| 2026-12-29 A (TT 10:00, YT 19:10 via Metricool) | Knights were never craned onto horses [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 21.7 | 1063 | 664 | 13.7 | 12 | no (< 48 h) |
-| 2026-12-29 C (TT 18:00, no YT) | Old windows aren't melting: glass is not a slow liquid [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.8 | – (no YT) | 1110 | 16.3 | – | no (< 48 h) |
-| 2026-12-30 A (TT 10:00, no YT) | Space explosions are silent; the space station is loud [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 23.8 | – (no YT) | 242 | 13.8 | – | no (< 48 h) |
-| 2026-12-30 C (TT 18:00, YT 18:10 via Metricool) | Galileo's Pisa drop probably never happened; Stevin did it in Delft 1586 [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.5 | – (Metricool, not in Buffer yet) | 254 | 14.4 | – | no (< 48 h) |
-| 2026-12-31 A (TT 10:00, YT 18:10 via Metricool) | No proof Betsy Ross made the first flag; Hopkinson billed for it in wine [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 20.5 | – | – | – | – | no (new) |
-| 2026-12-31 C (TT 18:00, no YT) | You can't see the Great Wall from space [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 20.8 | – (no YT) | – | – | – | no (new) |
+| 2026-12-26 C (TT 18:00, YT 18:50) | Marco Polo didn't bring pasta from China [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.8 | 1403 | 982 | 12.6 | 12 | yes |
+| 2026-12-27 A (TT 10:00, YT 18:55) | Nero never fiddled while Rome burned [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 22.2 | 1063 | 729 | 9.8 | 9 | yes |
+| 2026-12-27 C (TT 18:00, no YT) | Toilets don't flush backwards in Australia [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.1 | – (no YT) | 677 | 13.0 | – | yes (TT only) |
+| 2026-12-28 A (TT 10:00, no YT) | Lightning does strike the same place twice [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.5 | – (no YT) | 727 | 10.8 | – | yes (TT only) |
+| 2026-12-28 C (TT 18:00, YT 19:00) | Vikings reached America 470 years before Columbus [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.4 | 1013 | 746 | 11.9 | 9 | yes |
+| 2026-12-29 A (TT 10:00, YT 19:10 via Metricool) | Knights were never craned onto horses [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 21.7 | 1246 | 665 | 13.7 | 13 | yes |
+| 2026-12-29 C (TT 18:00, no YT) | Old windows aren't melting: glass is not a slow liquid [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.8 | – (no YT) | 1117 | 16.2 | – | yes (TT only) |
+| 2026-12-30 A (TT 10:00, no YT) | Space explosions are silent; the space station is loud [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 23.8 | – (no YT) | 246 | 13.7 | – | no (< 48 h) |
+| 2026-12-30 C (TT 18:00, YT 18:10 via Metricool) | Galileo's Pisa drop probably never happened; Stevin did it in Delft 1586 [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.5 | – (Metricool, not in Buffer yet) | 278 | 14.4 | – | no (< 48 h) |
+| 2026-12-31 A (TT 10:00, YT 18:10 via Metricool) | No proof Betsy Ross made the first flag; Hopkinson billed for it in wine [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 20.5 | – (Metricool, not in Buffer yet) | 295 | 14.3 | – | no (< 48 h) |
+| 2026-12-31 C (TT 18:00, no YT) | You can't see the Great Wall from space [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 20.8 | – (no YT) | 225 | 17.8 | – | no (< 48 h) |
+| 2027-01-01 A (TT 10:00, YT 18:10 via Metricool) | Medieval people did bathe: 30+ bathhouses in Paris, the dirty era came in the 1500s [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 20.9 | – | – | – | – | no (new) |
+| 2027-01-01 C (TT 18:00, no YT) | Earth is closest to the Sun in January; seasons come from the tilt [physics, Test: 12-19, trend] | myths & conspiracies | mystery: busted with physics | 20.7 | – (no YT) | – | – | – | no (new) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
@@ -370,6 +372,14 @@ Metrics 12-30 05:30: glass TT 982 (16.6 s, best physics watch time of the test),
 | C Great Wall from space (Test: 12-19) | physics | fact-or-fake | statement (brand, "School lied to you") | everyone gets this wrong | verdict + brand closer | short (20.8 s) | no | minecraft-beat | 9 + verdict, 3 gags | – / #learnontiktok #sciencetok #physics #theyliedtoyou #factmotion | 8 | 8 | 5 | 7 | 9 | 73 | **skipped (lower score) – slot C TikTok only** |
 Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 1 (LOC, Weisgerber 1893 painting), C 0 · 10 spoken lines each ("right?" counted on its own). Trend search skipped (0c: familiar topics only, no explore). One-time publish tasks refused again in the scheduled run → both TikToks scheduled in Buffer with fixed times (fallback d), own drafts deleted.
 
+## Batch 2027-01-01 — day 14 (last day) of the two-week test (PIPELINE 0c: 1 physics + 1 history; odd day = history in A)
+
+| Video | Genre | Format | Title style | Hook type | End type | Length band | Trend | Music | Memes | Hashtags YT / TT | Hook | Curio | Categ | Visual | Pace | Score | YouTube |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A Medieval baths (Test: 12-19) | history | fact-or-fake | statement (brand, "Movies lied to you") | everyone gets this wrong | verdict + brand closer | short (20.9 s) | no | want-to-love | 9 + verdict, 3 gags | #shorts #history #historyfacts #medieval #factmotion / #learnontiktok #historytok #historyfacts #medieval #factmotion | 8 | 8 | 8 | 7 | 9 | 79 | yes, 18:10 via Metricool (higher score; Buffer refused: "Automatic publishing to YouTube is not available on the Free plan right now") |
+| C Summer / perihelion (Test: 12-19) | physics | fact-or-fake | statement (brand, "School lied to you") | everyone gets this wrong | verdict + brand closer | short (20.7 s) | yes (perihelion 3 Jan) | piano-closeyoureyes | 8 + verdict, 3 gags | – / #learnontiktok #sciencetok #physics #theyliedtoyou #factmotion | 8 | 9 | 5 | 7 | 9 | 75 | **skipped (lower score) – slot C TikTok only** |
+Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 0 (only PD bathhouse miniature shows full nudity, not usable), C 0 · 10 spoken lines each. One-time publish tasks refused again in the scheduled run → both TikToks scheduled in Buffer with fixed times (fallback d), own drafts deleted; Buffer YouTube draft deleted after the Metricool fallback.
+
 ## Category scores (recompute every run from judged videos)
 
 Score = median YT views of judged videos in that category. Fewer than 3 judged videos = "testing".
@@ -518,6 +528,7 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 - 2026-12-29: Marco Polo keeps growing (1,393 YT, best test video); Nero settled at 1,059 YT, Vikings 824 after half a day. Newest TikToks sit at 675-728 views with 10-13 s watch, below the first test week. Buffer refused today's only YouTube post ("maximum ... in a day (0)") although no YouTube post was scheduled for 12-29 → Metricool fallback; check whether the owner's long YouTube uploads (via network, e.g. 12-28 15:00) now count against Buffer's daily YouTube limit.
 - 2026-12-30: Glass is the best physics TikTok of the test on watch time (16.6 s of 21.8 s, 982 views after half a day); history and physics TikToks now overlap (Nero 9.9 s, toilets 13.0 s). Buffer now refuses YouTube posts outright on the Free plan ("Automatic publishing to YouTube is not available on the Free plan right now"), so the daily YouTube Short went to Metricool (8/20 this month); if this stays, the budget runs out in mid-January — owner decision needed.
 - 2026-12-31: Glass grew to 1,110 TikTok views with 16.3 s watch time (best physics TikTok of the test); knight crane reached 1,063 YouTube views via Metricool. The 12-30 TikToks start slowly (242 / 254 after < 1 day, 13.8-14.4 s watch). Buffer refused YouTube again ("not available on the Free plan right now"), so today's YouTube Short went to Metricool (9/20 this month); this happened 3 days in a row → owner decision needed before the Metricool budget runs out.
+- 2027-01-01: Glass settled at 1,117 TikTok views (16.2 s watch, best physics TikTok of the test); knight crane 1,246 YouTube via Metricool. The 12-30/12-31 TikToks sit at only 225-295 views after about a day, although watch time is the highest of the test (14-18 s). Buffer refused YouTube for the 4th day in a row ("not available on the Free plan right now") → Metricool fallback (1/20 in January); owner decision still needed.
 
 ## Weekly reports
 
@@ -596,3 +607,4 @@ Schedule change 2026-12-18 (owner): YouTube diamonds moved from draft to 12-18 1
 | 2026-12-29 | Knight crane (slot A) | YouTube | fallback (Buffer refused: "maximum number of posts YouTube allows in a day (0)") | 7/20 |
 | 2026-12-30 | Galileo's tower (slot C) | YouTube | fallback (Buffer refused: "Automatic publishing to YouTube is not available on the Free plan right now") | 8/20 |
 | 2026-12-31 | Betsy Ross (slot A) | YouTube | fallback (Buffer refused: same Free-plan error) | 9/20 |
+| 2027-01-01 | Medieval baths (slot A) | YouTube | fallback (Buffer refused: "Automatic publishing to YouTube is not available on the Free plan right now") | 1/20 (January) |
