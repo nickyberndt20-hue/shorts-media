@@ -92,14 +92,16 @@ YT = YouTube views, TT = TikTok views, TT avg = TikTok average watch time in sec
 | 2026-12-27 C (TT 18:00, no YT) | Toilets don't flush backwards in Australia [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.1 | – (no YT) | 677 | 13.0 | – | yes (TT only) |
 | 2026-12-28 A (TT 10:00, no YT) | Lightning does strike the same place twice [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.5 | – (no YT) | 727 | 10.8 | – | yes (TT only) |
 | 2026-12-28 C (TT 18:00, YT 19:00) | Vikings reached America 470 years before Columbus [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.4 | 1013 | 746 | 11.9 | 9 | yes |
-| 2026-12-29 A (TT 10:00, YT 19:10 via Metricool) | Knights were never craned onto horses [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 21.7 | 1246 | 665 | 13.7 | 13 | yes |
-| 2026-12-29 C (TT 18:00, no YT) | Old windows aren't melting: glass is not a slow liquid [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.8 | – (no YT) | 1117 | 16.2 | – | yes (TT only) |
-| 2026-12-30 A (TT 10:00, no YT) | Space explosions are silent; the space station is loud [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 23.8 | – (no YT) | 246 | 13.7 | – | no (< 48 h) |
-| 2026-12-30 C (TT 18:00, YT 18:10 via Metricool) | Galileo's Pisa drop probably never happened; Stevin did it in Delft 1586 [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.5 | – (Metricool, not in Buffer yet) | 278 | 14.4 | – | no (< 48 h) |
-| 2026-12-31 A (TT 10:00, YT 18:10 via Metricool) | No proof Betsy Ross made the first flag; Hopkinson billed for it in wine [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 20.5 | – (Metricool, not in Buffer yet) | 295 | 14.3 | – | no (< 48 h) |
-| 2026-12-31 C (TT 18:00, no YT) | You can't see the Great Wall from space [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 20.8 | – (no YT) | 225 | 17.8 | – | no (< 48 h) |
-| 2027-01-01 A (TT 10:00, YT 18:10 via Metricool) | Medieval people did bathe: 30+ bathhouses in Paris, the dirty era came in the 1500s [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 20.9 | – | – | – | – | no (new) |
-| 2027-01-01 C (TT 18:00, no YT) | Earth is closest to the Sun in January; seasons come from the tilt [physics, Test: 12-19, trend] | myths & conspiracies | mystery: busted with physics | 20.7 | – (no YT) | – | – | – | no (new) |
+| 2026-12-29 A (TT 10:00, YT 19:10 via Metricool) | Knights were never craned onto horses [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 21.7 | 1323 | 666 | 13.7 | 13 | yes |
+| 2026-12-29 C (TT 18:00, no YT) | Old windows aren't melting: glass is not a slow liquid [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.8 | – (no YT) | 1119 | 16.2 | – | yes (TT only) |
+| 2026-12-30 A (TT 10:00, no YT) | Space explosions are silent; the space station is loud [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 23.8 | – (no YT) | 248 | 13.6 | – | yes (TT only) |
+| 2026-12-30 C (TT 18:00, YT 18:10 via Metricool) | Galileo's Pisa drop probably never happened; Stevin did it in Delft 1586 [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 23.5 | – (Metricool, not in Buffer) | 278 | 14.3 | – | yes |
+| 2026-12-31 A (TT 10:00, YT 18:10 via Metricool) | No proof Betsy Ross made the first flag; Hopkinson billed for it in wine [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 20.5 | – (Metricool, not in Buffer) | 306 | 13.8 | – | no (< 48 h) |
+| 2026-12-31 C (TT 18:00, no YT) | You can't see the Great Wall from space [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 20.8 | – (no YT) | 233 | 17.1 | – | no (< 48 h) |
+| 2027-01-01 A (TT 10:00, YT 18:10 via Metricool) | Medieval people did bathe: 30+ bathhouses in Paris, the dirty era came in the 1500s [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 20.9 | 184 (Metricool, < 1 day) | 248 | 11.9 | 2 | no (< 48 h) |
+| 2027-01-01 C (TT 18:00, no YT) | Earth is closest to the Sun in January; seasons come from the tilt [physics, Test: 12-19, trend] | myths & conspiracies | mystery: busted with physics | 20.7 | – (no YT) | 250 | 10.7 | – | no (< 48 h) |
+| 2027-01-02 A (TT 10:00, no YT) | Rice is a poor way to dry a wet phone: open air beat it almost 2x [physics, Test: 12-19] | myths & conspiracies | mystery: busted with physics | 21.7 | – (no YT) | – | – | – | no (new) |
+| 2027-01-02 C (TT 18:00, YT 18:10 via Metricool) | Most signed the Declaration on August 2, not July 4 [history, Test: 12-19] | history myths fact-checked | everyone gets this wrong | 21.5 | – | – | – | – | no (new) |
 (TikTok views for the early videos could not be matched to a topic; the early posts have no text in Buffer.)
 
 ## Batch 2026-12-04 — format, title style, trend, hashtags, virality score (PIPELINE 1d/2d/1e/4b)
@@ -471,6 +473,15 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 | minecraft-beat (4th) | 4 (+ falling penny) | – | 2026-12-22 A |
 | beanie-beat (6th) | 6 (+ Paul Revere) | – | 2026-12-22 C |
 
+## Batch 2027-01-02 — test rules continue after 2027-01-01 (PIPELINE 0c: 1 physics + 1 history; even day = physics in A)
+
+| Video | Genre | Format | Title style | Hook type | End type | Length band | Trend | Music | Memes | Hashtags YT / TT | Hook | Curio | Categ | Visual | Pace | Score | YouTube |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A Rice + wet phones (Test: 12-19) | physics | fact-or-fake | statement (brand, "The internet lied to you") | everyone gets this wrong | verdict + brand closer | short (21.7 s) | no | moon-in-virgo | 8 + verdict, 3 gags | – / #learnontiktok #sciencetok #physics #wetphone #factmotion | 8 | 8 | 5 | 7 | 9 | 73 | **skipped (lower score) – slot A TikTok only** |
+| C July 4th signing (Test: 12-19) | history | fact-or-fake | statement (brand, "School lied to you") | everyone gets this wrong | verdict + brand closer | short (21.5 s) | no | dark-fantasy | 8 + verdict, 3 gags | #shorts #history #historyfacts #july4th #factmotion / #learnontiktok #historytok #historyfacts #theyliedtoyou #factmotion | 8 | 9 | 8 | 7 | 9 | 81 | yes, 18:10 via Metricool (higher score; Buffer refused: "Automatic publishing to YouTube is not available on the Free plan right now"; 2/20 Metricool posts in January) |
+Both: Brand: TLTY · 2g: yes · J-cuts: yes · Look: lowpoly-ps3 · Photos: A 0, C 1 (LOC, official facsimile c1903) · 10 spoken lines each. One-time publish tasks refused again in the scheduled run → both TikToks scheduled in Buffer with fixed times (fallback d), own drafts deleted; Buffer YouTube draft deleted after the Metricool fallback.
+2g plans — A: disbelief, characters the internet + the tester + phone makers, half-clue "one test buried soaking wet sponges in rice", twist "so the rice pulled out the most water… right? Nope, open air dried almost twice as much", meaning "rice bits can harm it; let it air dry". C: disbelief, characters the founders + Congress, half-clue "even the founders' own notes said July 4th", twist "so everyone signed on August 2… right? Nope, some later, two never", meaning "July 4 = the words approved".
+
 ## Learnings so far (rewrite as data grows; keep it short)
 - 2026-12-03: Data still thin (about 3 days). The strongest signal is the **angle**, not the category: danger hooks
   (dam, elevator, crumple zone, jet tire) clearly beat calm "everyday" hooks. On TikTok, people watched about half of each video.
@@ -529,6 +540,8 @@ Score = median YT views of judged videos in that category. Fewer than 3 judged v
 - 2026-12-30: Glass is the best physics TikTok of the test on watch time (16.6 s of 21.8 s, 982 views after half a day); history and physics TikToks now overlap (Nero 9.9 s, toilets 13.0 s). Buffer now refuses YouTube posts outright on the Free plan ("Automatic publishing to YouTube is not available on the Free plan right now"), so the daily YouTube Short went to Metricool (8/20 this month); if this stays, the budget runs out in mid-January — owner decision needed.
 - 2026-12-31: Glass grew to 1,110 TikTok views with 16.3 s watch time (best physics TikTok of the test); knight crane reached 1,063 YouTube views via Metricool. The 12-30 TikToks start slowly (242 / 254 after < 1 day, 13.8-14.4 s watch). Buffer refused YouTube again ("not available on the Free plan right now"), so today's YouTube Short went to Metricool (9/20 this month); this happened 3 days in a row → owner decision needed before the Metricool budget runs out.
 - 2027-01-01: Glass settled at 1,117 TikTok views (16.2 s watch, best physics TikTok of the test); knight crane 1,246 YouTube via Metricool. The 12-30/12-31 TikToks sit at only 225-295 views after about a day, although watch time is the highest of the test (14-18 s). Buffer refused YouTube for the 4th day in a row ("not available on the Free plan right now") → Metricool fallback (1/20 in January); owner decision still needed.
+
+- 2027-01-02: Newest TikToks stay low (medieval baths 248, summer 250, Great Wall 233, Betsy Ross 306 after 1-2 days); knight crane reached 1,323 YouTube via Metricool, medieval baths 184 YT after half a day. Buffer refused YouTube for the 5th day in a row ("not available on the Free plan right now") → Metricool fallback (2/20 in January); at one a day the January budget runs out around 01-20 → owner decision needed. Test rules kept after 01-01 until the owner decides.
 
 ## Weekly reports
 
